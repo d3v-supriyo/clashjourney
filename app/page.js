@@ -254,7 +254,7 @@ export default function Home() {
           type="text"
           value={playerId}
           onChange={(e) => setPlayerId(e.target.value)}
-          placeholder="Enter player tag (e.g. #9glgc9r2v)"
+          placeholder="Enter player tag (e.g. #9GLGC9R2V)"
           className="min-w-0 flex-1 rounded-xl border-2 border-amber-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-amber-400 sm:text-base"
         />
 
