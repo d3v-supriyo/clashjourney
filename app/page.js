@@ -234,7 +234,7 @@ export default function Home() {
   );
 
   return (
-    <main className="min-h-svh px-3 py-6 text-slate-800 sm:px-6 sm:py-8">
+    <main className="flex-1 px-3 py-6 text-slate-800 sm:px-6 sm:py-8">
       {/* Header */}
       <header className="mx-auto mb-8 max-w-7xl text-center">
         <h1 className="font-supercell text-xl font-bold text-amber-500 sm:text-3xl">

@@ -227,7 +227,7 @@ export default function Clans() {
 
   return (
     <main className="
-      min-h-svh px-3 py-6
+      flex-1 px-3 py-6
       text-slate-100
       sm:px-6 sm:py-8
     ">

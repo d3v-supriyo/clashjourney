@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function About() {
     return (
-        <main className="min-h-screen bg-[#fff9e9] px-4 py-10 text-slate-800 sm:px-8">
+        <main className="flex-1 bg-[#fff9e9] px-4 py-10 text-slate-800 sm:px-8">
 
             <div className="mx-auto max-w-5xl">
 
