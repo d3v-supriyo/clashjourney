@@ -1,69 +1,598 @@
+"use client";
+
 import Image from "next/image";
+import { useState, useEffect, useCallback } from "react";
+// Reusable section wrapper
+
+function Section({ title, children, className = "" }) {
+  return (
+    <section
+      className={`
+        overflow-hidden rounded-2xl
+        border border-amber-400/20
+        bg-linear-to-br from-[#293244] to-[#1D2432]
+        shadow-lg shadow-black/20
+        ${className}
+      `}
+    >
+      <div className="border-b border-amber-400/20
+                      bg-black/10 px-5 py-4">
+        <h2 className="text-lg font-black tracking-wide
+                       text-amber-400 sm:text-xl">
+          {title}
+        </h2>
+      </div>
+
+      <div className="p-4 sm:p-6">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+// Reusable stat card
+function Stat({ label, value }) {
+  return (
+    <div className="
+      rounded-xl border border-white/5
+      bg-[#323C50] p-4
+      transition duration-200
+      hover:border-amber-400/40
+      hover:bg-[#39465C]
+    ">
+      <p className="text-xs font-semibold uppercase
+                    tracking-wider text-slate-400">
+        {label}
+      </p>
+
+      <p className="mt-2 text-xl font-black
+                    text-amber-400 sm:text-2xl">
+        {(value ?? 0).toLocaleString()}
+      </p>
+    </div>
+  );
+}
+
+// Troop and spell card
+function LevelItem({ item }) {
+  const maxLevel = item.maxLevel ?? 1;
+  const currentLevel = item.level ?? 0;
+  const isMaxed = currentLevel >= maxLevel;
+
+  const progress = Math.min(
+    100,
+    (currentLevel / maxLevel) * 100
+  );
+
+  // Convert item name into a local image path
+  const imagePath = `/images/troops/${item.name}.png`;
+
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#323C50] p-3 transition hover:border-amber-400 hover:shadow-md">
+
+      {/* Image */}
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#222B3B] p-1">
+        <Image
+          src={imagePath}
+          width={56}
+          height={56}
+          alt={item.name}
+          className="h-full w-full object-contain"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+      </div>
+
+      {/* Details */}
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-sm font-bold text-white">
+            {item.name}
+          </span>
+
+          <span className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold ${isMaxed
+            ? "bg-green-500 text-white"
+            : "bg-amber-400 text-black"
+            }`}>
+            Lv. {currentLevel}/{maxLevel}
+          </span>
+        </div>
+
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-600">
+          <div
+            className={`h-full rounded-full transition-all duration-500 ${isMaxed ? "bg-green-500" : "bg-amber-500"
+              }`}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
 
 export default function Home() {
+  const [playerId, setPlayerId] = useState("");
+  const [player, setPlayer] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [heroesLevel, setHeroesLevel] = useState(null)
+
+  const loadPlayer = useCallback(async (tag) => {
+    if (!tag.trim()) return;
+
+    setLoading(true);
+    setError("");
+    setPlayer(null);
+    setHeroesLevel(null);
+
+    try {
+      const res = await fetch(
+        `/api/player?tag=${encodeURIComponent(tag.trim())}`
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to fetch player");
+      }
+
+      setPlayer(data);
+      const res2 = await fetch("/data/heroes.json");
+
+      if (!res2.ok) {
+        throw new Error("Failed to fetch hero level data");
+      }
+
+      const data2 = await res2.json();
+      const townHallKey = `th${data.townHallLevel}`;
+
+      setHeroesLevel(data2[townHallKey] || {});
+    } catch (err) {
+      setError(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tag = params.get("tag");
+
+    if (tag) {
+      setPlayerId(tag);
+      loadPlayer(tag);
+    }
+  }, [loadPlayer]);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    if (!playerId.trim()) {
+      setError("Please enter a player tag.");
+      return;
+    }
+
+    loadPlayer(playerId);
+  }
+  const superTroopNames = [
+    "Super Barbarian",
+    "Super Archer",
+    "Super Giant",
+    "Sneaky Goblin",
+    "Super Wall Breaker",
+    "Rocket Balloon",
+    "Super Wizard",
+    "Super Dragon",
+    "Inferno Dragon",
+    "Super Miner",
+    "Super Yeti",
+    "Super Minion",
+    "Super Hog Rider",
+    "Super Valkyrie",
+    "Super Witch",
+    "Ice Hound",
+    "Super Bowler"
+  ];
+  const petsNames = [
+    "L.A.S.S.I",
+    "Mighty Yak",
+    "Electro Owl",
+    "Unicorn",
+    "Phoenix",
+    "Poison Lizard",
+    "Diggy",
+    "Frosty",
+    "Spirit Fox",
+    "Angry Jelly",
+    "Sneezy",
+  ]
+
+  const troops = player?.troops ?? [];
+
+  const superTroops = troops.filter(
+    (troop) =>
+      troop.village === "home" &&
+      superTroopNames.includes(troop.name)
+  );
+  const pets = troops.filter(
+    (troop) =>
+      troop.village === "home" &&
+      petsNames.includes(troop.name)
+  );
+  const homeTroops = troops.filter(
+    (troop) =>
+      troop.village === "home" &&
+      (!superTroopNames.includes(troop.name) && !petsNames.includes(troop.name))
+  );
+
+  const builderBaseTroops = troops.filter(
+    (troop) => troop.village === "builderBase"
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-svh px-3 py-6 text-slate-800 sm:px-6 sm:py-8">
+      {/* Header */}
+      <header className="mx-auto mb-8 max-w-7xl text-center">
+        <h1 className="font-supercell text-xl font-bold text-amber-500 sm:text-3xl">
+          Hey Chief! Welcome to Clash Journey
+        </h1>
+        <p className="mt-2 text-sm text-slate-500 sm:text-base">
+          Your Clash of Clans journey starts here.
+        </p>
+      </header>
+
+      {/* Search */}
+      <form
+        onSubmit={handleSubmit}
+        className="mx-auto flex w-full max-w-2xl flex-col gap-3 sm:flex-row"
+      >
+        <input
+          type="text"
+          value={playerId}
+          onChange={(e) => setPlayerId(e.target.value)}
+          placeholder="Enter player tag (e.g. #9glgc9r2v)"
+          className="min-w-0 flex-1 rounded-xl border-2 border-amber-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-amber-400 sm:text-base"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-xl bg-amber-400 px-8 py-3 font-bold text-black shadow-sm transition hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? "Searching..." : "Search Player"}
+        </button>
+      </form>
+
+      {error && (
+        <p className="mx-auto mt-4 max-w-2xl rounded-lg bg-red-100 p-3 text-center text-sm font-semibold text-red-600">
+          {error}
+        </p>
+      )}
+
+      {player && (
+        <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-5">
+          {/* Player Overview */}
+          <section className="
+  relative overflow-hidden
+  grid grid-cols-1 items-center gap-6
+  rounded-2xl border border-amber-400/30
+  bg-linear-to-br from-[#293244] via-[#222B3B] to-[#171D2A]
+  p-5 shadow-xl shadow-black/20
+  lg:grid-cols-3 lg:p-8
+">
+
+            {/* Decorative glow */}
+            <div className="
+    pointer-events-none absolute -right-20 -top-20
+    h-64 w-64 rounded-full bg-amber-400/5 blur-3xl
+  "/>
+
+            {/* Town Hall */}
+            <div className="
+    relative flex flex-col items-center
+    rounded-2xl border border-white/5
+    bg-black/10 p-4
+    transition duration-300 hover:bg-white/5
+  ">
+              <div className="
+      absolute right-3 top-3 rounded-lg
+      bg-amber-400 px-3 py-1
+      text-xs font-black text-black shadow
+    ">
+                TH {player.townHallLevel}
+              </div>
+
+              <Image
+                src={`/images/TownHall/Town Hall ${player.townHallLevel}.png`}
+                width={220}
+                height={220}
+                alt="Town Hall"
+                className="h-40 w-40 object-contain
+                 drop-shadow-[0_10px_15px_rgba(0,0,0,0.4)]
+                 transition duration-300 hover:scale-110
+                 sm:h-52 sm:w-52"
+              />
+
+              <h3 className="mt-2 text-lg font-black text-amber-400">
+                Town Hall {player.townHallLevel}
+              </h3>
+
+              <p className="text-xs font-semibold text-slate-400">
+                Home Village
+              </p>
+            </div>
+
+            {/* Player Information */}
+            <div className="relative min-w-0 text-center">
+
+              <p className="
+      text-xs font-bold uppercase tracking-[0.3em]
+      text-amber-400
+    ">
+                Player Profile
+              </p>
+
+              <h2 className="
+      mt-3 wrap-break-word font-supercell
+      text-xl font-black text-white
+      sm:text-2xl lg:text-3xl
+    ">
+                {player.name}
+              </h2>
+
+              <p className="mt-2 text-sm font-semibold text-slate-400">
+                {player.tag}
+              </p>
+
+              {/* Player Labels */}
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {player.labels?.map((label, index) => (
+                  <img
+                    key={index}
+                    src={label.iconUrls.small}
+                    alt="Player label"
+                    title={label.name}
+                    className="
+            h-9 w-9 rounded-lg
+            border border-white/10 bg-black/20
+            p-1 object-contain
+          "
+                  />
+                ))}
+              </div>
+
+              {/* League */}
+              {player.leagueTier && (
+                <div className="
+        mx-auto mt-4 inline-flex items-center gap-3
+        rounded-xl border border-amber-400/20
+        bg-black/20 px-4 py-2
+      ">
+                  <img
+                    src={player.leagueTier.iconUrls.small}
+                    alt="League"
+                    className="h-10 w-10 object-contain"
+                  />
+
+                  <div className="text-left">
+                    <p className="text-[10px] font-bold uppercase
+                        tracking-wider text-slate-400">
+                      Current League
+                    </p>
+                    <p className="text-sm font-bold text-amber-300">
+                      {player.leagueTier.name}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Player Stats */}
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <Stat label="Best Trophies" value={player.bestTrophies} />
+                <Stat label="War Stars" value={player.warStars} />
+                <Stat label="Builder Trophies"
+                  value={player.bestBuilderBaseTrophies} />
+                <Stat label="Experience" value={player.expLevel} />
+              </div>
+            </div>
+            {/* Builder Hall */}
+            <div className="
+              relative flex flex-col items-center
+              rounded-2xl border border-white/5
+              bg-black/10 p-4
+              transition duration-300 hover:bg-white/5
+            ">
+              <div className="
+                           absolute right-3 top-3 rounded-lg
+                           bg-blue-400 px-3 py-1
+                           text-xs font-black text-black shadow
+                         ">
+                BH {player.builderHallLevel}
+              </div>
+
+              <Image
+                src={`/images/BuilderHall/Builder Hall ${player.builderHallLevel}.png`}
+                width={220}
+                height={220}
+                alt="Builder Hall"
+                className="h-40 w-40 object-contain
+                 drop-shadow-[0_10px_15px_rgba(0,0,0,0.4)]
+                 transition duration-300 hover:scale-110
+                 sm:h-52 sm:w-52"
+              />
+
+              <h3 className="mt-2 text-lg font-black text-blue-400">
+                Builder Hall {player.builderHallLevel}
+              </h3>
+
+              <p className="text-xs font-semibold text-slate-400">
+                Builder Base
+              </p>
+            </div>
+
+          </section>
+
+          {/* Heroes */}
+          <Section title="⚔️ Heroes">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {player.heroes?.map((hero) => {
+                const maxLevel = heroesLevel?.[hero.name] ?? hero.maxLevel;
+
+                const progress = maxLevel
+                  ? Math.min(100, (hero.level / maxLevel) * 100)
+                  : 0;
+
+                return (
+                  <div
+                    key={hero.name}
+                    className="flex min-w-0 flex-col items-center rounded-xl border border-amber-100 bg-amber-50 p-3"
+                  >
+                    <Image
+                      src={`/images/heroes/${hero.name}.png`}
+                      width={150}
+                      height={150}
+                      alt={hero.name}
+                      className="h-24 w-full object-contain sm:h-36"
+                    />
+
+                    <h3 className="mt-2 text-center text-sm font-bold sm:text-base">
+                      {hero.name}
+                    </h3>
+
+                    <div className="mt-3 w-full">
+                      <div className="mb-1 flex justify-between text-xs font-bold">
+                        <span>Level</span>
+                        <span>{hero.level}/{maxLevel}</span>
+                      </div>
+
+                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
+                        <div
+                          className="h-full rounded-full bg-green-500 transition-all"
+                          style={{ width: `${progress}%` }}
+                        />
+                      </div>
+
+                      <p className="mt-1 text-right text-xs text-slate-500">
+                        {Math.round(progress)}%
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Section>
+
+          {/* Hero Equipment */}
+          <Section title="🛡️ Hero Equipment">
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+              {player.heroEquipment?.map((equipment) => (
+                <div
+                  key={equipment.name}
+                  className={`relative flex flex-col items-center rounded-xl p-3 shadow-sm transition hover:scale-105 ${equipment.maxLevel === 27
+                    ? "bg-purple-900"
+                    : "bg-blue-600"
+                    }`}
+                >
+                  <Image
+                    src={`/images/HeroEquipments/${equipment.name}.png`}
+                    width={80}
+                    height={80}
+                    alt={equipment.name}
+                    className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+                  />
+
+                  <span className="mt-2 text-center text-xs font-bold text-white">
+                    {equipment.name}
+                  </span>
+
+                  <span className="absolute right-1 top-1 rounded-md bg-black/60 px-1.5 py-0.5 text-xs font-bold text-white">
+                    {equipment.level}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {/* Clan */}
+          <Section title="🏰 Clan">
+            {player.clan ? (
+              <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center gap-3 sm:flex-row">
+                  <img
+                    src={player.clan.badgeUrls.large}
+                    alt="Clan badge"
+                    className="h-20 w-20 object-contain"
+                  />
+                  <h3 className="wrap-break-word text-center text-xl font-black text-slate-100 sm:text-2xl">
+                    {player.clan.name}
+                  </h3>
+                </div>
+
+                <div className="mt-5 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <Stat label="Role" value={player.role} />
+                  <Stat label="Donated Troops" value={player.donations} />
+                  <Stat label="Received Troops" value={player.donationsReceived} />
+                  <Stat label="Capital Contributions" value={player.clanCapitalContributions} />
+                </div>
+              </div>
+            ) : (
+              <p className="text-center text-slate-500">
+                This player is not currently in a clan.
+              </p>
+            )}
+          </Section>
+
+          {/* Troops */}
+          {/* Home Village Troops */}
+          <Section title="⚔️ Home Village Troops">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {homeTroops.map((troop) => (
+                <LevelItem key={troop.name} item={troop} />
+              ))}
+            </div>
+          </Section>
+
+          {/* Super Troops */}
+          <Section title="🔥 Super Troops">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {superTroops.map((troop) => (
+                <LevelItem key={troop.name} item={troop} />
+              ))}
+            </div>
+          </Section>
+
+          {/* Builder Base Troops */}
+          <Section title="🔨 Builder Base Troops">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {builderBaseTroops.map((troop) => (
+                <LevelItem key={troop.name} item={troop} />
+              ))}
+            </div>
+          </Section>
+          {/* Pets */}
+
+          <Section title="Pets">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {pets.map((troop) => (
+                <LevelItem key={troop.name} item={troop} />
+              ))}
+            </div>
+          </Section>
+          {/* Spells */}
+
+          <Section title="✨ Spells">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {player.spells?.map((spell) => (
+                <LevelItem key={spell.name} item={spell} />
+              ))}
+            </div>
+          </Section>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }
