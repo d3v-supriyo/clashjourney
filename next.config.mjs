@@ -13,6 +13,10 @@ const nextConfig = {
         as: "*.css",
       },
     },
+  }, images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "api-assets.clashofclans.com" },
+    ],
   },
 };
 
