@@ -34,10 +34,10 @@ export default function HeroCard({ hero, maxLevel }) {
       {/* Overlapping V-shaped Hero Header */}
       <div className="absolute inset-x-0 top-0 z-20 drop-shadow-[0_4px_4px_rgba(0,0,0,0.55)]">
         {/* Outer dark border layer for the V-shape */}
-        <div className="bg-[#1A120B] pb-[3px]" style={{ clipPath: bannerClip }}>
+        <div className="bg-[#1A120B] pb-0.75" style={{ clipPath: bannerClip }}>
           {/* Inner highlight rim */}
           <div
-            className={`${theme.bannerRim} pb-[2px]`}
+            className={`${theme.bannerRim} pb-0.5`}
             style={{ clipPath: bannerClip }}
           >
             {/* Main colored banner */}
@@ -58,7 +58,7 @@ export default function HeroCard({ hero, maxLevel }) {
               {/* Dark square level badge */}
               <div
                 className="
-                  mt-1.5 min-w-[30px] rounded-md
+                  mt-1.5 min-w-7.5 rounded-md
                   border-2 border-[#141414]
                   bg-linear-to-b from-[#3A3A3A] to-[#1A1A1A]
                   px-2 py-0.5 text-center text-xs font-black text-white
