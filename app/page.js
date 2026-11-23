@@ -59,6 +59,177 @@ function Stat({ label, value }) {
   );
 }
 
+// Hero Card
+function HeroCard({ hero, maxLevel }) {
+  const themes = {
+    "Barbarian King": {
+      header: "bg-gradient-to-b from-red-500 to-red-800",
+      border: "border-red-400",
+      glow: "shadow-red-900/30",
+    },
+    "Archer Queen": {
+      header: "bg-gradient-to-b from-green-500 to-green-800",
+      border: "border-green-400",
+      glow: "shadow-green-900/30",
+    },
+    "Minion Prince": {
+      header: "bg-gradient-to-b from-purple-600 to-purple-950",
+      border: "border-purple-400",
+      glow: "shadow-purple-900/30",
+    },
+    "Grand Warden": {
+      header: "bg-gradient-to-b from-fuchsia-500 to-purple-800",
+      border: "border-fuchsia-400",
+      glow: "shadow-purple-900/30",
+    },
+    "Royal Champion": {
+      header: "bg-gradient-to-b from-blue-500 to-blue-900",
+      border: "border-blue-400",
+      glow: "shadow-blue-900/30",
+    },
+  };
+
+  const theme = themes[hero.name] || {
+    header: "bg-gradient-to-b from-amber-500 to-amber-800",
+    border: "border-amber-400",
+    glow: "shadow-amber-900/30",
+  };
+
+  const isMaxed = hero.level >= maxLevel;
+
+  return (
+    <div className={`
+      relative overflow-hidden rounded-xl
+      border-2 ${theme.border}
+      bg-linear-to-b from-[#94765B] to-[#59432F]
+      shadow-xl ${theme.glow}
+      transition-all duration-300
+      hover:-translate-y-1 hover:shadow-2xl
+    `}>
+
+      {/* Hero colored header */}
+      <div className="relative h-19">
+        <div className={`
+             absolute inset-0
+             ${theme.header}
+             border-b-[5px] border-[#493323]
+             shadow-inner
+           `}
+          style={{
+            clipPath: "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)"
+          }}
+        />
+        {/* Crown */}
+        <div className="text-center text-white">Crown</div>
+        {/* Hero name */}
+        <h3 className="font-supercell text-center bottom-2 left-0 right-0 z-10
+           px-2 text-xs
+           tracking-wide text-white
+           drop-shadow-[2px_3px_2px_rgba(0,0,0,0.9)]
+           sm:text-sm
+         ">
+          {hero.name}
+        </h3>
+        <div className="flex w-full justify-center">
+          <div className="z-20 whitespace-nowrap rounded-lg border border-[#252525] bg-linear-to-b from-[#333333] to-[#111111] p-1 text-xs font-semibold text-white shadow-lg">
+            {hero.level}
+          </div>
+        </div>
+      </div>
+
+      {/* Hero artwork area */}
+      <div className="
+        relative flex h-55 items-center justify-center
+        overflow-hidden
+        bg-linear-to-b from-[#A98A6C] via-[#85664D] to-[#59432F]
+      ">
+
+        {/* Subtle background pattern */}
+        <div className="
+          pointer-events-none absolute inset-0 opacity-10
+          bg-[radial-gradient(circle_at_center,#ffffff_1px,transparent_1.5px)]
+          bg-size-[18px_18px]
+        " />
+
+        {/* Hero image */}
+        <Image
+          src={`/images/heroes/${hero.name}.png`}
+          width={220}
+          height={220}
+          alt={hero.name}
+          className="
+            relative z-10 h-full w-full
+            object-contain object-bottom
+            drop-shadow-[0_8px_8px_rgba(0,0,0,0.45)]
+            transition-transform duration-300
+            hover:scale-110
+          "
+        />
+
+        {/* Level badge */}
+
+      </div>
+
+      {/* Bottom information panel */}
+      <div className="
+        relative border-t-4 border-[#3D2B20]
+        bg-linear-to-b from-[#80634A] to-[#4D3A2C]
+        p-3
+      ">
+
+        {/* Level information */}
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#F4D7A3]">
+            Hero Level
+          </span>
+
+          <span className={`
+            rounded-md border border-black/30 px-2 py-1
+            text-xs font-black text-white shadow
+            ${isMaxed ? "bg-green-600" : "bg-[#37302A]"}
+          `}>
+            {hero.level} / {maxLevel}
+          </span>
+        </div>
+
+        {/* Level progress */}
+        <div className="
+          h-3 overflow-hidden rounded-full
+          border border-black/50 bg-[#30271F]
+          shadow-inner
+        ">
+          <div
+            className={`
+              h-full rounded-full
+              transition-all duration-500
+              ${isMaxed
+                ? "bg-linear-to-b from-green-300 to-green-600"
+                : "bg-linear-to-b from-yellow-300 to-amber-600"
+              }
+            `}
+            style={{
+              width: `${maxLevel > 0
+                ? Math.min(100, (hero.level / maxLevel) * 100)
+                : 0}%`
+            }}
+          />
+        </div>
+
+        {/* Max level status */}
+        <p className={`
+          mt-2 text-center text-xs font-black uppercase
+          tracking-wider
+          ${isMaxed ? "text-green-300" : "text-amber-200"}
+        `}>
+          {isMaxed ? "MAX LEVEL" : "UPGRADE AVAILABLE"}
+        </p>
+
+      </div>
+
+    </div >
+  );
+}
+
 // Troop and spell card
 function LevelItem({ item }) {
   const maxLevel = item.maxLevel ?? 1;
@@ -116,9 +287,6 @@ function LevelItem({ item }) {
     </div>
   );
 }
-
-
-
 
 export default function Home() {
   const [playerId, setPlayerId] = useState("");
@@ -478,57 +646,33 @@ export default function Home() {
 
           {/* Heroes */}
 
+
+          {/* Heroes */}
           <Section
             title="⚔️ Heroes"
             description="Your heroes and their current upgrade levels."
           >
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="
+    grid grid-cols-2 gap-3
+    sm:grid-cols-3
+    lg:grid-cols-4
+    xl:grid-cols-5
+  ">
               {player.heroes?.map((hero) => {
-                const maxLevel = heroesLevel?.[hero.name] ?? hero.maxLevel;
-
-                const progress = maxLevel
-                  ? Math.min(100, (hero.level / maxLevel) * 100)
-                  : 0;
+                const maxLevel =
+                  heroesLevel?.[hero.name] ?? hero.maxLevel ?? 1;
 
                 return (
-                  <div
+                  <HeroCard
                     key={hero.name}
-                    className="flex min-w-0 flex-col items-center rounded-xl border border-amber-100 bg-amber-50 p-3"
-                  >
-                    <Image
-                      src={`/images/heroes/${hero.name}.png`}
-                      width={150}
-                      height={150}
-                      alt={hero.name}
-                      className="h-24 w-full object-contain sm:h-36"
-                    />
-
-                    <h3 className="mt-2 text-center text-sm font-bold sm:text-base">
-                      {hero.name}
-                    </h3>
-
-                    <div className="mt-3 w-full">
-                      <div className="mb-1 flex justify-between text-xs font-bold">
-                        <span>Level</span>
-                        <span>{hero.level}/{maxLevel}</span>
-                      </div>
-
-                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
-                        <div
-                          className="h-full rounded-full bg-green-500 transition-all"
-                          style={{ width: `${progress}%` }}
-                        />
-                      </div>
-
-                      <p className="mt-1 text-right text-xs text-slate-500">
-                        {Math.round(progress)}%
-                      </p>
-                    </div>
-                  </div>
+                    hero={hero}
+                    maxLevel={maxLevel}
+                  />
                 );
               })}
             </div>
           </Section>
+
 
           {/* Hero Equipment */}
           <Section
