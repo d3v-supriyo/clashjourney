@@ -63,170 +63,173 @@ function Stat({ label, value }) {
 function HeroCard({ hero, maxLevel }) {
   const themes = {
     "Barbarian King": {
-      header: "bg-gradient-to-b from-red-500 to-red-800",
-      border: "border-red-400",
-      glow: "shadow-red-900/30",
+      header: "bg-linear-to-b from-[#B91C3B] via-[#9E122D] to-[#7D0A20]",
+      bannerRim: "bg-[#E11D48]",
+      glow: "shadow-red-950/40",
     },
     "Archer Queen": {
-      header: "bg-gradient-to-b from-green-500 to-green-800",
-      border: "border-green-400",
-      glow: "shadow-green-900/30",
+      header: "bg-linear-to-b from-green-600 to-green-900",
+      bannerRim: "bg-green-400",
+      glow: "shadow-green-950/40",
     },
     "Minion Prince": {
-      header: "bg-gradient-to-b from-purple-600 to-purple-950",
-      border: "border-purple-400",
-      glow: "shadow-purple-900/30",
+      header: "bg-linear-to-b from-purple-600 to-purple-950",
+      bannerRim: "bg-purple-400",
+      glow: "shadow-purple-950/40",
     },
     "Grand Warden": {
-      header: "bg-gradient-to-b from-fuchsia-500 to-purple-800",
-      border: "border-fuchsia-400",
-      glow: "shadow-purple-900/30",
+      header: "bg-linear-to-b from-fuchsia-600 to-purple-900",
+      bannerRim: "bg-fuchsia-400",
+      glow: "shadow-purple-950/40",
     },
     "Royal Champion": {
-      header: "bg-gradient-to-b from-blue-500 to-blue-900",
-      border: "border-blue-400",
-      glow: "shadow-blue-900/30",
+      header: "bg-linear-to-b from-blue-600 to-blue-950",
+      bannerRim: "bg-blue-400",
+      glow: "shadow-blue-950/40",
     },
   };
 
   const theme = themes[hero.name] || {
-    header: "bg-gradient-to-b from-amber-500 to-amber-800",
-    border: "border-amber-400",
-    glow: "shadow-amber-900/30",
+    header: "bg-linear-to-b from-amber-500 to-amber-800",
+    bannerRim: "bg-amber-400",
+    glow: "shadow-amber-950/40",
   };
 
   const isMaxed = hero.level >= maxLevel;
+  const progress =
+    maxLevel > 0 ? Math.min(100, (hero.level / maxLevel) * 100) : 0;
+
+  const bannerClip = "polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%)";
 
   return (
-    <div className={`
-      relative overflow-hidden rounded-xl
-      border-2 ${theme.border}
-      bg-linear-to-b from-[#94765B] to-[#59432F]
-      shadow-xl ${theme.glow}
-      transition-all duration-300
-      hover:-translate-y-1 hover:shadow-2xl
-    `}>
-
-      {/* Hero colored header */}
-      <div className="relative h-19">
-        <div className={`
-             absolute inset-0
-             ${theme.header}
-             border-b-[5px] border-[#493323]
-             shadow-inner
-           `}
-          style={{
-            clipPath: "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)"
-          }}
-        />
-        {/* Crown */}
-        <div className="text-center text-white">Crown</div>
-        {/* Hero name */}
-        <h3 className="font-supercell text-center bottom-2 left-0 right-0 z-10
-           px-2 text-xs
-           tracking-wide text-white
-           drop-shadow-[2px_3px_2px_rgba(0,0,0,0.9)]
-           sm:text-sm
-         ">
-          {hero.name}
-        </h3>
-        <div className="flex w-full justify-center">
-          <div className="z-20 whitespace-nowrap rounded-lg border border-[#252525] bg-linear-to-b from-[#333333] to-[#111111] p-1 text-xs font-semibold text-white shadow-lg">
-            {hero.level}
-          </div>
-        </div>
-      </div>
-
-      {/* Hero artwork area */}
-      <div className="
-        relative flex h-55 items-center justify-center
-        overflow-hidden
-        bg-linear-to-b from-[#A98A6C] via-[#85664D] to-[#59432F]
-      ">
-
-        {/* Subtle background pattern */}
-        <div className="
+    <div
+      className={` mx-auto
+        group relative flex aspect-9/16 w-full max-w-65 flex-col
+        overflow-hidden rounded-2xl
+        border-[3px] border-[#1A120B]
+        bg-linear-to-b from-[#6C5440] via-[#594331] to-[#3B2B1E]
+        shadow-xl ${theme.glow}
+        transition-all duration-300
+        hover:-translate-y-1 hover:shadow-2xl
+      `}
+    >
+      {/* Subtle background pattern */}
+      <div
+        className="
           pointer-events-none absolute inset-0 opacity-10
           bg-[radial-gradient(circle_at_center,#ffffff_1px,transparent_1.5px)]
           bg-size-[18px_18px]
-        " />
+        "
+      />
 
-        {/* Hero image */}
+      {/* Overlapping V-shaped Hero Header */}
+      <div className="absolute inset-x-0 top-0 z-20 drop-shadow-[0_4px_4px_rgba(0,0,0,0.55)]">
+        {/* Outer dark border layer for the V-shape */}
+        <div className="bg-[#1A120B] pb-[3px]" style={{ clipPath: bannerClip }}>
+          {/* Inner highlight rim */}
+          <div
+            className={`${theme.bannerRim} pb-[2px]`}
+            style={{ clipPath: bannerClip }}
+          >
+            {/* Main colored banner */}
+            <div
+              className={`${theme.header} flex flex-col items-center px-2 pt-3 pb-5`}
+              style={{ clipPath: bannerClip }}
+            >
+              <h3
+                className="
+                  font-supercell text-center text-base leading-tight
+                  tracking-wide text-white
+                  drop-shadow-[0_2px_0_rgba(0,0,0,0.95)]
+                "
+              >
+                {hero.name}
+              </h3>
+
+              {/* Dark square level badge */}
+              <div
+                className="
+                  mt-1.5 min-w-[30px] rounded-md
+                  border-2 border-[#141414]
+                  bg-linear-to-b from-[#3A3A3A] to-[#1A1A1A]
+                  px-2 py-0.5 text-center text-xs font-black text-white
+                  shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]
+                "
+              >
+                {hero.level}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Hero Artwork (fills space between top banner and solid bottom panel) */}
+      <div className="relative flex-1 w-full overflow-hidden">
         <Image
           src={`/images/heroes/${hero.name}.png`}
-          width={220}
-          height={220}
+          fill
+          sizes="(max-width: 768px) 50vw, 260px"
           alt={hero.name}
           className="
-            relative z-10 h-full w-full
-            object-contain object-bottom
-            drop-shadow-[0_8px_8px_rgba(0,0,0,0.45)]
+            z-10 object-contain object-bottom pt-16
+            drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]
             transition-transform duration-300
-            hover:scale-110
+            group-hover:scale-105
           "
         />
-
-        {/* Level badge */}
-
       </div>
 
-      {/* Bottom information panel */}
-      <div className="
-        relative border-t-4 border-[#3D2B20]
-        bg-linear-to-b from-[#80634A] to-[#4D3A2C]
-        p-3
-      ">
-
-        {/* Level information */}
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#F4D7A3]">
+      {/* Solid Bottom Information Panel */}
+      <div
+        className="
+          relative z-20 shrink-0
+          border-t-[3px] border-[#1A120B]
+          bg-linear-to-b from-[#7A5E46] to-[#463426]
+          px-3 py-2.5
+          shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]
+        "
+      >
+        {/* Level info row */}
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#F4D7A3]">
             Hero Level
           </span>
 
-          <span className={`
-            rounded-md border border-black/30 px-2 py-1
-            text-xs font-black text-white shadow
-            ${isMaxed ? "bg-green-600" : "bg-[#37302A]"}
-          `}>
+          <span
+            className={`
+              rounded-md border border-black/50 px-2 py-0.5
+              text-xs font-black text-white shadow
+              ${isMaxed ? "bg-green-600" : "bg-[#2C241E]"}
+            `}
+          >
             {hero.level} / {maxLevel}
           </span>
         </div>
 
-        {/* Level progress */}
-        <div className="
-          h-3 overflow-hidden rounded-full
-          border border-black/50 bg-[#30271F]
-          shadow-inner
-        ">
+        {/* Progress bar */}
+        <div className="h-3 overflow-hidden rounded-full border-2 border-[#1A120B] bg-[#2B221B] shadow-inner">
           <div
             className={`
-              h-full rounded-full
-              transition-all duration-500
+              h-full rounded-full transition-all duration-500
               ${isMaxed
                 ? "bg-linear-to-b from-green-300 to-green-600"
-                : "bg-linear-to-b from-yellow-300 to-amber-600"
+                : "bg-linear-to-b from-yellow-300 to-amber-500"
               }
             `}
-            style={{
-              width: `${maxLevel > 0
-                ? Math.min(100, (hero.level / maxLevel) * 100)
-                : 0}%`
-            }}
+            style={{ width: `${progress}%` }}
           />
         </div>
 
-        {/* Max level status */}
-        <p className={`
-          mt-2 text-center text-xs font-black uppercase
-          tracking-wider
-          ${isMaxed ? "text-green-300" : "text-amber-200"}
-        `}>
+        {/* Status label */}
+        <p
+          className={`
+            mt-1.5 text-center text-[11px] font-black uppercase tracking-wider
+            ${isMaxed ? "text-green-300" : "text-amber-200"}
+          `}
+        >
           {isMaxed ? "MAX LEVEL" : "UPGRADE AVAILABLE"}
         </p>
-
       </div>
-
-    </div >
+    </div>
   );
 }
 
@@ -673,13 +676,12 @@ export default function Home() {
             </div>
           </Section>
 
-
           {/* Hero Equipment */}
           <Section
             title="🛡️ Hero Equipment"
             description="Check your equipment collection and upgrade levels."
           >
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
               {player.heroEquipment?.map((equipment) => {
                 const isMaxed = equipment.level >= equipment.maxLevel;
 
