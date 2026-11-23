@@ -4,23 +4,30 @@ import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
 // Reusable section wrapper
 
-function Section({ title, children, className = "" }) {
+function Section({
+  title,
+  description,
+  children,
+  className = ""
+}) {
   return (
-    <section
-      className={`
-        overflow-hidden rounded-2xl
-        border border-amber-400/20
-        bg-linear-to-br from-[#293244] to-[#1D2432]
-        shadow-lg shadow-black/20
-        ${className}
-      `}
-    >
-      <div className="border-b border-amber-400/20
-                      bg-black/10 px-5 py-4">
-        <h2 className="text-lg font-black tracking-wide
-                       text-amber-400 sm:text-xl">
+    <section className={`
+      overflow-hidden rounded-2xl
+      border border-amber-400/20
+      bg-linear-to-br from-[#293244] to-[#1D2432]
+      shadow-lg shadow-black/20
+      ${className}
+    `}>
+      <div className="border-b border-amber-400/20 bg-black/10 px-5 py-4">
+        <h2 className="text-lg font-black tracking-wide text-amber-400">
           {title}
         </h2>
+
+        {description && (
+          <p className="mt-1 text-xs text-slate-400">
+            {description}
+          </p>
+        )}
       </div>
 
       <div className="p-4 sm:p-6">
@@ -29,7 +36,6 @@ function Section({ title, children, className = "" }) {
     </section>
   );
 }
-
 // Reusable stat card
 function Stat({ label, value }) {
   return (
@@ -133,7 +139,6 @@ export default function Home() {
       const res = await fetch(
         `/api/player?tag=${encodeURIComponent(tag.trim())}`
       );
-
       const data = await res.json();
 
       if (!res.ok) {
@@ -472,7 +477,11 @@ export default function Home() {
           </section>
 
           {/* Heroes */}
-          <Section title="⚔️ Heroes">
+
+          <Section
+            title="⚔️ Heroes"
+            description="Your heroes and their current upgrade levels."
+          >
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {player.heroes?.map((hero) => {
                 const maxLevel = heroesLevel?.[hero.name] ?? hero.maxLevel;
@@ -522,38 +531,50 @@ export default function Home() {
           </Section>
 
           {/* Hero Equipment */}
-          <Section title="🛡️ Hero Equipment">
+          <Section
+            title="🛡️ Hero Equipment"
+            description="Check your equipment collection and upgrade levels."
+          >
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-              {player.heroEquipment?.map((equipment) => (
-                <div
-                  key={equipment.name}
-                  className={`relative flex flex-col items-center rounded-xl p-3 shadow-sm transition hover:scale-105 ${equipment.maxLevel === 27
-                    ? "bg-purple-900"
-                    : "bg-blue-600"
-                    }`}
-                >
-                  <Image
-                    src={`/images/HeroEquipments/${equipment.name}.png`}
-                    width={80}
-                    height={80}
-                    alt={equipment.name}
-                    className="h-14 w-14 object-contain sm:h-16 sm:w-16"
-                  />
+              {player.heroEquipment?.map((equipment) => {
+                const isMaxed = equipment.level >= equipment.maxLevel;
 
-                  <span className="mt-2 text-center text-xs font-bold text-white">
-                    {equipment.name}
-                  </span>
+                return (
+                  <div
+                    key={equipment.name}
+                    title={equipment.name}
+                    className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl p-2 shadow-sm transition hover:scale-105 ${equipment.maxLevel === 27
+                      ? "bg-purple-900"
+                      : "bg-blue-600"
+                      }`}
+                  >
+                    <Image
+                      src={`/images/HeroEquipments/${equipment.name}.png`}
+                      width={80}
+                      height={80}
+                      alt={equipment.name}
+                      className="h-full w-full object-contain"
+                    />
 
-                  <span className="absolute right-1 top-1 rounded-md bg-black/60 px-1.5 py-0.5 text-xs font-bold text-white">
-                    {equipment.level}
-                  </span>
-                </div>
-              ))}
+                    {/* Level Badge with Max-Level Glow */}
+                    <span
+                      className={`absolute right-1 top-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold sm:text-xs ${isMaxed
+                        ? "bg-amber-400 text-black shadow-[0_0_5px_#facc15,0_0_12px_#facc15]"
+                        : "bg-black/70 text-white"
+                        }`}
+                    >
+                      {equipment.level}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </Section>
 
           {/* Clan */}
-          <Section title="🏰 Clan">
+          <Section title="🏰 Clan"
+            description="Your clan identity, role, and contributions."
+          >
             {player.clan ? (
               <div className="flex flex-col items-center">
                 <div className="flex flex-col items-center gap-3 sm:flex-row">
@@ -583,15 +604,17 @@ export default function Home() {
 
           {/* Troops */}
           {/* Squads */}
-          <Section title="Squads Troops">
+          <Section title="Squads Troops" description="Your active army composition." >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {squads.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
               ))}
             </div>
           </Section>
-          {/* Home Village Troops */}
-          <Section title="⚔️ Elixer & Dark Elixer Troops">
+          {/* Elixer & Dark Elixer Troops */}
+          <Section title="⚔️ Elixer & Dark Elixer Troops"
+            description="Track your troop upgrade progress."
+          >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {homeTroops.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
@@ -600,7 +623,9 @@ export default function Home() {
           </Section>
 
           {/* Super Troops */}
-          <Section title="🔥 Super Troops">
+          <Section title="🔥 Super Troops"
+            description="Explore your boosted troop levels."
+          >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {superTroops.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
@@ -609,7 +634,9 @@ export default function Home() {
           </Section>
 
           {/* Siege Mechine */}
-          <Section title="Siege Mechine">
+          <Section title="Siege Mechine"
+            description="Your available siege machine upgrades."
+          >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {siegeMechines.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
@@ -618,7 +645,9 @@ export default function Home() {
           </Section>
 
           {/* Spells */}
-          <Section title="✨ Spells">
+          <Section title="✨ Spells"
+            description="Track your spell research progress."
+          >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {player.spells?.map((spell) => (
                 <LevelItem key={spell.name} item={spell} />
@@ -627,7 +656,9 @@ export default function Home() {
           </Section>
 
           {/* Pets */}
-          <Section title="Pets">
+          <Section title="Pets"
+            description="Check your companion collection and levels."
+          >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {pets.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
@@ -636,7 +667,9 @@ export default function Home() {
           </Section>
 
           {/* Builder Base Troops */}
-          <Section title="🔨 Builder Base Troops">
+          <Section title="🔨 Builder Base Troops"
+            description="Your Builder Base army progression."
+          >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {builderBaseTroops.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
@@ -644,7 +677,8 @@ export default function Home() {
             </div>
           </Section>
         </div>
-      )}
-    </main>
+      )
+      }
+    </main >
   );
 }
