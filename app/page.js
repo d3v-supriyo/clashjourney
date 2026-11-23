@@ -178,6 +178,18 @@ export default function Home() {
 
     loadPlayer(playerId);
   }
+  const squadNames = [
+    "Barch Squad",
+    "Giant Wizard Squad",
+    "Wall Breaker Squad",
+    "Minion Squad",
+    "Balloon Squad",
+    "Golem Witch Squad",
+    "Hog Rider Squad",
+    "Miner Squad",
+    "Healer Squad",
+    "P.E.K.K.A Titan Squad",
+  ];
   const superTroopNames = [
     "Super Barbarian",
     "Super Archer",
@@ -197,7 +209,18 @@ export default function Home() {
     "Ice Hound",
     "Super Bowler"
   ];
-  const petsNames = [
+  const siegeMechineNames = [
+    "Wall Wrecker",
+    "Battle Blimp",
+    "Stone Slammer",
+    "Siege Barracks",
+    "Log Launcher",
+    "Flame Flinger",
+    "Battle Drill",
+    "Troop Launcher",
+    "Sky Wagon",
+  ]
+  const petNames = [
     "L.A.S.S.I",
     "Mighty Yak",
     "Electro Owl",
@@ -213,20 +236,32 @@ export default function Home() {
 
   const troops = player?.troops ?? [];
 
+  const squads = troops.filter(
+    (troop) =>
+      troop.village === "home" && squadNames.includes(troop.name)
+  );
   const superTroops = troops.filter(
     (troop) =>
       troop.village === "home" &&
       superTroopNames.includes(troop.name)
   );
+  const siegeMechines = troops.filter(
+    (troop) =>
+      troop.village === "home" &&
+      siegeMechineNames.includes(troop.name)
+  );
   const pets = troops.filter(
     (troop) =>
       troop.village === "home" &&
-      petsNames.includes(troop.name)
+      petNames.includes(troop.name)
   );
   const homeTroops = troops.filter(
     (troop) =>
       troop.village === "home" &&
-      (!superTroopNames.includes(troop.name) && !petsNames.includes(troop.name))
+      (!superTroopNames.includes(troop.name) &&
+        !petNames.includes(troop.name) &&
+        !squadNames.includes(troop.name) &&
+        !siegeMechineNames.includes(troop.name))
   );
 
   const builderBaseTroops = troops.filter(
@@ -547,8 +582,16 @@ export default function Home() {
           </Section>
 
           {/* Troops */}
+          {/* Squads */}
+          <Section title="Squads Troops">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {squads.map((troop) => (
+                <LevelItem key={troop.name} item={troop} />
+              ))}
+            </div>
+          </Section>
           {/* Home Village Troops */}
-          <Section title="⚔️ Home Village Troops">
+          <Section title="⚔️ Elixer & Dark Elixer Troops">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {homeTroops.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
@@ -565,16 +608,25 @@ export default function Home() {
             </div>
           </Section>
 
-          {/* Builder Base Troops */}
-          <Section title="🔨 Builder Base Troops">
+          {/* Siege Mechine */}
+          <Section title="Siege Mechine">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {builderBaseTroops.map((troop) => (
+              {siegeMechines.map((troop) => (
                 <LevelItem key={troop.name} item={troop} />
               ))}
             </div>
           </Section>
-          {/* Pets */}
 
+          {/* Spells */}
+          <Section title="✨ Spells">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {player.spells?.map((spell) => (
+                <LevelItem key={spell.name} item={spell} />
+              ))}
+            </div>
+          </Section>
+
+          {/* Pets */}
           <Section title="Pets">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {pets.map((troop) => (
@@ -582,12 +634,12 @@ export default function Home() {
               ))}
             </div>
           </Section>
-          {/* Spells */}
 
-          <Section title="✨ Spells">
+          {/* Builder Base Troops */}
+          <Section title="🔨 Builder Base Troops">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {player.spells?.map((spell) => (
-                <LevelItem key={spell.name} item={spell} />
+              {builderBaseTroops.map((troop) => (
+                <LevelItem key={troop.name} item={troop} />
               ))}
             </div>
           </Section>
