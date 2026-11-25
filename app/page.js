@@ -7,6 +7,7 @@ import Stat from "./components/Stat";
 import HeroCard from "./components/HeroCard";
 import ItemGrid from "./components/ItemGrid";
 import SafeImage from "./components/SafeImage";
+import heroLevels from "@/data/data.json";
 import {
   SQUAD_NAMES,
   SUPER_TROOP_NAMES,
@@ -28,30 +29,8 @@ export default function Home() {
   const [player, setPlayer] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [allHeroLevels, setAllHeroLevels] = useState(null);
+  const allHeroLevels = heroLevels;
   const abortRef = useRef(null);
-
-  // Load heroes.json once on mount instead of once per search.
-  useEffect(() => {
-    let cancelled = false;
-
-    fetch("/data/data.json")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch hero level data");
-        return res.json();
-      })
-      .then((data) => {
-        if (!cancelled) setAllHeroLevels(data);
-      })
-      .catch(() => {
-        // Non-fatal: HeroCard falls back to the API's maxLevel.
-        if (!cancelled) setAllHeroLevels({});
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const loadPlayer = useCallback(async (rawTag) => {
     const tag = normalizeTag(rawTag);
@@ -124,11 +103,6 @@ export default function Home() {
 
     loadPlayer(playerId);
   }
-
-  // Hero max levels for this player's Town Hall
-  const heroesLevel = player
-    ? allHeroLevels?.[`th${player.townHallLevel}`] ?? {}
-    : {};
 
   // Categorize troops in a single pass
   const groups = useMemo(() => {
@@ -453,16 +427,29 @@ export default function Home() {
           {player.heroes?.length > 0 && (
             <Section
               title="⚔️ Heroes"
-              description="Your heroes and their current upgrade levels."
+              description="Heroes levels are based on current Town Hall & Builder Hall Levels"
             >
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {player.heroes.map((hero) => (
-                  <HeroCard
-                    key={hero.name}
-                    hero={hero}
-                    maxLevel={heroesLevel[hero.name] ?? hero.maxLevel ?? 1}
-                  />
-                ))}
+                {player.heroes.map((hero) => {
+                  const isBuilderHero = hero.village === "builderBase";
+
+                  const hallKey = isBuilderHero
+                    ? `bh${player.builderHallLevel}`
+                    : `th${player.townHallLevel}`;
+
+                  const maxLevel =
+                    allHeroLevels?.[hallKey]?.[hero.name] ??
+                    hero.maxLevel ??
+                    1;
+
+                  return (
+                    <HeroCard
+                      key={hero.name}
+                      hero={hero}
+                      maxLevel={maxLevel}
+                    />
+                  );
+                })}
               </div>
             </Section>
           )}

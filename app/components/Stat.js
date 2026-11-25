@@ -1,7 +1,7 @@
 // Reusable stat card. Accepts a number (formatted) or a string (shown as-is).
-export default function Stat({ label, value }) {
+export default function Stat({ label, value, fallback = 0 }) {
   const display =
-    typeof value === "number" ? value.toLocaleString() : value ?? 0;
+    typeof value === "number" ? value.toLocaleString() : value ?? fallback;
 
   return (
     <div

@@ -90,5 +90,26 @@
         "Grand Warden": "90",
         "Royal Champion": "60",
         "Dragon Duke": "30"
+    },
+    "bh5": {
+        "Battle Machine": "5"
+    },
+    "bh6": {
+        "Battle Machine": "10"
+    },
+    "bh7": {
+        "Battle Machine": "20"
+    },
+    "bh8": {
+        "Battle Machine": "25",
+        "Battle Copter": "25"
+    },
+    "bh9": {
+        "Battle Machine": "30",
+        "Battle Copter": "30"
+    },
+    "bh10": {
+        "Battle Machine": "35",
+        "Battle Copter": "35"
     }
 }
