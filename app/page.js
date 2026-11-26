@@ -423,33 +423,56 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Heroes */}
-          {player.heroes?.length > 0 && (
+          {/* Home Village Heroes */}
+          {player.heroes?.filter((hero) => hero.village === "home").length > 0 && (
             <Section
-              title="⚔️ Heroes"
-              description="Heroes levels are based on current Town Hall & Builder Hall Levels"
+              title="⚔️ Home Village Heroes"
+              description="Heroes levels are based on your current Town Hall level."
             >
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {player.heroes.map((hero) => {
-                  const isBuilderHero = hero.village === "builderBase";
+                {player.heroes
+                  .filter((hero) => hero.village === "home")
+                  .map((hero) => {
+                    const maxLevel =
+                      allHeroLevels?.[`th${player.townHallLevel}`]?.[hero.name] ??
+                      hero.maxLevel ??
+                      1;
 
-                  const hallKey = isBuilderHero
-                    ? `bh${player.builderHallLevel}`
-                    : `th${player.townHallLevel}`;
+                    return (
+                      <HeroCard
+                        key={hero.name}
+                        hero={hero}
+                        maxLevel={maxLevel}
+                      />
+                    );
+                  })}
+              </div>
+            </Section>
+          )}
 
-                  const maxLevel =
-                    allHeroLevels?.[hallKey]?.[hero.name] ??
-                    hero.maxLevel ??
-                    1;
+          {/* Builder Base Heroes */}
+          {player.heroes?.filter((hero) => hero.village === "builderBase").length > 0 && (
+            <Section
+              title="🔨 Builder Base Heroes"
+              description="Heroes levels are based on your current Builder Hall level."
+            >
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {player.heroes
+                  .filter((hero) => hero.village === "builderBase")
+                  .map((hero) => {
+                    const maxLevel =
+                      allHeroLevels?.[`bh${player.builderHallLevel}`]?.[hero.name] ??
+                      hero.maxLevel ??
+                      1;
 
-                  return (
-                    <HeroCard
-                      key={hero.name}
-                      hero={hero}
-                      maxLevel={maxLevel}
-                    />
-                  );
-                })}
+                    return (
+                      <HeroCard
+                        key={hero.name}
+                        hero={hero}
+                        maxLevel={maxLevel}
+                      />
+                    );
+                  })}
               </div>
             </Section>
           )}
@@ -549,7 +572,10 @@ export default function Home() {
                   title={section.title}
                   description={section.description}
                 >
-                  <ItemGrid items={section.items} />
+                  <ItemGrid
+                    items={section.items}
+                    isSuperTroop={section.key === "super"}
+                  />
                 </Section>
               )
           )}

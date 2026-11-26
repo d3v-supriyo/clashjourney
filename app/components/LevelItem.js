@@ -1,12 +1,12 @@
+
 import SafeImage from "./SafeImage";
 
 // Troop, spell, siege machine and pet card
-export default function LevelItem({ item }) {
+export default function LevelItem({ item, isSuperTroop = false }) {
   const maxLevel = item.maxLevel ?? 1;
   const currentLevel = item.level ?? 0;
   const isMaxed = currentLevel >= maxLevel;
 
-  // Guard against division by zero (would produce NaN / Infinity)
   const progress =
     maxLevel > 0 ? Math.min(100, (currentLevel / maxLevel) * 100) : 0;
 
@@ -30,28 +30,34 @@ export default function LevelItem({ item }) {
             {item.name}
           </span>
 
-          <span
-            className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold ${isMaxed ? "bg-green-500 text-white" : "bg-amber-400 text-black"
-              }`}
-          >
-            Lv. {currentLevel}/{maxLevel}
-          </span>
+          {!isSuperTroop && (
+            <span
+              className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold ${isMaxed
+                ? "bg-green-500 text-white"
+                : "bg-amber-400 text-black"
+                }`}
+            >
+              Lv. {currentLevel}/{maxLevel}
+            </span>
+          )}
         </div>
 
-        <div
-          role="progressbar"
-          aria-label={`${item.name} level`}
-          aria-valuenow={currentLevel}
-          aria-valuemin={0}
-          aria-valuemax={maxLevel}
-          className="mt-3 h-2 overflow-hidden rounded-full bg-slate-600"
-        >
+        {!isSuperTroop && (
           <div
-            className={`h-full rounded-full transition-all duration-500 ${isMaxed ? "bg-green-500" : "bg-amber-500"
-              }`}
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+            role="progressbar"
+            aria-label={`${item.name} level`}
+            aria-valuenow={currentLevel}
+            aria-valuemin={0}
+            aria-valuemax={maxLevel}
+            className="mt-3 h-2 overflow-hidden rounded-full bg-slate-600"
+          >
+            <div
+              className={`h-full rounded-full transition-all duration-500 ${isMaxed ? "bg-green-500" : "bg-amber-500"
+                }`}
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
