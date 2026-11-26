@@ -148,7 +148,7 @@ export default function Home() {
     {
       key: "super",
       title: "🔥 Super Troops",
-      description: "Explore your boosted troop levels.",
+      description: "Explore your unlocked super troops.",
       items: groups.superTroops,
     },
     {
