@@ -2,8 +2,8 @@
 export default function manifest() {
     return {
         name: 'Clash Journey',
-        short_name: 'MyApp',
-        description: 'Your Clash of Clans journey starts here.',
+        short_name: 'Clash Journey',
+        description: 'Clash Journey - Your Clash of Clans journey starts here.',
         start_url: '/',
         display: 'standalone',
         background_color: '#171B27',
