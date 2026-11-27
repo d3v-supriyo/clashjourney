@@ -6,12 +6,10 @@ body {
     linear-gradient(rgba(23, 27, 39, 0.82),
       rgba(23, 27, 39, 0.90)),
     url('/images/bg.png');
-
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-
   font-family: Arial, sans-serif;
 }
 
