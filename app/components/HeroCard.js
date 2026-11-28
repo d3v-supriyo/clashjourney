@@ -80,7 +80,7 @@ export default function HeroCard({ hero, maxLevel }) {
           sizes="(max-width: 768px) 50vw, 260px"
           alt={hero.name}
           className="
-            z-10 object-contain object-bottom pt-16
+            z-10 object-contain object-bottom
             drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]
             transition-transform duration-300
             group-hover:scale-105
