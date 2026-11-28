@@ -72,8 +72,8 @@ export default function HeroCard({ hero, maxLevel }) {
         </div>
       </div>
 
-      {/* Hero Artwork (fills space between top banner and solid bottom panel) */}
-      <div className="relative w-full flex-1 overflow-hidden">
+      {/* Hero Artwork */}
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden">
         <SafeImage
           src={`/images/heroes/${hero.name}.png`}
           fill
@@ -81,11 +81,11 @@ export default function HeroCard({ hero, maxLevel }) {
           alt={hero.name}
           className="
             z-10 object-contain object-bottom
+            scale-110
             drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]
             transition-transform duration-300
-            group-hover:scale-105
-          "
-        />
+            group-hover:scale-[1.2]
+          "/>
       </div>
 
       {/* Solid Bottom Information Panel */}
