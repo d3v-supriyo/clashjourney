@@ -124,7 +124,7 @@ export default function Navbar() {
                     bg-[#171D2A]
                     transition-all duration-300 md:hidden
                     ${menuOpen
-                        ? "max-h-40 opacity-100"
+                        ? "opacity-100"
                         : "max-h-0 opacity-0"
                     }
                 `}
