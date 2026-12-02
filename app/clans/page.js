@@ -134,7 +134,6 @@ export default function Clans() {
         setError("Please enter a clan tag.");
         return;
       }
-
       setQuery(tag);
       loadClan(tag);
       return;
