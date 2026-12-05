@@ -173,9 +173,6 @@ export default function About() {
                         ← Back to Clash Journey
                     </Link>
                 </div>
-
-
-
             </div>
         </main>
     );

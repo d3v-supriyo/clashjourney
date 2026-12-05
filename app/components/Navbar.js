@@ -12,7 +12,7 @@ export default function Navbar() {
     const navLinks = [
         { name: "Players", href: "/" },
         { name: "Clans", href: "/clans" },
-        { name: "Events", href: "/events" },
+        { name: "Ores Calc", href: "/orescalc" },
         { name: "About", href: "/about" },
     ];
 
