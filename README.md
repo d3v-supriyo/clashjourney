@@ -1,8 +1,7 @@
 <div align="center">
-![Clash Journey](/public/icon-192x192.png)
-# Clash Journey
-
-A fan-made Clash of Clans companion for exploring player profiles, clan information, and hero equipment upgrade costs.
+  <img src="public/icon-192x192.png" alt="Clash Journey" width="120" />
+  <h1>Clash Journey</h1>
+  <p>A fan-made Clash of Clans companion for exploring player profiles, clan information, and hero equipment upgrade costs.</p>
 </div>
 
 ##[Website](https://clashjourney.vercel.app/)
