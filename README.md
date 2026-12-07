@@ -1,4 +1,8 @@
+![Clash Journey](/public/icon-192x192.png)
 # Clash Journey
+[Website](https://clashjourney.vercel.app/)
+
+
 
 A fan-made Clash of Clans companion for exploring player profiles, clan information, and hero equipment upgrade costs.
 
