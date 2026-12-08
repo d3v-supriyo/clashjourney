@@ -490,9 +490,11 @@ export default function Home() {
                     <div
                       key={equipment.name}
                       title={equipment.name}
-                      className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl p-2 shadow-sm transition hover:scale-105 ${equipment.maxLevel === 27
-                        ? "bg-purple-900"
-                        : "bg-blue-600"
+                      className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl p-2 shadow-sm transition hover:scale-105 ${equipment.maxLevel === 33
+                        ? "bg-orange-400"
+                        : equipment.maxLevel === 27
+                          ? "bg-purple-900"
+                          : "bg-blue-600"
                         }`}
                     >
                       <SafeImage

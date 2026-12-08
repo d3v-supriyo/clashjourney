@@ -44,19 +44,19 @@ const oreInfo = [
         name: "Shiny Ore",
         key: "shiny",
         image: "/images/ores/Shiny Ore.png",
-        total: 56060,
+        total: 79760,
     },
     {
         name: "Glowy Ore",
         key: "glowy",
         image: "/images/ores/Glowy Ore.png",
-        total: 3720,
+        total: 5270,
     },
     {
         name: "Starry Ore",
         key: "starry",
         image: "/images/ores/Starry Ore.png",
-        total: 480,
+        total: 755,
     },
 ];
 
@@ -87,7 +87,7 @@ function OreSummaryCard({ ore }) {
 
 export default function OresCalculator() {
     const [currentLevel, setCurrentLevel] = useState(1);
-    const [targetLevel, setTargetLevel] = useState(27);
+    const [targetLevel, setTargetLevel] = useState(33);
 
     const requiredOres = oreCosts
         .filter(
@@ -154,12 +154,12 @@ export default function OresCalculator() {
                                     setCurrentLevel(value);
 
                                     if (value >= targetLevel) {
-                                        setTargetLevel(Math.min(27, value + 1));
+                                        setTargetLevel(Math.min(33, value + 1));
                                     }
                                 }}
                                 className="w-full rounded-xl bg-[#293244] px-3 py-3 font-bold text-slate-100 outline-none transition focus:ring-2 focus:ring-amber-400"
                             >
-                                {Array.from({ length: 27 }, (_, i) => i + 1).map(
+                                {Array.from({ length: 33 }, (_, i) => i + 1).map(
                                     (level) => (
                                         <option key={level} value={level}>
                                             Level {level}
@@ -187,7 +187,7 @@ export default function OresCalculator() {
                                 className="w-full rounded-xl bg-[#293244] px-3 py-3 font-bold text-slate-100 outline-none transition focus:ring-2 focus:ring-amber-400"
                             >
                                 {Array.from(
-                                    { length: 27 - currentLevel },
+                                    { length: 33 - currentLevel },
                                     (_, i) => currentLevel + i + 1
                                 ).map((level) => (
                                     <option key={level} value={level}>

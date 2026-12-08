@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - New Ores levels(level 28 - level 33) are added
-
+- New equipment Blizzard Axe added
 
 ## [1.2.0] - 2026-12-06
 
