@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.2.0] - 2026-12-07
+## [1.2.1] - 2026-12-08
+
+### Added
+- New Ores levels(level 28 - level 33) are added
+
+
+## [1.2.0] - 2026-12-06
 
 ### Changed
 - Redesigned the mobile navbar as a sidebar.

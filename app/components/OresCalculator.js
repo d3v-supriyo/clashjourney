@@ -31,6 +31,12 @@ const oreCosts = [
     { level: 25, shiny: 3400, glowy: 0, starry: 0 },
     { level: 26, shiny: 3500, glowy: 0, starry: 0 },
     { level: 27, shiny: 3600, glowy: 600, starry: 150 },
+    { level: 28, shiny: 3700, glowy: 0, starry: 0 },
+    { level: 29, shiny: 3800, glowy: 0, starry: 0 },
+    { level: 30, shiny: 3900, glowy: 760, starry: 135 },
+    { level: 31, shiny: 4000, glowy: 0, starry: 0 },
+    { level: 32, shiny: 4100, glowy: 0, starry: 0 },
+    { level: 33, shiny: 4200, glowy: 790, starry: 140 },
 ];
 
 const oreInfo = [
