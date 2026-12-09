@@ -7,7 +7,8 @@ import Stat from "./components/Stat";
 import HeroCard from "./components/HeroCard";
 import ItemGrid from "./components/ItemGrid";
 import SafeImage from "./components/SafeImage";
-import heroLevels from "@/data/data.json";
+import heroLevels from "@/lib/heroLevels";
+import EQUIPMENTS_FILTER from "@/lib/equipmentsFilter";
 import {
   SQUAD_NAMES,
   SUPER_TROOP_NAMES,
@@ -15,7 +16,7 @@ import {
   PET_NAMES,
   ROLE_LABELS,
   ERROR_MESSAGES,
-} from "/lib/constants";
+} from "@/lib/constants";
 
 // Clash tags never contain the letter O (it's always zero), so fix that too.
 function normalizeTag(raw) {
@@ -477,49 +478,100 @@ export default function Home() {
           )}
 
           {/* Hero Equipment */}
-          {player.heroEquipment?.length > 0 && (
-            <Section
-              title="🛡️ Hero Equipment"
-              description="Check your equipment collection and upgrade levels."
-            >
-              <div className="grid grid-cols-4 gap-2 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-                {player.heroEquipment.map((equipment) => {
-                  const isMaxed = equipment.level >= equipment.maxLevel;
 
-                  return (
-                    <div
-                      key={equipment.name}
-                      title={equipment.name}
-                      className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl p-2 shadow-sm transition hover:scale-105 ${equipment.maxLevel === 33
-                        ? "bg-orange-400"
-                        : equipment.maxLevel === 27
-                          ? "bg-purple-900"
-                          : "bg-blue-600"
-                        }`}
-                    >
-                      <SafeImage
-                        src={`/images/HeroEquipments/${equipment.name}.png`}
-                        width={80}
-                        height={80}
-                        alt={`${equipment.name}, level ${equipment.level}`}
-                        className="h-full w-full object-contain"
-                      />
+          <Section
+            title="🛡️ Hero Equipment"
+            description="Check your equipment collection and upgrade levels."
+          >
+            <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
+              {Object.entries(EQUIPMENTS_FILTER).map(
+                ([heroName, equipmentNames]) => (
+                  <div
+                    key={heroName}
+                    className="overflow-hidden rounded-xl border border-white/10 bg-[#293244]"
+                  >
+                    <div className="flex items-center gap-1.5 p-1.5 sm:gap-2 sm:p-2">
 
-                      {/* Level Badge with Max-Level Glow */}
-                      <span
-                        className={`absolute right-1 top-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold sm:text-xs ${isMaxed
-                          ? "bg-amber-400 text-black shadow-[0_0_5px_#facc15,0_0_12px_#facc15]"
-                          : "bg-black/70 text-white"
-                          }`}
+                      {/* Hero Icon */}
+                      <div
+                        className="
+                               h-9 w-7
+                               shrink-0 overflow-hidden rounded-md bg-slate-300
+                               sm:h-14 sm:w-10
+                             "
                       >
-                        {equipment.level}
-                      </span>
+                        <SafeImage
+                          src={`/images/heroes/icons/${heroName}.png`}
+                          width={100}
+                          height={136}
+                          alt={heroName.replaceAll("_", " ")}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+
+                      {/* Equipment - ALWAYS 2 ROWS */}
+                      <div className="grid min-w-0 flex-1 grid-flow-col grid-cols-4 grid-rows-[repeat(2,auto)] gap-2 lg:gap-3">
+                        {equipmentNames.map((equipmentName, index) => {
+                          const equipment = player.heroEquipment?.find(
+                            (item) => item.name === equipmentName
+                          );
+                          const isOwned = !!equipment;
+                          const isMaxed =
+                            isOwned && equipment.level >= equipment.maxLevel;
+
+                          return (
+                            <div
+                              key={equipmentName}
+                              title={
+                                isOwned
+                                  ? `${equipmentName} - Level ${equipment.level}`
+                                  : `${equipmentName} - Not owned`
+                              }
+                              className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg p-1 shadow-sm transition hover:scale-105 ${isOwned
+                                ? equipment.maxLevel === 33
+                                  ? "bg-orange-400"
+                                  : equipment.maxLevel === 27
+                                    ? "bg-purple-900"
+                                    : "bg-blue-600"
+                                : "bg-zinc-700"
+                                }`}
+                            >
+                              <SafeImage
+                                src={`/images/HeroEquipments/${equipmentName}.png`}
+                                width={80}
+                                height={80}
+                                alt={equipmentName}
+                                className={`h-full w-full object-contain ${!isOwned ? "grayscale opacity-50" : ""
+                                  }`}
+                              />
+
+                              {isOwned && (
+                                <span
+                                  className={`absolute bottom-0.5 left-0.5 rounded-md px-1 py-0.5 text-[9px] font-bold sm:text-xs ${isMaxed
+                                    ? "bg-amber-400 text-black shadow-[0_0_5px_#facc15,0_0_12px_#facc15]"
+                                    : "bg-black/75 text-white"
+                                    }`}
+                                >
+                                  {equipment.level}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                        {/* Blank slot */}
+                        {equipmentNames.length % 2 !== 0 && (
+                          <div
+                            aria-hidden="true"
+                            className="aspect-square w-full rounded-lg border border-white/5 bg-black/10"
+                          />
+                        )}
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
-            </Section>
-          )}
+                  </div>
+                )
+              )}
+            </div>
+          </Section>
 
           {/* Clan */}
           <Section
