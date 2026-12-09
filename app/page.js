@@ -510,7 +510,12 @@ export default function Home() {
                       </div>
 
                       {/* Equipment - ALWAYS 2 ROWS */}
-                      <div className="grid min-w-0 flex-1 grid-flow-col grid-cols-4 grid-rows-[repeat(2,auto)] gap-2 lg:gap-3">
+                      <div
+                        className={`grid min-w-0 flex-1 gap-2 lg:gap-3 ${equipmentNames.length >= 9
+                          ? "grid-cols-5 grid-rows-2"
+                          : "grid-flow-col grid-cols-4 grid-rows-2"
+                          }`}
+                      >
                         {equipmentNames.map((equipmentName, index) => {
                           const equipment = player.heroEquipment?.find(
                             (item) => item.name === equipmentName
@@ -559,7 +564,7 @@ export default function Home() {
                           );
                         })}
                         {/* Blank slot */}
-                        {equipmentNames.length % 2 !== 0 && (
+                        {equipmentNames.length < 9 && equipmentNames.length % 2 !== 0 && (
                           <div
                             aria-hidden="true"
                             className="aspect-square w-full rounded-lg border border-white/5 bg-black/10"
