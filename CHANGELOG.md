@@ -2,10 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.2.2] - 2026-12-09
+## [1.3.0] - 2026-12-09
+### Added
+- Calculator for actual equipment levels
 ### Changed
 - Categorized hero equipment by hero
-- Removed background from the icon
+- Removed background from the icon 
 
 ## [1.2.1] - 2026-12-08
 ### Added

@@ -67,6 +67,8 @@ export default function Home() {
 
       setPlayer(data);
 
+      // Save the searched player tag
+      localStorage.setItem("clashJourneyPlayerTag", data.tag || tag);
       // Keep the URL shareable / refreshable
       window.history.replaceState(null, "", `?tag=${encodeURIComponent(tag)}`);
     } catch (err) {
@@ -478,7 +480,6 @@ export default function Home() {
           )}
 
           {/* Hero Equipment */}
-
           <Section
             title="🛡️ Hero Equipment"
             description="Check your equipment collection and upgrade levels."
@@ -491,8 +492,6 @@ export default function Home() {
                     className="overflow-hidden rounded-xl border border-white/10 bg-[#293244]"
                   >
                     <div className="flex items-center gap-1.5 p-1.5 sm:gap-2 sm:p-2">
-
-                      {/* Hero Icon */}
                       <div
                         className="
                                h-9 w-7
@@ -508,8 +507,6 @@ export default function Home() {
                           className="h-full w-full object-contain"
                         />
                       </div>
-
-                      {/* Equipment - ALWAYS 2 ROWS */}
                       <div
                         className={`grid min-w-0 flex-1 gap-2 lg:gap-3 ${equipmentNames.length >= 9
                           ? "grid-cols-5 grid-rows-2"
