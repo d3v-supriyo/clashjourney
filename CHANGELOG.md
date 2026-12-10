@@ -1,16 +1,17 @@
-# CHANGELOG
+# Changelog
 
 All notable changes to this project will be documented in this file.
 
 ## [1.2.2] - 2026-12-09
-### CHANGED
-- Hero equipment is now categorized by hero
+### Changed
+- Categorized hero equipment by hero
+- Removed background from the icon
 
 ## [1.2.1] - 2026-12-08
-### ADDED
-- New Ores levels(level 28 - level 33) are added
-- New equipment Blizzard Axe added
+### Added
+- New ore levels (28–33)
+- New equipment: Blizzard Axe
 
 ## [1.2.0] - 2026-12-06
-### CHANGED
-- Redesigned the mobile navbar as a sidebar.
+### Changed
+- Redesigned the mobile navbar as a sidebar
