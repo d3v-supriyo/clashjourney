@@ -61,7 +61,7 @@ export default function Navbar() {
                         "
                     >
                         <Image
-                            src="/icon-192x192.png"
+                            src="/icon.png"
                             width={192}
                             height={192}
                             alt="Clash Journey logo"
@@ -154,7 +154,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 tabIndex={menuOpen ? 0 : -1}
                 className={`
-                    fixed inset-0 z-[60] bg-black/60
+                    fixed inset-0 z-60 bg-black/60
                     transition-opacity duration-300 md:hidden
                     ${menuOpen
                         ? "visible opacity-100"
@@ -169,7 +169,7 @@ export default function Navbar() {
                 aria-label="Mobile navigation"
                 aria-hidden={!menuOpen}
                 className={`
-                    fixed inset-y-0 left-0 z-[70]
+                    fixed inset-y-0 left-0 z-70
                     flex w-72 max-w-[85vw] flex-col
                     border-r border-amber-400/20
                     bg-[#171D2A] shadow-2xl
@@ -193,7 +193,7 @@ export default function Navbar() {
                         className="flex items-center gap-2"
                     >
                         <Image
-                            src="/icon-192x192.png"
+                            src="/icon.png"
                             width={192}
                             height={192}
                             alt="Clash Journey logo"
@@ -236,12 +236,6 @@ export default function Navbar() {
 
                 {/* Sidebar Navigation */}
                 <div className="flex-1 px-3 py-5">
-                    <p className="
-                        mb-3 px-3 text-xs font-bold
-                        uppercase tracking-widest text-slate-500
-                    ">
-                        Navigation
-                    </p>
 
                     <div className="flex flex-col gap-2">
                         {navLinks.map((link) => (
