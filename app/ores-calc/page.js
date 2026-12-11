@@ -183,6 +183,8 @@ export default function OresCalc() {
             return;
         }
 
+        setPlayerTag(tag);
+
         try {
             setPlayerLoading(true);
             setPlayerError("");
@@ -203,11 +205,7 @@ export default function OresCalc() {
             setPlayerTag(data.tag || tag);
 
             // Remember the last successfully loaded player.
-            localStorage.setItem(
-                "clashJourneyPlayerTag",
-                data.tag || tag
-            );
-
+            localStorage.setItem("pTag", JSON.stringify({ tag: data.tag || tag, expiry: Date.now() + 300000 }));
             // Reset selections and targets for the newly loaded player.
             setSelectedEquipment({});
             setTargetLevels({});
@@ -221,13 +219,28 @@ export default function OresCalc() {
 
     // Automatically load the last player searched on the Home page.
     useEffect(() => {
-        const savedTag = localStorage.getItem(
-            "clashJourneyPlayerTag"
-        );
+        const savedTag = localStorage.getItem("pTag");
+        if (!savedTag) return;
 
-        if (savedTag) {
-            setPlayerTag(savedTag);
-            loadPlayer(savedTag);
+        try {
+            const saved = JSON.parse(savedTag);
+
+            if (
+                typeof saved.tag !== "string" ||
+                typeof saved.expiry !== "number" ||
+                Date.now() >= saved.expiry
+            ) {
+                localStorage.removeItem("pTag");
+                return;
+            }
+
+            const restoreTimer = setTimeout(() => {
+                loadPlayer(saved.tag);
+            }, 0);
+
+            return () => clearTimeout(restoreTimer);
+        } catch {
+            localStorage.removeItem("pTag");
         }
     }, [loadPlayer]);
 

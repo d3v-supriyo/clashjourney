@@ -67,8 +67,8 @@ export default function Home() {
 
       setPlayer(data);
 
-      // Save the searched player tag
-      localStorage.setItem("clashJourneyPlayerTag", data.tag || tag);
+      localStorage.setItem("pTag", JSON.stringify({ tag: data.tag || tag, expiry: Date.now() + 300000 }));
+
       // Keep the URL shareable / refreshable
       window.history.replaceState(null, "", `?tag=${encodeURIComponent(tag)}`);
     } catch (err) {
@@ -561,12 +561,17 @@ export default function Home() {
                           );
                         })}
                         {/* Blank slot */}
-                        {equipmentNames.length < 9 && equipmentNames.length % 2 !== 0 && (
+                        {Array.from({
+                          length: equipmentNames.length < 9
+                            ? 8 - equipmentNames.length
+                            : 10 - equipmentNames.length,
+                        }).map((_, index) => (
                           <div
+                            key={`blank-${index}`}
                             aria-hidden="true"
                             className="aspect-square w-full rounded-lg border border-white/5 bg-black/10"
                           />
-                        )}
+                        ))}
                       </div>
                     </div>
                   </div>
