@@ -67,8 +67,7 @@ export default function Home() {
 
       setPlayer(data);
 
-      localStorage.setItem("pTag", JSON.stringify({ tag: data.tag || tag, expiry: Date.now() + 300000 }));
-
+      localStorage.setItem("clashJourneyPlayerTag", data.tag || tag);
       // Keep the URL shareable / refreshable
       window.history.replaceState(null, "", `?tag=${encodeURIComponent(tag)}`);
     } catch (err) {
@@ -89,9 +88,11 @@ export default function Home() {
   // Auto-load from ?tag= in the URL
   useEffect(() => {
     const tag = new URLSearchParams(window.location.search).get("tag");
+
     if (tag) {
-      setPlayerId(tag);
-      loadPlayer(tag);
+      const normalized = normalizeTag(tag);
+      setPlayerId(normalized);
+      loadPlayer(normalized);
     }
   }, [loadPlayer]);
 
@@ -104,6 +105,19 @@ export default function Home() {
     }
 
     loadPlayer(playerId);
+  }
+  function clearPlayerSearch() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+
+    setPlayerId("");
+    setPlayer(null);
+    setLoading(false);
+    setError("");
+    localStorage.removeItem("clashJourneyPlayerTag");
+
+    // Remove the player tag from the URL
+    window.history.replaceState(null, "", window.location.pathname);
   }
 
   // Categorize troops in a single pass
@@ -199,17 +213,42 @@ export default function Home() {
         <label htmlFor="player-tag" className="sr-only">
           Player tag
         </label>
-        <input
-          id="player-tag"
-          type="text"
-          value={playerId}
-          onChange={(e) => setPlayerId(e.target.value)}
-          placeholder="Enter player tag (e.g. #9GLGC9R2V)"
-          autoComplete="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          className="min-w-0 flex-1 rounded-xl border-2 border-amber-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-amber-400 sm:text-base"
-        />
+
+        <div className="relative min-w-0 flex-1">
+          <input
+            id="player-tag"
+            type="text"
+            value={playerId}
+            onChange={(e) => setPlayerId(e.target.value)}
+            placeholder="Enter player tag (e.g. #9GLGC9R2V)"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            className="w-full rounded-xl border-2 border-amber-200 bg-white px-4 py-3 pr-12 text-sm outline-none transition focus:border-amber-400 sm:text-base"
+          />
+
+          {playerId && (
+            <button
+              type="button"
+              onClick={clearPlayerSearch}
+              aria-label="Clear player tag"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-red-100 hover:text-red-500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
 
         <button
           type="submit"
@@ -219,6 +258,7 @@ export default function Home() {
           {loading ? "Searching..." : "Search Player"}
         </button>
       </form>
+
 
       {error && (
         <p
