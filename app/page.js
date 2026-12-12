@@ -224,7 +224,11 @@ export default function Home() {
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            className="w-full rounded-xl border-2 border-amber-200 bg-white px-4 py-3 pr-12 text-sm outline-none transition focus:border-amber-400 sm:text-base"
+            className="w-full rounded-xl border border-amber-400/30
+              bg-[#252C3B] text-white placeholder:text-slate-500
+              focus:ring-2 focus:ring-amber-400/10
+              px-4 py-3 pr-12 text-sm outline-none transition
+              focus:border-amber-400 sm:text-base"
           />
 
           {playerId && (

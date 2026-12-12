@@ -442,11 +442,8 @@ export default function OresCalc() {
                                     height={48}
                                     className="h-10 w-10 object-contain sm:h-12 sm:w-12"
                                 />
-                                <p className="mt-2 text-lg font-extrabold text-white sm:text-2xl">
+                                <p className="mt-2 font-supercell text-lg text-white sm:text-2xl">
                                     {formatNumber(requiredOres[ore.key])}
-                                </p>
-                                <p className="mt-1 text-center text-[11px] text-slate-300 sm:text-xs">
-                                    {ore.name}
                                 </p>
                             </div>
                         ))}
