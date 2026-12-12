@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import EQUIPMENTS_FILTER from "@/lib/equipmentsFilter";
 import { oreCosts, oreInfo } from "@/lib/oreCosts";
@@ -19,7 +18,6 @@ function normalizeTag(raw) {
     return cleaned ? `#${cleaned}` : "";
 }
 
-// Calculate the cost for one equipment item.
 function calculateEquipmentCost(currentLevel, targetLevel) {
     return oreCosts
         .filter(
@@ -151,14 +149,17 @@ export default function OresCalc() {
     const [player, setPlayer] = useState(null);
     const [playerLoading, setPlayerLoading] = useState(false);
     const [playerError, setPlayerError] = useState("");
-
     const [selectedEquipment, setSelectedEquipment] = useState({});
     const [targetLevels, setTargetLevels] = useState({});
+    const abortRef = useRef(null);
 
     function clearPlayerSearch() {
+        abortRef.current?.abort();
+        abortRef.current = null;
         setPlayerTag("");
         setPlayer(null);
         setPlayerError("");
+        setPlayerLoading(false);
         setSelectedEquipment({});
         setTargetLevels({});
         localStorage.removeItem("clashJourneyPlayerTag");
@@ -171,13 +172,18 @@ export default function OresCalc() {
             setPlayerError("Please enter a player tag.");
             return;
         }
+        setPlayerTag(tag);
+        abortRef.current?.abort();
+        const controller = new AbortController();
+        abortRef.current = controller;
 
         try {
             setPlayerLoading(true);
             setPlayerError("");
 
             const res = await fetch(
-                `/api/player?tag=${encodeURIComponent(tag)}`
+                `/api/player?tag=${encodeURIComponent(tag)}`,
+                { signal: controller.signal }
             );
 
             const data = await res.json();
@@ -190,35 +196,38 @@ export default function OresCalc() {
 
             setPlayer(data);
             setPlayerTag(data.tag || tag);
-
-            // Remember the last successfully loaded player.
             localStorage.setItem(
                 "clashJourneyPlayerTag",
                 data.tag || tag
             );
-            // Reset selections and targets for the newly loaded player.
             setSelectedEquipment({});
             setTargetLevels({});
         } catch (error) {
+            if (error.name === "AbortError") return;
+
             setPlayer(null);
             setPlayerError(error.message || "Something went wrong.");
         } finally {
-            setPlayerLoading(false);
+            if (abortRef.current === controller) {
+                abortRef.current = null;
+                setPlayerLoading(false);
+            }
         }
     }, []);
 
-    // Automatically load the last player searched on the Home page.
     useEffect(() => {
         const savedTag = localStorage.getItem(
             "clashJourneyPlayerTag"
         );
-        if (savedTag) {
-            setPlayerTag(savedTag);
+        if (!savedTag) return;
+
+        const timeoutId = window.setTimeout(() => {
             loadPlayer(savedTag);
-        }
+        }, 0);
+
+        return () => window.clearTimeout(timeoutId);
     }, [loadPlayer]);
 
-    // Build equipment groups using the same mapping as the player page.
     const equipmentGroups = useMemo(() => {
         if (!player?.heroEquipment) return [];
 
@@ -239,7 +248,6 @@ export default function OresCalc() {
             })
             .filter((group) => group.items.length > 0);
 
-        // Include any owned equipment not present in EQUIPMENTS_FILTER.
         const knownNames = new Set(
             Object.values(EQUIPMENTS_FILTER).flat()
         );
@@ -258,7 +266,6 @@ export default function OresCalc() {
         return groups;
     }, [player]);
 
-    // Sum the ore costs for all selected equipment.
     const requiredOres = useMemo(() => {
         return equipmentGroups.reduce(
             (total, group) => {
@@ -333,7 +340,6 @@ export default function OresCalc() {
         <main className="mx-auto mb-8 w-full max-w-5xl px-3 py-4 sm:px-5">
             <div className="rounded-[22px] border border-[#3A4050] bg-[#171B27] p-3 shadow-xl sm:p-5">
 
-                {/* Header */}
                 <header className="mb-5 text-center">
                     <h1 className="font-supercell text-xl font-bold text-amber-400 sm:text-2xl">
                         ORES CALCULATOR
@@ -343,7 +349,6 @@ export default function OresCalc() {
                     </p>
                 </header>
 
-                {/* Player search */}
                 <section className="mb-5 rounded-xl bg-[#202838] p-3 sm:p-4">
                     <form
                         onSubmit={(event) => {
@@ -414,7 +419,6 @@ export default function OresCalc() {
                     )}
                 </section>
 
-                {/* Ore totals */}
                 <section className="mb-5">
                     <div className="mb-3 flex items-center justify-between">
                         <h2 className="text-base font-bold text-slate-100">
@@ -451,7 +455,6 @@ export default function OresCalc() {
 
                 <div className="my-5 border-t border-[#3A4050]" />
 
-                {/* Equipment list */}
                 {!player && !playerLoading && (
                     <div className="rounded-xl bg-[#293244] p-6 text-center">
                         <p className="text-lg font-bold text-white">
