@@ -7,7 +7,7 @@ import Stat from "./components/Stat";
 import HeroCard from "./components/HeroCard";
 import ItemGrid from "./components/ItemGrid";
 import SafeImage from "./components/SafeImage";
-import heroLevels from "@/lib/heroLevels";
+import armyLevels from "@/lib/armyLevels";
 import EQUIPMENTS_FILTER from "@/lib/equipmentsFilter";
 
 import ModelViewer from "@/components/ModelViewer";
@@ -32,7 +32,7 @@ export default function Home() {
   const [player, setPlayer] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const allHeroLevels = heroLevels;
+  const allHeroLevels = armyLevels.heroes;
   const abortRef = useRef(null);
 
   const loadPlayer = useCallback(async (rawTag) => {
@@ -485,7 +485,6 @@ export default function Home() {
                       allHeroLevels?.[`th${player.townHallLevel}`]?.[hero.name] ??
                       hero.maxLevel ??
                       1;
-
                     return (
                       <HeroCard
                         key={hero.name}
