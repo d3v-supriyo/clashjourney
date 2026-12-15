@@ -9,6 +9,9 @@ import ItemGrid from "./components/ItemGrid";
 import SafeImage from "./components/SafeImage";
 import heroLevels from "@/lib/heroLevels";
 import EQUIPMENTS_FILTER from "@/lib/equipmentsFilter";
+
+import ModelViewer from "@/components/ModelViewer";
+
 import {
   SQUAD_NAMES,
   SUPER_TROOP_NAMES,
@@ -685,6 +688,7 @@ export default function Home() {
           )}
         </div>
       )}
+      <ModelViewer modelPath="/models/Barbarian King.glb" />
     </main>
   );
 }
