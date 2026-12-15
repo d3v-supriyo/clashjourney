@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
-## [1.3.0] - 2026-12-15
+## [1.4.0] - 2026-12-15
 ### Added
 - Added 3D Barbarian King models
 

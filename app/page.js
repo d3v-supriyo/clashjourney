@@ -266,7 +266,6 @@ export default function Home() {
         </button>
       </form>
 
-
       {error && (
         <p
           role="alert"
@@ -478,7 +477,7 @@ export default function Home() {
               title="⚔️ Home Village Heroes"
               description="Heroes levels are based on your current Town Hall level."
             >
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-3 items-stretch">
                 {player.heroes
                   .filter((hero) => hero.village === "home")
                   .map((hero) => {
@@ -505,7 +504,7 @@ export default function Home() {
               title="🔨 Builder Base Heroes"
               description="Heroes levels are based on your current Builder Hall level."
             >
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-3 items-stretch">
                 {player.heroes
                   .filter((hero) => hero.village === "builderBase")
                   .map((hero) => {
@@ -687,8 +686,8 @@ export default function Home() {
               )
           )}
         </div>
-      )}
-      <ModelViewer modelPath="/models/Barbarian King.glb" />
+      ) || <ModelViewer modelPath="/models/Barbarian King.glb" />}
+
     </main>
   );
 }

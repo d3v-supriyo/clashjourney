@@ -5,7 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import { Environment, OrbitControls } from "@react-three/drei";
 import { AnimatedModel } from "./AnimatedModel";
 
-export default function ModelViewer({ modelPath, className = "h-115 w-full border p-2" }) {
+export default function ModelViewer({ modelPath, className = "h-115 w-full my-2" }) {
 
     return (
 
