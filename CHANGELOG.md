@@ -2,14 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.4.1] - 2026-12-19
+## [1.5.0] - 2026-12-19
 ### Added
-- One more supercell font added
+- Added a new Rewards page
+- Added another Supercell font
 
-- Added 3D Barbarian King models
 ## [1.4.0] - 2026-12-15
 ### Added
-- Added 3D Barbarian King models
+- Added 3D Barbarian King models to homepage
 
 ## [1.3.0] - 2026-12-09
 ### Added

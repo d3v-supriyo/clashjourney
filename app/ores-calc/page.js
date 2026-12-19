@@ -145,7 +145,6 @@ function EquipmentCard({
 }
 
 export default function OresCalc() {
-    const [playerTag, setPlayerTag] = useState("");
     const [player, setPlayer] = useState(null);
     const [playerLoading, setPlayerLoading] = useState(false);
     const [playerError, setPlayerError] = useState("");
@@ -153,32 +152,19 @@ export default function OresCalc() {
     const [targetLevels, setTargetLevels] = useState({});
     const abortRef = useRef(null);
 
-    function clearPlayerSearch() {
-        abortRef.current?.abort();
-        abortRef.current = null;
-        setPlayerTag("");
-        setPlayer(null);
-        setPlayerError("");
-        setPlayerLoading(false);
-        setSelectedEquipment({});
-        setTargetLevels({});
-        localStorage.removeItem("clashJourneyPlayerTag");
-    }
-
-    const loadPlayer = useCallback(async (rawTag) => {
+    const loadPlayer = useCallback(async (rawTag, background = false) => {
         const tag = normalizeTag(rawTag);
 
         if (!tag) {
             setPlayerError("Please enter a player tag.");
             return;
         }
-        setPlayerTag(tag);
         abortRef.current?.abort();
         const controller = new AbortController();
         abortRef.current = controller;
 
         try {
-            setPlayerLoading(true);
+            if (!background) setPlayerLoading(true);
             setPlayerError("");
 
             const res = await fetch(
@@ -195,7 +181,10 @@ export default function OresCalc() {
             }
 
             setPlayer(data);
-            setPlayerTag(data.tag || tag);
+            localStorage.setItem(
+                "clashJourneyPlayerData",
+                JSON.stringify(data)
+            );
             localStorage.setItem(
                 "clashJourneyPlayerTag",
                 data.tag || tag
@@ -205,12 +194,12 @@ export default function OresCalc() {
         } catch (error) {
             if (error.name === "AbortError") return;
 
-            setPlayer(null);
+            if (!background) setPlayer(null);
             setPlayerError(error.message || "Something went wrong.");
         } finally {
             if (abortRef.current === controller) {
                 abortRef.current = null;
-                setPlayerLoading(false);
+                if (!background) setPlayerLoading(false);
             }
         }
     }, []);
@@ -221,11 +210,23 @@ export default function OresCalc() {
         );
         if (!savedTag) return;
 
+        const savedData = localStorage.getItem("clashJourneyPlayerData");
+        if (savedData) {
+            try {
+                setPlayer(JSON.parse(savedData));
+            } catch {
+                localStorage.removeItem("clashJourneyPlayerData");
+            }
+        }
+
         const timeoutId = window.setTimeout(() => {
-            loadPlayer(savedTag);
+            loadPlayer(savedTag, true);
         }, 0);
 
-        return () => window.clearTimeout(timeoutId);
+        return () => {
+            window.clearTimeout(timeoutId);
+            abortRef.current?.abort();
+        };
     }, [loadPlayer]);
 
     const equipmentGroups = useMemo(() => {
@@ -339,7 +340,6 @@ export default function OresCalc() {
     return (
         <main className="mx-auto mb-8 w-full max-w-5xl px-3 py-4 sm:px-5">
             <div className="rounded-[22px] border border-[#3A4050] bg-[#171B27] p-3 shadow-xl sm:p-5">
-
                 <header className="mb-5 text-center">
                     <h1 className="font-supercell text-xl font-bold text-amber-400 sm:text-2xl">
                         ORES CALCULATOR
@@ -349,56 +349,10 @@ export default function OresCalc() {
                     </p>
                 </header>
 
-                <section className="mb-5 rounded-xl bg-[#202838] p-3 sm:p-4">
-                    <form
-                        onSubmit={(event) => {
-                            event.preventDefault();
-                            loadPlayer(playerTag);
-                        }}
-                        className="flex flex-col gap-2 sm:flex-row"
-                    >
-                        <div className="relative min-w-0 flex-1">
-                            <input
-                                type="text"
-                                value={playerTag}
-                                onChange={(event) => setPlayerTag(event.target.value)}
-                                placeholder="Enter player tag (e.g. #9GLGC9R2V)"
-                                className="w-full rounded-lg border border-slate-600 bg-[#171B27] px-3 py-3 pr-11 text-sm text-white outline-none focus:border-amber-400"
-                            />
-
-                            {playerTag && (
-                                <button
-                                    type="button"
-                                    onClick={clearPlayerSearch}
-                                    aria-label="Clear player tag"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-red-500/20 hover:text-red-400"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="20"
-                                        height="20"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.5"
-                                        strokeLinecap="round"
-                                    >
-                                        <path d="M18 6 6 18M6 6l12 12" />
-                                    </svg>
-                                </button>
-                            )}
-                        </div>
-                    </form>
-
+                <section className="mb-5">
                     {playerError && (
-                        <p className="mt-3 text-sm text-red-400">
+                        <p role="alert" className="mx-auto mt-4 max-w-2xl rounded-lg bg-red-100 p-3 text-center text-sm font-semibold text-red-600">
                             {playerError}
-                        </p>
-                    )}
-
-                    {playerLoading && (
-                        <p className="mt-3 text-center text-xs text-slate-400">
-                            Loading player equipment...
                         </p>
                     )}
 
@@ -455,10 +409,10 @@ export default function OresCalc() {
                 {!player && !playerLoading && (
                     <div className="rounded-xl bg-[#293244] p-6 text-center">
                         <p className="text-lg font-bold text-white">
-                            Load your Clash of Clans player
+                            No player loaded
                         </p>
                         <p className="mt-2 text-sm text-slate-400">
-                            Your owned Hero Equipment and current levels will appear here.
+                            Search for a player on the home page to load their Hero Equipment here.
                         </p>
                     </div>
                 )}

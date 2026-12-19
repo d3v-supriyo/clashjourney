@@ -14,6 +14,7 @@ export default function Navbar() {
         { name: "Players", href: "/" },
         { name: "Clans", href: "/clans" },
         { name: "Ores Calc", href: "/ores-calc" },
+        { name: "Rewards", href: "/rewards" },
         { name: "About", href: "/about" },
     ];
 

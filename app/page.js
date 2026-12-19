@@ -71,6 +71,7 @@ export default function Home() {
       setPlayer(data);
 
       localStorage.setItem("clashJourneyPlayerTag", data.tag || tag);
+      localStorage.setItem("clashJourneyPlayerData", JSON.stringify(data));
       // Keep the URL shareable / refreshable
       window.history.replaceState(null, "", `?tag=${encodeURIComponent(tag)}`);
     } catch (err) {
@@ -118,6 +119,7 @@ export default function Home() {
     setLoading(false);
     setError("");
     localStorage.removeItem("clashJourneyPlayerTag");
+    localStorage.removeItem("clashJourneyPlayerData");
 
     // Remove the player tag from the URL
     window.history.replaceState(null, "", window.location.pathname);
