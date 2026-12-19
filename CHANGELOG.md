@@ -1,6 +1,12 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [1.4.1] - 2026-12-19
+### Added
+- One more supercell font added
+
+- Added 3D Barbarian King models
 ## [1.4.0] - 2026-12-15
 ### Added
 - Added 3D Barbarian King models

@@ -10,7 +10,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  font-family: Arial, sans-serif;
+  font-family: "backbeat", sans-serif;
 }
 
 @font-face {
@@ -20,7 +20,17 @@ body {
   font-style: normal;
 }
 
+@font-face {
+  font-family: "backbeat";
+  src: url("/fonts/CCBackBeat-Light_5.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
 
 .font-supercell {
   font-family: "supercell", sans-serif;
+}
+
+.font-backbeat {
+  font-family: "backbeat", sans-serif;
 }
