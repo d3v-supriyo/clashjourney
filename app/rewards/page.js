@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Rewards from "@/lib/journeyRewards";
 import { normalizeTag } from "@/lib/tags";
 
@@ -9,7 +10,6 @@ export default function HeroesJourney() {
     const [player, setPlayer] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-
     const abortRef = useRef(null);
 
     const loadPlayer = useCallback(async (rawTag, background = false) => {
@@ -21,7 +21,6 @@ export default function HeroesJourney() {
         }
 
         abortRef.current?.abort();
-
         const controller = new AbortController();
         abortRef.current = controller;
 
@@ -84,7 +83,6 @@ export default function HeroesJourney() {
     }, [loadPlayer]);
 
     const equipment = player?.heroEquipment || [];
-
     const getEquipment = (name) =>
         equipment.find((item) => item.name.toLowerCase() === name.toLowerCase());
 
@@ -97,269 +95,281 @@ export default function HeroesJourney() {
         );
         const total = list.reduce((sum, h) => sum + (h.level || 0), 0);
         const max = list.reduce((sum, h) => sum + (h.maxLevel || 0), 0);
-
-        return {
-            totalHeroLevel: total,
-            maxHeroLevel: max,
-            heroesList: list,
-        };
+        return { totalHeroLevel: total, maxHeroLevel: max, heroesList: list };
     }, [player]);
 
-    const timelineMax = maxHeroLevel > 0 ? maxHeroLevel : 400;
-
     return (
-        <main className="mx-auto mb-8 w-full max-w-5xl px-3 py-4 sm:px-5">
-            <div className="rounded-[22px] border border-[#3A4050] bg-[#171B27] p-3 text-slate-100 shadow-xl sm:p-5">
-                {/* Header */}
-                <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-baseline gap-2">
-                        <h1 className="font-supercell text-lg sm:text-xl">
-                            Hero Journey
+        <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+            <div className="coc-window-metal mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
+                <div className="overflow-hidden rounded-xl border-2 border-[#3e3a36]">
+                    {/* Dark illuminated showcase header */}
+                    <div className="bg-gradient-to-b from-[#172133] via-[#222f46] to-[#1a1816] px-4 py-5 text-center sm:px-6">
+                        <h1 className="coc-text font-supercell text-xl tracking-wide sm:text-3xl">
+                            Hero Journey Rewards
                         </h1>
-                        <span className="text-xs text-neutral-500">
-                            {ownedCount}/{Rewards.length}
-                        </span>
-                    </div>
-                    {player && (
-                        <div className="flex items-center gap-3">
-                            <div className="rounded-md border border-[#3A4050] bg-[#202124] px-2.5 py-1 text-xs">
-                                <span className="text-neutral-400">Total Hero Lv. </span>
-                                <span className="font-bold text-amber-400">
-                                    {totalHeroLevel}
-                                </span>
-                                {maxHeroLevel > 0 && (
-                                    <span className="text-neutral-500">
-                                        {" "}
-                                        / {maxHeroLevel}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                    )}
-                </header>
+                        <p className="mt-1.5 text-xs font-semibold text-[#e6dfd3]/85 sm:text-sm">
+                            Track your milestone equipment unlocks across your total Hero levels.
+                        </p>
 
-                {/* Player Information */}
-                {player && !loading && (
-                    <div className="mb-4 flex items-center justify-between border-b border-[#3A4050] pb-3">
-                        <div>
-                            <p className="text-sm font-bold text-white">
-                                {player.name}
-                            </p>
-                            <p className="mt-1 text-xs text-neutral-500">
-                                {player.tag}
-                            </p>
-                        </div>
-                        <div className="flex items-center gap-6 text-right">
-                            <div>
-                                <p className="text-sm font-bold text-amber-400">
-                                    {totalHeroLevel}
-                                    {maxHeroLevel > 0 ? ` / ${maxHeroLevel}` : ""}
-                                </p>
-                                <p className="text-[10px] text-neutral-500">
-                                    Total Hero Level
-                                </p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-bold text-amber-400">
-                                    {ownedCount}/{Rewards.length}
-                                </p>
-                                <p className="text-[10px] text-neutral-500">
-                                    Equipment Owned
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-                {/* Error */}
-                {error && (
-                    <p
-                        role="alert"
-                        className="mx-auto mb-4 max-w-2xl rounded-lg bg-red-100 p-3 text-center text-sm font-semibold text-red-600"
-                    >
-                        {error}
-                    </p>
-                )}
-
-                {/* Loading */}
-                {loading && (
-                    <div className="py-10 text-center text-sm text-neutral-400">
-                        Loading player data...
-                    </div>
-                )}
-
-                {/* Empty State */}
-                {!player && !loading && !error && (
-                    <div className="py-6 text-center text-sm text-neutral-500">
-                        Search for a player on the home page to view their Hero Journey.
-                    </div>
-                )}
-                {!loading && (
-                    <section>
-                        <div className="relative overflow-x-auto py-5 scrollbar-thin scrollbar-thumb-neutral-700">
-                            <div className="flex min-w-max">
-                                {Rewards.map((reward, index) => {
-                                    const owned = player ? getEquipment(reward.name) : null;
-                                    const available = player
-                                        ? totalHeroLevel >= reward.points
-                                        : false;
-                                    const segStart = index === 0 ? 0 : Rewards[index - 1].points;
-                                    const segEnd = reward.points;
-                                    const segSpan = Math.max(1, segEnd - segStart);
-                                    const milestoneLv = segEnd;
-                                    // Proportional column width with floor/ceiling so cards & labels never clip
-                                    const pxPerPoint = 5.5;
-                                    const minColWidth = 84;
-                                    const maxColWidth = 180;
-                                    const colWidth = Math.min(
-                                        maxColWidth,
-                                        Math.max(minColWidth, Math.round(segSpan * pxPerPoint))
-                                    );
-                                    const segFillPct = player
-                                        ? Math.min(
-                                            100,
-                                            Math.max(0, ((totalHeroLevel - segStart) / segSpan) * 100)
-                                        )
-                                        : 0;
-                                    const reached = player ? totalHeroLevel >= segEnd : false;
-                                    const isCurrent =
-                                        player && totalHeroLevel >= segStart && totalHeroLevel < segEnd;
-                                    return (
-                                        <div
-                                            key={reward.name}
-                                            style={{ width: `${colWidth}px` }}
-                                            className="relative flex shrink-0 flex-col items-center justify-between"
-                                        >
-                                            <div className="flex w-full flex-col items-center">
-                                                <div
-                                                    className={`relative flex h-18.5 w-18.5 items-center justify-center rounded-xl border bg-[#202123] transition-all hover:border-amber-400 sm:h-20.5 sm:w-20.5 ${owned
-                                                        ? "border-amber-400/70"
-                                                        : available
-                                                            ? "border-[#414141]"
-                                                            : "border-[#303030]"
-                                                        }`}
-                                                >
-                                                    <Image
-                                                        src={`/images/hero-journey-rewards/${reward.name}.png`}
-                                                        alt={reward.name}
-                                                        width={70}
-                                                        height={70}
-                                                        className={`h-16.25 w-16.25 object-contain p-1 ${!available ? "opacity-30 grayscale" : ""
-                                                            }`}
-                                                    />
-                                                    {owned && (
-                                                        <div className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#111] bg-emerald-500 text-[11px] font-bold text-white">
-                                                            ✓
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                {/* Points */}
-                                                <p className="mt-2 text-sm font-bold text-white">{reward.points}</p>
-
-                                                {/* Equipment Name */}
-                                                <p className="mt-1 px-1 text-center text-[10px] leading-tight text-neutral-400">
-                                                    {reward.name}
-                                                </p>
-
-                                                {/* Ownership Status */}
-                                                <p
-                                                    className={`mt-1 text-[9px] font-semibold ${previewMode
-                                                        ? "text-neutral-500"
-                                                        : owned
-                                                            ? "text-emerald-400"
-                                                            : available
-                                                                ? "text-amber-400"
-                                                                : "text-neutral-600"
-                                                        }`}
-                                                >
-                                                    {previewMode
-                                                        ? "Preview"
-                                                        : owned
-                                                            ? `Lv. ${owned.level}`
-                                                            : available
-                                                                ? "Available"
-                                                                : "Locked"}
-                                                </p>
-                                            </div>
-
-                                            {/* Bottom group: Always aligned on one horizontal track */}
-                                            <div className="relative mt-4 flex w-full flex-col items-center">
-                                                <div className="relative h-1.5 w-full bg-[#252A38]">
-                                                    <div
-                                                        className="h-full bg-amber-400 transition-all duration-500"
-                                                        style={{ width: `${segFillPct}%` }}
-                                                    />
-                                                </div>
-                                                <div
-                                                    className={`-mt-2.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border ${reached
-                                                        ? "border-amber-200 bg-amber-400"
-                                                        : isCurrent
-                                                            ? "border-amber-400 bg-[#171B27]"
-                                                            : "border-[#3A4050] bg-[#171B27]"
-                                                        }`}
-                                                >
-                                                    {isCurrent && (
-                                                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                                                    )}
-                                                </div>
-                                                <span
-                                                    className={`mt-1 text-[9px] font-semibold ${reached ? "text-amber-400" : "text-neutral-500"
-                                                        }`}
-                                                >
-                                                    Lv.{milestoneLv}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        {heroesList.length > 0 && (
-                            <div className="mb-3 flex flex-wrap gap-1.5 border-t border-[#3A4050] pt-3">
-                                {heroesList.map((hero) => (
-                                    <div
-                                        key={hero.name}
-                                        className="flex items-center gap-1.5 rounded-md border border-[#3A4050] bg-[#1B2030] px-2 py-1 text-[11px]"
-                                    >
-                                        <span className="text-neutral-300">
-                                            {hero.name}
-                                        </span>
-                                        <span className="font-bold text-amber-400">
-                                            {hero.level}
-                                        </span>
-                                        {hero.maxLevel > 0 && (
-                                            <span className="text-neutral-500">
-                                                /{hero.maxLevel}
-                                            </span>
-                                        )}
+                        {player && !loading && (
+                            <div className="mt-4 flex flex-col items-center gap-3">
+                                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                                    <div className="coc-ore-pill rounded-xl px-4 py-2 text-left">
+                                        <p className="coc-text-sm font-supercell text-sm">
+                                            {player.name}
+                                        </p>
+                                        <p className="font-mono text-[11px] font-bold text-[#d4cfc4]">
+                                            {player.tag}
+                                        </p>
                                     </div>
-                                ))}
+                                    <div className="coc-ore-pill rounded-xl px-4 py-2 text-center">
+                                        <p className="text-[9px] font-extrabold uppercase tracking-wider text-[#d4cfc4]">
+                                            Hero Level
+                                        </p>
+                                        <p className="coc-text-sm font-supercell text-sm text-[#ffe26b]">
+                                            {totalHeroLevel}
+                                            {maxHeroLevel > 0 ? ` / ${maxHeroLevel}` : ""}
+                                        </p>
+                                    </div>
+                                    <div className="coc-ore-pill rounded-xl px-4 py-2 text-center">
+                                        <p className="text-[9px] font-extrabold uppercase tracking-wider text-[#d4cfc4]">
+                                            Owned
+                                        </p>
+                                        <p className="coc-text-sm font-supercell text-sm text-[#b6ec4f]">
+                                            {ownedCount} / {Rewards.length}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {heroesList.length > 0 && (
+                                    <div className="flex flex-wrap justify-center gap-1.5">
+                                        {heroesList.map((hero) => (
+                                            <div
+                                                key={hero.name}
+                                                className="coc-ore-pill flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px]"
+                                            >
+                                                <span className="font-bold text-[#ece7dc]">
+                                                    {hero.name}
+                                                </span>
+                                                <span className="coc-level-badge-max rounded px-1.5 py-0.5 font-supercell text-[9px]">
+                                                    {hero.level}
+                                                </span>
+                                                {hero.maxLevel > 0 && (
+                                                    <span className="font-mono text-[10px] text-[#bdb6a8]">
+                                                        /{hero.maxLevel}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         )}
 
-                        <div className="mt-2 border-t border-[#3A4050] pt-3">
-                            <div className="flex items-center justify-between text-xs text-neutral-500">
-                                <span>Hero Equipment Collection</span>
-                                <span className="font-semibold text-neutral-300">
-                                    {previewMode
-                                        ? "Enter tag to track progress"
-                                        : `${ownedCount} / ${Rewards.length} Owned • Hero Lv. ${totalHeroLevel}${maxHeroLevel > 0 ? `/${maxHeroLevel}` : ""}`}
-                                </span>
+                        {error && (
+                            <p
+                                role="alert"
+                                className="mx-auto mt-4 max-w-2xl rounded-xl border-2 border-[#6e1212] bg-gradient-to-b from-[#e84545] to-[#b51d1d] p-3 text-center font-supercell text-xs text-white"
+                            >
+                                {error}
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Light warm-grey Rewards Track Tray */}
+                    <div className="coc-surface-stone-tray border-x-0 border-b-0 p-3 sm:p-5">
+                        {loading && (
+                            <div
+                                role="status"
+                                aria-live="polite"
+                                className="h-56 animate-pulse rounded-xl border-2 border-[#8c887f] bg-[#c7c5be]"
+                            >
+                                <span className="sr-only">Loading player data…</span>
                             </div>
-                            <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#292929]">
-                                <div
-                                    className="h-full rounded-full bg-amber-400 transition-all"
-                                    style={{
-                                        width: previewMode
-                                            ? "0%"
-                                            : `${(ownedCount / Rewards.length) * 100}%`,
-                                    }}
-                                />
+                        )}
+
+                        {!player && !loading && !error && (
+                            <div className="coc-row-cream mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3">
+                                <p className="text-xs font-extrabold text-[#4c4539] sm:text-sm">
+                                    Preview mode — search for a player on the Players tab to track your progress.
+                                </p>
+                                <Link
+                                    href="/"
+                                    className="coc-btn-green rounded-lg px-4 py-2 font-supercell text-[11px]"
+                                >
+                                    Search Player →
+                                </Link>
                             </div>
-                        </div>
-                    </section>
-                )}
+                        )}
+
+                        {!loading && (
+                            <div className="coc-tray-stone rounded-xl p-3 sm:p-4">
+                                <div className="relative overflow-x-auto py-3">
+                                    <div className="flex min-w-max">
+                                        {Rewards.map((reward, index) => {
+                                            const owned = player ? getEquipment(reward.name) : null;
+                                            const available = player
+                                                ? totalHeroLevel >= reward.points
+                                                : false;
+                                            const segStart = index === 0 ? 0 : Rewards[index - 1].points;
+                                            const segEnd = reward.points;
+                                            const segSpan = Math.max(1, segEnd - segStart);
+                                            const milestoneLv = segEnd;
+                                            const pxPerPoint = 5.5;
+                                            const minColWidth = 94;
+                                            const maxColWidth = 180;
+                                            const colWidth = Math.min(
+                                                maxColWidth,
+                                                Math.max(minColWidth, Math.round(segSpan * pxPerPoint))
+                                            );
+                                            const segFillPct = player
+                                                ? Math.min(
+                                                    100,
+                                                    Math.max(0, ((totalHeroLevel - segStart) / segSpan) * 100)
+                                                )
+                                                : 0;
+                                            const reached = player ? totalHeroLevel >= segEnd : false;
+                                            const isCurrent =
+                                                player && totalHeroLevel >= segStart && totalHeroLevel < segEnd;
+
+                                            const tileClass = owned
+                                                ? "coc-tile-gold"
+                                                : available
+                                                    ? "coc-tile-blue"
+                                                    : "coc-tile-gray";
+
+                                            return (
+                                                <div
+                                                    key={reward.name}
+                                                    style={{ width: `${colWidth}px` }}
+                                                    className="relative flex shrink-0 flex-col items-center justify-between"
+                                                >
+                                                    <div className="flex w-full flex-col items-center">
+                                                        <div
+                                                            className={`relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl p-1 transition hover:scale-105 ${tileClass}`}
+                                                        >
+                                                            {(owned || available) && (
+                                                                <span
+                                                                    aria-hidden="true"
+                                                                    className="pointer-events-none absolute inset-x-0 top-0 h-[38%] bg-gradient-to-b from-white/35 to-transparent"
+                                                                />
+                                                            )}
+                                                            <Image
+                                                                src={`/images/hero-journey-rewards/${reward.name}.png`}
+                                                                alt={reward.name}
+                                                                width={70}
+                                                                height={70}
+                                                                className={`relative z-10 h-16 w-16 object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] ${!available && !owned ? "opacity-40 grayscale" : ""
+                                                                    }`}
+                                                            />
+                                                            {owned && (
+                                                                <div className="absolute right-1 top-1 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-[#203b09] bg-gradient-to-b from-[#b6ec4f] to-[#5aa314] text-[10px] font-black text-white shadow">
+                                                                    ✓
+                                                                </div>
+                                                            )}
+                                                        </div>
+
+                                                        <p className="coc-text-sm mt-2 font-supercell text-xs">
+                                                            {reward.points}
+                                                        </p>
+
+                                                        <p className="mt-0.5 px-1 text-center text-[10px] font-extrabold leading-tight text-[#3d362d]">
+                                                            {reward.name}
+                                                        </p>
+
+                                                        <span
+                                                            className={`mt-1 rounded px-2 py-0.5 font-supercell text-[9px] ${previewMode
+                                                                ? "coc-stat-pill text-[#5c5448]"
+                                                                : owned
+                                                                    ? "coc-level-badge-max"
+                                                                    : available
+                                                                        ? "coc-btn-green"
+                                                                        : "coc-level-badge opacity-70"
+                                                                }`}
+                                                        >
+                                                            {previewMode
+                                                                ? "Preview"
+                                                                : owned
+                                                                    ? `Lv. ${owned.level}`
+                                                                    : available
+                                                                        ? "Ready"
+                                                                        : "Locked"}
+                                                        </span>
+                                                    </div>
+
+                                                    {/* Horizontal CoC progress track */}
+                                                    <div className="relative mt-5 flex w-full flex-col items-center">
+                                                        <div className="relative h-3 w-full overflow-hidden border-y-2 border-[#2a2520] bg-[#4c463f] shadow-[inset_0_2px_2px_rgba(0,0,0,0.45)]">
+                                                            <div
+                                                                className="relative h-full bg-gradient-to-b from-[#b6ec4f] via-[#73c421] to-[#4f920e] transition-all duration-500"
+                                                                style={{ width: `${segFillPct}%` }}
+                                                            >
+                                                                <span
+                                                                    aria-hidden="true"
+                                                                    className="pointer-events-none absolute inset-x-0 top-0 h-[40%] bg-white/35"
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            className={`-mt-4 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#2a2520] shadow ${reached
+                                                                ? "bg-gradient-to-b from-[#ffe26b] to-[#cf8204]"
+                                                                : isCurrent
+                                                                    ? "bg-[#b6ec4f]"
+                                                                    : "bg-[#8f8980]"
+                                                                }`}
+                                                        >
+                                                            {isCurrent && (
+                                                                <span className="h-2 w-2 rounded-full bg-white" />
+                                                            )}
+                                                        </div>
+                                                        <span
+                                                            className={`mt-1 font-supercell text-[9px] ${reached ? "text-[#9c6300]" : "text-[#5a5347]"
+                                                                }`}
+                                                        >
+                                                            Lv.{milestoneLv}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* Bottom Collection Bar */}
+                                <div className="mt-4 border-t-2 border-[#b4afa2] pt-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span className="font-supercell text-[11px] text-[#3b342b]">
+                                            Hero Equipment Collection
+                                        </span>
+                                        <span className="font-supercell text-[11px] text-[#5e8f13]">
+                                            {previewMode
+                                                ? "Enter tag to track"
+                                                : `${ownedCount} / ${Rewards.length} Owned • Hero Lv. ${totalHeroLevel}${maxHeroLevel > 0 ? `/${maxHeroLevel}` : ""}`}
+                                        </span>
+                                    </div>
+                                    <div className="mt-2 h-3.5 overflow-hidden rounded-full border-2 border-[#2a2520] bg-[#4c463f] shadow-[inset_0_2px_3px_rgba(0,0,0,0.55)]">
+                                        <div
+                                            className={`relative h-full transition-all duration-500 ${ownedCount >= Rewards.length && !previewMode
+                                                ? "bg-gradient-to-b from-[#ffe26b] via-[#f5b316] to-[#cf8204]"
+                                                : "bg-gradient-to-b from-[#b6ec4f] via-[#73c421] to-[#4f920e]"
+                                                }`}
+                                            style={{
+                                                width: previewMode
+                                                    ? "0%"
+                                                    : `${(ownedCount / Rewards.length) * 100}%`,
+                                            }}
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className="pointer-events-none absolute inset-x-0 top-0 h-[40%] bg-white/35"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
         </main>
     );

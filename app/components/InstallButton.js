@@ -42,7 +42,10 @@ export default function InstallButton() {
     // Android / Desktop button
     if (deferredPrompt) {
         return (
-            <button onClick={handleInstallClick} className='w-36 mx-auto font-bold shadow-xl m-2 p-2 rounded-xl bg-amber-400 cursor-pointer'>
+            <button
+                onClick={handleInstallClick}
+                className="coc-btn-green mx-auto my-3 w-44 cursor-pointer rounded-xl px-4 py-2.5 font-supercell text-xs tracking-wide"
+            >
                 Install App
             </button>
         );
@@ -51,7 +54,7 @@ export default function InstallButton() {
     // iOS Safari instruction banner
     if (isIOS) {
         return (
-            <div style={{ padding: '10px', background: '#f0f0f0', borderRadius: '8px' }}>
+            <div className="coc-row-cream mx-auto my-3 max-w-md rounded-xl px-4 py-3 text-center text-xs font-bold text-[#2f2922]">
                 To install this app: tap <strong>Share</strong> and select <strong>Add to Home Screen</strong>.
             </div>
         );

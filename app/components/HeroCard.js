@@ -3,147 +3,105 @@ import { HERO_THEMES, DEFAULT_HERO_THEME } from "/lib/constants";
 
 const bannerClip = "polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%)";
 
+// Exact match to official Clash of Clans Hero Hall cards (Reference 2)
 export default function HeroCard({ hero, maxLevel }) {
   const theme = HERO_THEMES[hero.name] ?? DEFAULT_HERO_THEME;
-
-  const isMaxed = hero.level >= maxLevel;
-  const progress =
-    maxLevel > 0 ? Math.min(100, (hero.level / maxLevel) * 100) : 0;
+  const safeMax = Math.max(1, Number(maxLevel) || 1);
+  const currentLevel = Math.max(0, Math.min(hero.level ?? 0, safeMax));
+  const isMaxed = currentLevel >= safeMax;
+  const progress = Math.min(100, (currentLevel / safeMax) * 100);
+  const remaining = Math.max(0, safeMax - currentLevel);
 
   return (
     <div
-      className={`mx-auto
-        group relative flex aspect-9/16 w-full max-w-65 flex-col
-        overflow-hidden rounded-2xl
-        border-[3px] border-[#1A120B]
-        bg-linear-to-b from-[#6C5440] via-[#594331] to-[#3B2B1E]
-        shadow-xl ${theme.glow}
-        transition-all duration-300
-        hover:-translate-y-1 hover:shadow-2xl
-      `}
+      className="group relative mx-auto flex aspect-[9/16] w-full max-w-60 flex-col overflow-hidden rounded-xl border-[3px] border-[#1c140e] bg-gradient-to-b from-[#695240] via-[#4f3b2d] to-[#32251b] shadow-[inset_0_1px_0_rgba(255,228,196,0.22),0_4px_0_rgba(0,0,0,0.45)] transition duration-200 hover:-translate-y-0.5"
     >
-      {/* Subtle background pattern */}
+      {/* Subtle radial dot pattern */}
       <div
-        className="
-          pointer-events-none absolute inset-0 opacity-10
-          bg-[radial-gradient(circle_at_center,#ffffff_1px,transparent_1.5px)]
-          bg-size-[18px_18px]
-        "
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,#f5e4cc_1px,transparent_1.5px)] bg-[length:16px_16px]"
       />
 
-      {/* Overlapping V-shaped Hero Header */}
-      <div className="absolute inset-x-0 top-0 z-20 drop-shadow-[0_4px_4px_rgba(0,0,0,0.55)]">
-        {/* Outer dark border layer for the V-shape */}
-        <div className="bg-[#1A120B] pb-0.75" style={{ clipPath: bannerClip }}>
-          {/* Inner highlight rim */}
+      {/* Overlapping V-shaped Colored Hero Banner (Reference 2 exact style) */}
+      <div className="absolute inset-x-0 top-0 z-20 drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]">
+        <div className="bg-[#1c140e] pb-[3px]" style={{ clipPath: bannerClip }}>
           <div
-            className={`${theme.bannerRim} pb-0.5`}
+            className={`${theme.bannerRim} pb-[2px]`}
             style={{ clipPath: bannerClip }}
           >
-            {/* Main colored banner */}
             <div
-              className={`${theme.header} flex flex-col items-center px-2 pt-3 pb-5`}
+              className={`${theme.header} flex flex-col items-center px-1.5 pb-4 pt-2.5`}
               style={{ clipPath: bannerClip }}
             >
-              <h3
-                className="
-                  font-supercell text-center text-base leading-tight
-                  tracking-wide text-white
-                  drop-shadow-[0_2px_0_rgba(0,0,0,0.95)]
-                "
-              >
+              <h3 className="coc-text-sm w-full truncate text-center font-supercell text-[10px] leading-tight tracking-wide sm:text-xs">
                 {hero.name}
               </h3>
 
-              {/* Dark square level badge */}
+              {/* Iconic centered dark square level badge (gold when maxed) */}
               <div
-                className="
-                  mt-1.5 min-w-7.5 rounded-md
-                  border-2 border-[#141414]
-                  bg-linear-to-b from-[#3A3A3A] to-[#1A1A1A]
-                  px-2 py-0.5 text-center text-xs font-black text-white
-                  shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]
-                "
+                className={`mt-1.5 flex min-w-7 items-center justify-center rounded-md px-1.5 py-0.5 font-supercell text-[11px] leading-none sm:text-xs ${isMaxed ? "coc-level-badge-max" : "coc-level-badge"
+                  }`}
               >
-                {hero.level}
+                {currentLevel}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Hero Artwork */}
-      <div className="relative min-h-0 w-full flex-1 overflow-hidden">
+      {/* Full-height Hero Artwork */}
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-gradient-to-b from-transparent via-[#2b1f17]/15 to-[#1f1610]/70">
         <SafeImage
           src={`/images/heroes/${hero.name}.png`}
           fill
-          sizes="(max-width: 768px) 50vw, 260px"
+          sizes="(max-width: 768px) 50vw, 240px"
           alt={hero.name}
-          className="
-            z-10 object-contain object-bottom
-            scale-110
-            drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]
-            transition-transform duration-300
-            group-hover:scale-[1.2]
-          "/>
+          className="z-10 scale-110 object-contain object-bottom drop-shadow-[0_10px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-[1.18]"
+        />
       </div>
 
-      {/* Solid Bottom Information Panel */}
-      <div
-        className="
-          relative z-20 shrink-0
-          border-t-[3px] border-[#1A120B]
-          bg-linear-to-b from-[#7A5E46] to-[#463426]
-          px-3 py-2.5
-          shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]
-        "
-      >
-        {/* Level info row */}
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#F4D7A3]">
-            Hero Level
+      {/* Bottom Progress Panel (clean dark-wood Hero Hall footer, no loud green bar) */}
+      <div className="relative z-20 shrink-0 border-t-2 border-[#1c140e] bg-gradient-to-b from-[#433124] to-[#291d14] px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,228,196,0.16)]">
+        <div className="mb-1.5 flex items-center justify-between gap-1.5">
+          <span className="text-[9px] font-extrabold uppercase tracking-wider text-[#e3ccb0]">
+            Level
           </span>
-
           <span
-            className={`
-              rounded-md border border-black/50 px-2 py-0.5
-              text-xs font-black text-white shadow
-              ${isMaxed ? "bg-green-600" : "bg-[#2C241E]"}
-            `}
+            className={`rounded px-1.5 py-0.5 font-supercell text-[10px] leading-none tabular-nums ${isMaxed ? "coc-level-badge-max" : "coc-level-badge"
+              }`}
           >
-            {hero.level} / {maxLevel}
+            {currentLevel} / {safeMax}
           </span>
         </div>
 
-        {/* Progress bar */}
+        {/* Sleek Amber-Gold Progress Bar (matches Hero Hall timer bar feel) */}
         <div
           role="progressbar"
           aria-label={`${hero.name} level`}
-          aria-valuenow={hero.level}
+          aria-valuenow={currentLevel}
           aria-valuemin={0}
-          aria-valuemax={maxLevel}
-          className="h-3 overflow-hidden rounded-full border-2 border-[#1A120B] bg-[#2B221B] shadow-inner"
+          aria-valuemax={safeMax}
+          className="relative h-2.5 w-full overflow-hidden rounded-full border-[1.5px] border-[#140d08] bg-[#1e150f] shadow-[inset_0_2px_2px_rgba(0,0,0,0.8)]"
         >
           <div
-            className={`
-              h-full rounded-full transition-all duration-500
-              ${isMaxed
-                ? "bg-linear-to-b from-green-300 to-green-600"
-                : "bg-linear-to-b from-yellow-300 to-amber-500"
-              }
-            `}
+            className={`relative h-full transition-all duration-500 ${isMaxed
+              ? "bg-gradient-to-b from-[#fff0a6] via-[#f5b316] to-[#c77d00] shadow-[0_0_8px_rgba(250,204,21,0.55)]"
+              : "bg-gradient-to-b from-[#ffe07a] via-[#f59e0b] to-[#c25904]"
+              }`}
             style={{ width: `${progress}%` }}
-          />
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[40%] bg-white/35"
+            />
+          </div>
         </div>
 
-        {/* Status label */}
         <p
-          className={`
-            mt-1.5 text-center text-[11px] font-black uppercase tracking-wider
-            ${isMaxed ? "text-green-300" : "text-amber-200"}
-          `}
+          className={`mt-1.5 text-center font-supercell text-[9px] leading-none tracking-wide ${isMaxed ? "text-[#ffe26b]" : "text-[#f3e1c9]"
+            }`}
         >
-          {isMaxed ? "MAX LEVEL" : "UPGRADE AVAILABLE"}
+          {isMaxed ? "MAX LEVEL" : `${remaining} TO MAX`}
         </p>
       </div>
     </div>

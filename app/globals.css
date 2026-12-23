@@ -1,10 +1,9 @@
 @import "tailwindcss";
 
 body {
-  background-color: #171B27;
+  background-color: #2b3822;
   background-image:
-    linear-gradient(rgba(23, 27, 39, 0.82),
-      rgba(23, 27, 39, 0.90)),
+    linear-gradient(rgba(18, 22, 16, 0.35), rgba(14, 18, 13, 0.5)),
     url('/images/bg.png');
   background-size: cover;
   background-position: center;
@@ -33,4 +32,416 @@ body {
 
 .font-backbeat {
   font-family: "backbeat", sans-serif;
+}
+
+/* Authentic Clash of Clans outlined white text */
+.coc-text {
+  color: #ffffff;
+  text-shadow:
+    -1.5px -1.5px 0 #1b1612,
+    1.5px -1.5px 0 #1b1612,
+    -1.5px 1.5px 0 #1b1612,
+    1.5px 1.5px 0 #1b1612,
+    0 2.5px 0 #1b1612;
+}
+
+.coc-text-sm {
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #1b1612,
+    1px -1px 0 #1b1612,
+    -1px 1px 0 #1b1612,
+    1px 1px 0 #1b1612,
+    0 1.5px 0 #1b1612;
+}
+
+.coc-text-dark {
+  color: #2c251d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Outer framed CoC window panels */
+.coc-window-stone {
+  background: linear-gradient(180deg, #9d948a 0%, #7d7369 100%);
+  border: 3px solid #241e19;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.coc-window-wood {
+  background: linear-gradient(180deg, #8b6040 0%, #6d482e 50%, #5b3b24 100%);
+  border: 3px solid #21160e;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 185, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+.coc-window-metal {
+  background: linear-gradient(180deg, #928d88 0%, #6f6a65 100%);
+  border: 3px solid #231f1b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+/* Inner surfaces */
+.coc-surface-cream {
+  background: linear-gradient(180deg, #ece9da 0%, #e0dccb 100%);
+  border: 2px solid #4a4239;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.coc-surface-wood {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(55, 30, 14, 0.06) 0px,
+      rgba(55, 30, 14, 0.06) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #7c5539 0%, #6b472e 55%, #5b3c26 100%);
+  border: 2px solid #301f13;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 180, 0.18);
+}
+
+.coc-surface-stone-tray {
+  background: linear-gradient(180deg, #d7d6d0 0%, #c8c7c0 100%);
+  border: 2px solid #595550;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.coc-tray-wood {
+  background: linear-gradient(180deg, #543723 0%, #482e1d 100%);
+  border: 1.5px solid #2e1d12;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 224, 185, 0.15);
+}
+
+.coc-tray-stone {
+  background: linear-gradient(180deg, #e5e4df 0%, #d4d3cc 100%);
+  border: 1.5px solid #8a867e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Clash member / info row */
+.coc-row-cream {
+  background: linear-gradient(180deg, #f5f3e7 0%, #e7e4d4 100%);
+  border: 1.5px solid #8c8575;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(60, 52, 42, 0.35);
+}
+
+.coc-row-green {
+  background: linear-gradient(180deg, #c6ea88 0%, #9cd14f 100%);
+  border: 1.5px solid #4e7322;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    0 2px 0 rgba(45, 70, 18, 0.45);
+}
+
+/* Glossy buttons matching Clash UI */
+.coc-btn-green {
+  background: linear-gradient(180deg, #b6ec4f 0%, #73c421 52%, #5aa314 100%);
+  border: 2px solid #203b09;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(36, 72, 8, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #1e3807,
+    1px -1px 0 #1e3807,
+    -1px 1px 0 #1e3807,
+    1px 1px 0 #1e3807,
+    0 1.5px 0 #1e3807;
+}
+
+.coc-btn-green:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.coc-btn-green:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.coc-btn-red {
+  background: linear-gradient(180deg, #ff6b6b 0%, #e02828 55%, #b31212 100%);
+  border: 2px solid #300606;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(80, 0, 0, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #3a0808,
+    1px -1px 0 #3a0808,
+    -1px 1px 0 #3a0808,
+    1px 1px 0 #3a0808;
+}
+
+.coc-btn-red:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.coc-btn-stone {
+  background: linear-gradient(180deg, #f3f1e8 0%, #d4d0c2 55%, #b7b2a2 100%);
+  border: 2px solid #403a32;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 0 rgba(70, 64, 54, 0.3),
+    0 2px 0 rgba(0, 0, 0, 0.35);
+  color: #2f2922;
+}
+
+.coc-btn-stone:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.coc-btn-gold {
+  background: linear-gradient(180deg, #ffe26b 0%, #f5b316 55%, #cf8204 100%);
+  border: 2px solid #3d2403;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(120, 65, 0, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #3a2102,
+    1px -1px 0 #3a2102,
+    -1px 1px 0 #3a2102,
+    1px 1px 0 #3a2102,
+    0 1.5px 0 #3a2102;
+}
+
+.coc-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.coc-btn-blue {
+  background: linear-gradient(180deg, #87cbff 0%, #3d98eb 52%, #1d64b8 100%);
+  border: 2px solid #0e2d56;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(14, 48, 96, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #0d2b52,
+    1px -1px 0 #0d2b52,
+    -1px 1px 0 #0d2b52,
+    1px 1px 0 #0d2b52,
+    0 1.5px 0 #0d2b52;
+}
+
+.coc-btn-blue:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.coc-btn-blue:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.coc-lab-banner-green {
+  background: linear-gradient(180deg, #c1e680 0%, #9ed152 100%);
+  border-bottom: 2px solid #597c24;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.coc-lab-card {
+  background: linear-gradient(180deg, #dff2ff 0%, #a5d7f9 55%, #5eaee8 100%);
+  border: 2px solid #2b6ca3;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 0 rgba(26, 78, 125, 0.4),
+    0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.coc-lab-card-max {
+  background: linear-gradient(180deg, #fff1a8 0%, #ffd24d 55%, #d98d0b 100%);
+  border: 2px solid #8a5300;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 0 rgba(120, 65, 0, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* Iconic black square level badge on tiles */
+.coc-level-badge {
+  background: linear-gradient(180deg, #3c3c3c 0%, #1c1c1c 100%);
+  border: 1.5px solid #0e0e0e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.coc-level-badge-max {
+  background: linear-gradient(180deg, #ffe77a 0%, #f5a60a 100%);
+  border: 1.5px solid #4a2a00;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 0 8px rgba(250, 204, 21, 0.8);
+  color: #2b1700;
+}
+
+/* Dark ore storage bar pills (Screenshot 3 bottom) */
+.coc-ore-bar {
+  background: linear-gradient(180deg, #3b3530 0%, #26211e 100%);
+  border: 2px solid #161210;
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.coc-ore-pill {
+  background: linear-gradient(180deg, #25211e 0%, #1a1714 100%);
+  border: 1.5px solid #0f0d0b;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Recessed white stat pill (Screenshot 1 Donations/Received) */
+.coc-stat-pill {
+  background: linear-gradient(180deg, #fbfaf5 0%, #ebe9de 100%);
+  border: 1px solid #aba696;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Trophy grey pill (Screenshot 1 right side) */
+.coc-trophy-pill {
+  background: linear-gradient(180deg, #bebfb1 0%, #9b9d8e 100%);
+  border: 1.5px solid #6e6f63;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Glossy square tile bases */
+.coc-tile-blue {
+  background: linear-gradient(180deg, #77c6f7 0%, #3a8fd6 52%, #1d5d9e 100%);
+  border: 2px solid #1c1612;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(12, 42, 78, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.coc-tile-purple {
+  background: linear-gradient(180deg, #d77aff 0%, #9e3be0 52%, #5e1b99 100%);
+  border: 2px solid #1c1612;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(56, 12, 92, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.coc-tile-gold {
+  background: linear-gradient(180deg, #ffe066 0%, #f59e0b 55%, #b45309 100%);
+  border: 2px solid #1c1612;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(110, 48, 0, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.coc-tile-gray {
+  background: linear-gradient(180deg, #a1a19c 0%, #777772 55%, #555550 100%);
+  border: 2px solid #2b2926;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Clash tab buttons */
+.coc-tab-inactive-stone {
+  background: linear-gradient(180deg, #a79e94 0%, #867d73 100%);
+  border: 2px solid #352e27;
+  border-bottom: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+.coc-tab-inactive-stone:hover {
+  background: linear-gradient(180deg, #b5aca2 0%, #948b81 100%);
+}
+
+.coc-tab-active-cream {
+  background: linear-gradient(180deg, #f3f1e5 0%, #ece9da 100%);
+  border: 2px solid #352e27;
+  border-bottom: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.coc-tab-inactive-wood {
+  background: linear-gradient(180deg, #6b4930 0%, #523621 100%);
+  border: 2px solid #24170e;
+  border-bottom: none;
+  box-shadow: inset 0 2px 0 rgba(255, 224, 185, 0.16);
+}
+
+.coc-tab-active-wood {
+  background: linear-gradient(180deg, #916341 0%, #7c5539 100%);
+  border: 2px solid #24170e;
+  border-bottom: none;
+  box-shadow: inset 0 2px 0 rgba(255, 224, 185, 0.32);
+}
+
+.coc-subtab-active {
+  background: linear-gradient(180deg, #f6f4e9 0%, #e5e2d3 100%);
+  border: 2px solid #5c5449;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(0, 0, 0, 0.25);
+  color: #2f2922;
+}
+
+.coc-subtab-inactive {
+  background: linear-gradient(180deg, #9e9489 0%, #7c7267 100%);
+  border: 2px solid #443c34;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.coc-input {
+  background: linear-gradient(180deg, #ffffff 0%, #f1efe3 100%);
+  border: 2px solid #4f463c;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  color: #262019;
+}
+
+.coc-input::placeholder {
+  color: #857e72;
+}
+
+.coc-input:focus {
+  outline: none;
+  border-color: #6ab51b;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    0 0 0 3px rgba(122, 199, 34, 0.35);
+}
+
+.coc-input-wood {
+  background: linear-gradient(180deg, #3c2516 0%, #4b301d 100%);
+  border: 2px solid #24160c;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+.coc-input-wood::placeholder {
+  color: #b79c84;
+}
+
+.coc-input-wood:focus {
+  outline: none;
+  border-color: #ffe066;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 0 0 3px rgba(255, 212, 71, 0.35);
 }

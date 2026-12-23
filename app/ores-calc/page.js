@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import EQUIPMENTS_FILTER from "@/lib/equipmentsFilter";
 import { oreCosts, oreInfo } from "@/lib/oreCosts";
 import { normalizeTag } from "@/lib/tags";
@@ -26,6 +27,7 @@ function calculateEquipmentCost(currentLevel, targetLevel) {
         );
 }
 
+// Equipment card matching Screenshot 3 light warm-grey tray + glossy rarity tile
 function EquipmentCard({
     equipment,
     selected,
@@ -35,63 +37,73 @@ function EquipmentCard({
 }) {
     const currentLevel = equipment.level ?? 1;
     const maxLevel = equipment.maxLevel ?? 33;
-
-    const cost = calculateEquipmentCost(
-        currentLevel,
-        targetLevel
-    );
-
+    const cost = calculateEquipmentCost(currentLevel, targetLevel);
     const isMaxed = currentLevel >= maxLevel;
+
+    const tileClass =
+        maxLevel === 33
+            ? "coc-tile-gold"
+            : maxLevel === 27
+                ? "coc-tile-purple"
+                : "coc-tile-blue";
 
     return (
         <div
-            className={`rounded-xl border p-3 transition ${selected
-                ? "border-amber-400/60 bg-[#293244]"
-                : "border-white/10 bg-[#202838] opacity-70"
+            className={`rounded-xl p-2.5 transition sm:p-3 ${selected
+                ? "coc-row-green"
+                : "coc-row-cream opacity-85 hover:opacity-100"
                 }`}
         >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
                 <input
                     type="checkbox"
                     checked={selected}
                     onChange={onToggle}
                     disabled={isMaxed}
-                    className="h-4 w-4 accent-amber-400"
+                    className="h-5 w-5 shrink-0 cursor-pointer accent-[#5aa314]"
                     aria-label={`Include ${equipment.name} in calculation`}
                 />
 
-                <div className="relative h-14 w-14 shrink-0 rounded-lg bg-slate-700 p-1">
+                {/* Glossy rarity square tile with bottom-left black level badge */}
+                <div
+                    className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg p-1 ${tileClass}`}
+                >
+                    <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[38%] bg-gradient-to-b from-white/35 to-transparent"
+                    />
                     <Image
                         src={`/images/HeroEquipments/${equipment.name}.png`}
                         alt={equipment.name}
                         fill
                         sizes="56px"
-                        className="object-contain p-1"
+                        className="relative z-10 object-contain p-1 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]"
                     />
+                    <span
+                        className={`absolute bottom-0.5 left-0.5 z-20 rounded px-1 py-0.5 font-supercell text-[9px] leading-none ${isMaxed ? "coc-level-badge-max" : "coc-level-badge"
+                            }`}
+                    >
+                        {currentLevel}
+                    </span>
                 </div>
 
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-white">
+                    <p className="coc-text truncate font-supercell text-xs tracking-wide sm:text-sm">
                         {equipment.name}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                        Current Level:{" "}
-                        <span className="font-bold text-amber-400">
-                            {currentLevel}
-                        </span>
-                        {" / "}
-                        {maxLevel}
+                    <p className="mt-0.5 text-[11px] font-bold text-[#4a4337]">
+                        Lv. {currentLevel} / {maxLevel}
                     </p>
                     {isMaxed && (
-                        <p className="mt-1 text-xs font-bold text-emerald-400">
-                            MAX LEVEL
-                        </p>
+                        <span className="coc-level-badge-max mt-1 inline-flex rounded px-1.5 py-0.5 font-supercell text-[9px]">
+                            MAX
+                        </span>
                     )}
                 </div>
 
-                <div className="w-24 shrink-0">
-                    <label className="mb-1 block text-[11px] text-slate-400">
-                        Target Level
+                <div className="w-24 shrink-0 sm:w-28">
+                    <label className="mb-1 block text-[9px] font-extrabold uppercase tracking-wider text-[#4e463a]">
+                        Target
                     </label>
                     <select
                         value={targetLevel}
@@ -99,7 +111,7 @@ function EquipmentCard({
                         onChange={(event) =>
                             onTargetChange(Number(event.target.value))
                         }
-                        className="w-full rounded-lg bg-[#171B27] px-2 py-2 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                        className="coc-input w-full rounded-lg px-2 py-1.5 text-xs font-extrabold disabled:opacity-50"
                     >
                         {Array.from(
                             { length: Math.max(0, maxLevel - currentLevel) + 1 },
@@ -114,17 +126,20 @@ function EquipmentCard({
             </div>
 
             {selected && !isMaxed && (
-                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+                <div className="mt-2.5 grid grid-cols-3 gap-1.5 border-t border-[#7a8a52]/50 pt-2">
                     {oreInfo.map((ore) => (
-                        <div key={ore.key} className="flex items-center gap-1">
+                        <div
+                            key={ore.key}
+                            className="coc-ore-pill flex items-center justify-center gap-1 rounded-md px-1.5 py-1"
+                        >
                             <Image
                                 src={ore.image}
                                 alt={ore.name}
-                                width={22}
-                                height={22}
-                                className="h-5 w-5 object-contain"
+                                width={18}
+                                height={18}
+                                className="h-4.5 w-4.5 object-contain"
                             />
-                            <span className="text-xs font-bold text-slate-200">
+                            <span className="coc-text-sm font-supercell text-[10px] tabular-nums">
                                 {formatNumber(cost[ore.key])}
                             </span>
                         </div>
@@ -135,6 +150,7 @@ function EquipmentCard({
     );
 }
 
+// Exact Screenshot 3: Hero Equipment Metal Window + Dark Showcase + Light Grey Tray + Dark Ore Storage Bar
 export default function OresCalc() {
     const [player, setPlayer] = useState(null);
     const [playerLoading, setPlayerLoading] = useState(false);
@@ -166,9 +182,7 @@ export default function OresCalc() {
             const data = await res.json();
 
             if (!res.ok) {
-                throw new Error(
-                    data.error || "Failed to load player."
-                );
+                throw new Error(data.error || "Failed to load player.");
             }
 
             setPlayer(data);
@@ -196,9 +210,7 @@ export default function OresCalc() {
     }, []);
 
     useEffect(() => {
-        const savedTag = localStorage.getItem(
-            "clashJourneyPlayerTag"
-        );
+        const savedTag = localStorage.getItem("clashJourneyPlayerTag");
         if (!savedTag) return;
 
         const savedData = localStorage.getItem("clashJourneyPlayerData");
@@ -233,26 +245,17 @@ export default function OresCalc() {
                     )
                     .filter(Boolean);
 
-                return {
-                    heroName,
-                    items,
-                };
+                return { heroName, items };
             })
             .filter((group) => group.items.length > 0);
 
-        const knownNames = new Set(
-            Object.values(EQUIPMENTS_FILTER).flat()
-        );
-
+        const knownNames = new Set(Object.values(EQUIPMENTS_FILTER).flat());
         const otherItems = ownedEquipment.filter(
             (item) => !knownNames.has(item.name)
         );
 
         if (otherItems.length > 0) {
-            groups.push({
-                heroName: "Other Equipment",
-                items: otherItems,
-            });
+            groups.push({ heroName: "Other Equipment", items: otherItems });
         }
 
         return groups;
@@ -266,9 +269,7 @@ export default function OresCalc() {
                     const currentLevel = equipment.level ?? 1;
                     const maxLevel = equipment.maxLevel ?? 33;
 
-                    const selected = selectedEquipment[name] === true;
-
-                    if (!selected) return;
+                    if (selectedEquipment[name] !== true) return;
 
                     const targetLevel = Math.min(
                         targetLevels[name] ?? maxLevel,
@@ -294,9 +295,8 @@ export default function OresCalc() {
     const selectedCount = equipmentGroups.reduce(
         (count, group) =>
             count +
-            group.items.filter(
-                item => selectedEquipment[item.name] === true
-            ).length,
+            group.items.filter((item) => selectedEquipment[item.name] === true)
+                .length,
         0
     );
 
@@ -314,13 +314,11 @@ export default function OresCalc() {
 
     function selectAllEquipment() {
         const next = {};
-
         equipmentGroups.forEach((group) => {
             group.items.forEach((item) => {
                 next[item.name] = true;
             });
         });
-
         setSelectedEquipment(next);
     }
 
@@ -329,184 +327,210 @@ export default function OresCalc() {
     }
 
     return (
-        <main className="mx-auto mb-8 w-full max-w-5xl px-3 py-4 sm:px-5">
-            <div className="rounded-[22px] border border-[#3A4050] bg-[#171B27] p-3 shadow-xl sm:p-5">
-                <header className="mb-5 text-center">
-                    <h1 className="font-supercell text-xl font-bold text-amber-400 sm:text-2xl">
-                        ORES CALCULATOR
-                    </h1>
-                    <p className="mt-2 text-xs text-slate-400 sm:text-sm">
-                        Calculate upgrade costs using your actual Hero Equipment.
-                    </p>
-                </header>
-
-                <section className="mb-5">
-                    {playerError && (
-                        <p role="alert" className="mx-auto mt-4 max-w-2xl rounded-lg bg-red-100 p-3 text-center text-sm font-semibold text-red-600">
-                            {playerError}
+        <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+            <div className="coc-window-metal mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
+                <div className="overflow-hidden rounded-xl border-2 border-[#3e3a36]">
+                    {/* Dark illuminated showcase header (Screenshot 3 top) */}
+                    <div className="bg-gradient-to-b from-[#172133] via-[#222f46] to-[#1a1816] px-4 py-5 text-center sm:px-6">
+                        <h1 className="coc-text font-supercell text-xl tracking-wide sm:text-3xl">
+                            Ores Calculator
+                        </h1>
+                        <p className="mt-1.5 text-xs font-semibold text-[#e6dfd3]/85 sm:text-sm">
+                            Calculate upgrade costs using your actual Hero Equipment.
                         </p>
-                    )}
 
-                    {player && !playerLoading && (
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
-                            <div>
-                                <p className="font-bold text-white">
-                                    {player.name}
-                                </p>
-                                <p className="text-xs text-slate-400">
-                                    {player.tag} · Town Hall {player.townHallLevel}
-                                </p>
-                            </div>
-                            <span className="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-400">
-                                {player.heroEquipment?.length ?? 0} equipment owned
-                            </span>
-                        </div>
-                    )}
-                </section>
-
-                <section className="mb-5">
-                    <div className="mb-3 flex items-center justify-between">
-                        <h2 className="text-base font-bold text-slate-100">
-                            Total Required Ores
-                        </h2>
-                        <span className="text-xs text-slate-400">
-                            {selectedCount} / {totalEquipmentCount} selected
-                        </span>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                        {oreInfo.map((ore) => (
-                            <div
-                                key={ore.key}
-                                className="flex min-w-0 flex-col items-center justify-center rounded-xl bg-[#293244] px-2 py-4"
-                            >
-                                <Image
-                                    src={ore.image}
-                                    alt={ore.name}
-                                    width={48}
-                                    height={48}
-                                    className="h-10 w-10 object-contain sm:h-12 sm:w-12"
-                                />
-                                <p className="mt-2 font-supercell text-lg text-white sm:text-2xl">
-                                    {formatNumber(requiredOres[ore.key])}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                <div className="my-5 border-t border-[#3A4050]" />
-
-                {!player && !playerLoading && (
-                    <div className="rounded-xl bg-[#293244] p-6 text-center">
-                        <p className="text-lg font-bold text-white">
-                            No player loaded
-                        </p>
-                        <p className="mt-2 text-sm text-slate-400">
-                            Search for a player on the home page to load their Hero Equipment here.
-                        </p>
-                    </div>
-                )}
-
-                {player && !playerLoading && (
-                    <section>
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                            <h2 className="text-base font-bold text-slate-100">
-                                Your Hero Equipment
-                            </h2>
-
-                            <div className="flex gap-2">
-                                <button
-                                    type="button"
-                                    onClick={selectAllEquipment}
-                                    className="rounded-lg bg-[#293244] px-3 py-2 text-xs font-bold text-amber-400 hover:bg-[#354158]"
-                                >
-                                    Select All
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={deselectAllEquipment}
-                                    className="rounded-lg bg-[#293244] px-3 py-2 text-xs font-bold text-slate-300 hover:bg-[#354158]"
-                                >
-                                    Clear All
-                                </button>
-                            </div>
-                        </div>
-
-                        {equipmentGroups.length === 0 ? (
-                            <div className="rounded-xl bg-[#293244] p-6 text-center">
-                                <p className="font-bold text-white">
-                                    No Hero Equipment found
-                                </p>
-                                <p className="mt-2 text-sm text-slate-400">
-                                    This player does not have any equipment returned by the API.
-                                </p>
-                            </div>
-                        ) : (
-                            <div className="space-y-4">
-                                {equipmentGroups.map((group) => (
-                                    <div key={group.heroName}>
-                                        <div className="mb-2 flex items-center gap-2">
-                                            {group.heroName !== "Other Equipment" && (
-                                                <Image
-                                                    src={`/images/heroes/icons/${group.heroName}.png`}
-                                                    alt={group.heroName.replaceAll("_", " ")}
-                                                    width={28}
-                                                    height={36}
-                                                    className="h-8 w-7 object-contain"
-                                                />
-                                            )}
-                                            <h3 className="text-sm font-bold text-amber-400">
-                                                {group.heroName.replaceAll("_", " ")}
-                                            </h3>
-                                            <span className="text-xs text-slate-500">
-                                                ({group.items.length})
-                                            </span>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
-                                            {group.items.map((equipment) => {
-                                                const currentLevel = equipment.level ?? 1;
-                                                const maxLevel = equipment.maxLevel ?? 33;
-
-                                                return (
-                                                    <EquipmentCard
-                                                        key={equipment.name}
-                                                        equipment={equipment}
-                                                        selected={
-                                                            selectedEquipment[equipment.name] === true
-                                                        }
-                                                        targetLevel={Math.min(
-                                                            targetLevels[equipment.name] ?? maxLevel,
-                                                            maxLevel
-                                                        )}
-                                                        onToggle={() =>
-                                                            toggleEquipment(equipment.name)
-                                                        }
-                                                        onTargetChange={(value) =>
-                                                            setTargetLevels((previous) => ({
-                                                                ...previous,
-                                                                [equipment.name]: value,
-                                                            }))
-                                                        }
-                                                    />
-                                                );
-                                            })}
-                                        </div>
-                                    </div>
-                                ))}
+                        {player && !playerLoading && (
+                            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                                <div className="coc-ore-pill rounded-xl px-4 py-2 text-left">
+                                    <p className="coc-text-sm font-supercell text-sm">
+                                        {player.name}
+                                    </p>
+                                    <p className="font-mono text-[11px] font-bold text-[#d4cfc4]">
+                                        {player.tag} • TH {player.townHallLevel}
+                                    </p>
+                                </div>
+                                <span className="coc-level-badge-max rounded-lg px-3 py-1.5 font-supercell text-xs">
+                                    {player.heroEquipment?.length ?? 0} Equipment Owned
+                                </span>
                             </div>
                         )}
 
-                        <p className="mt-4 text-xs text-slate-500">
-                            Select the equipment you want to upgrade and choose a target level for each item. The totals update automatically.
-                        </p>
-                    </section>
-                )}
+                        {playerError && (
+                            <p
+                                role="alert"
+                                className="mx-auto mt-4 max-w-2xl rounded-xl border-2 border-[#6e1212] bg-gradient-to-b from-[#e84545] to-[#b51d1d] p-3 text-center font-supercell text-xs text-white"
+                            >
+                                {playerError}
+                            </p>
+                        )}
+                    </div>
 
-                <p className="mt-6 text-center text-xs text-slate-500">
-                    Clash Journey · Hero Equipment Ore Calculator
-                </p>
+                    {/* Light warm-grey Equipment tray (Screenshot 3 middle) */}
+                    <div className="coc-surface-stone-tray border-x-0 p-3 sm:p-5">
+                        {playerLoading && (
+                            <div
+                                role="status"
+                                aria-live="polite"
+                                className="h-56 animate-pulse rounded-xl border-2 border-[#8c887f] bg-[#c7c5be]"
+                            >
+                                <span className="sr-only">Loading player data…</span>
+                            </div>
+                        )}
+
+                        {!player && !playerLoading && (
+                            <div className="coc-row-cream flex flex-col items-center gap-3 rounded-xl p-6 text-center">
+                                <p className="coc-text font-supercell text-base">
+                                    No Player Loaded
+                                </p>
+                                <p className="max-w-md text-sm font-bold text-[#524a3e]">
+                                    Search for a player on the Players tab to load their Hero Equipment automatically.
+                                </p>
+                                <Link
+                                    href="/"
+                                    className="coc-btn-green rounded-xl px-6 py-2.5 font-supercell text-xs"
+                                >
+                                    Search Player →
+                                </Link>
+                            </div>
+                        )}
+
+                        {player && !playerLoading && (
+                            <div>
+                                {/* Controls bar (Screenshot 3 "Show" strip) */}
+                                <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="coc-text-dark font-supercell text-sm">
+                                            Show Equipment
+                                        </span>
+                                        <span className="coc-stat-pill rounded-md px-2.5 py-0.5 text-xs font-extrabold text-[#3b342b]">
+                                            {selectedCount} / {totalEquipmentCount} selected
+                                        </span>
+                                    </div>
+
+                                    <div className="flex gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={selectAllEquipment}
+                                            className="coc-btn-green rounded-lg px-4 py-1.5 font-supercell text-[11px]"
+                                        >
+                                            Select All
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={deselectAllEquipment}
+                                            className="coc-btn-stone rounded-lg px-4 py-1.5 font-supercell text-[11px]"
+                                        >
+                                            Clear All
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {equipmentGroups.length === 0 ? (
+                                    <div className="coc-row-cream rounded-xl p-6 text-center">
+                                        <p className="coc-text font-supercell text-sm">
+                                            No Hero Equipment found
+                                        </p>
+                                        <p className="mt-1 text-xs font-bold text-[#5a5145]">
+                                            This player does not have any equipment returned by the API.
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {equipmentGroups.map((group) => (
+                                            <div
+                                                key={group.heroName}
+                                                className="coc-tray-stone rounded-xl p-2.5 sm:p-3"
+                                            >
+                                                <div className="mb-2.5 flex items-center gap-2">
+                                                    {group.heroName !== "Other Equipment" && (
+                                                        <div className="h-9 w-8 shrink-0 overflow-hidden rounded-md border-2 border-[#2a2520] bg-gradient-to-b from-[#3b4d6b] to-[#1e2636]">
+                                                            <Image
+                                                                src={`/images/heroes/icons/${group.heroName}.png`}
+                                                                alt={group.heroName.replaceAll("_", " ")}
+                                                                width={28}
+                                                                height={36}
+                                                                className="h-full w-full object-contain"
+                                                            />
+                                                        </div>
+                                                    )}
+                                                    <h3 className="coc-text font-supercell text-xs tracking-wide sm:text-sm">
+                                                        {group.heroName.replaceAll("_", " ")}
+                                                    </h3>
+                                                    <span className="coc-stat-pill rounded px-1.5 py-0.5 text-[10px] font-black text-[#3b342b]">
+                                                        {group.items.length}
+                                                    </span>
+                                                </div>
+
+                                                <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                                                    {group.items.map((equipment) => {
+                                                        const maxLevel =
+                                                            equipment.maxLevel ?? 33;
+                                                        return (
+                                                            <EquipmentCard
+                                                                key={equipment.name}
+                                                                equipment={equipment}
+                                                                selected={
+                                                                    selectedEquipment[
+                                                                    equipment.name
+                                                                    ] === true
+                                                                }
+                                                                targetLevel={Math.min(
+                                                                    targetLevels[
+                                                                    equipment.name
+                                                                    ] ?? maxLevel,
+                                                                    maxLevel
+                                                                )}
+                                                                onToggle={() =>
+                                                                    toggleEquipment(
+                                                                        equipment.name
+                                                                    )
+                                                                }
+                                                                onTargetChange={(
+                                                                    value
+                                                                ) =>
+                                                                    setTargetLevels(
+                                                                        (previous) => ({
+                                                                            ...previous,
+                                                                            [equipment.name]:
+                                                                                value,
+                                                                        })
+                                                                    )
+                                                                }
+                                                            />
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Sticky Bottom Dark Ore Storage Bar (Exact Screenshot 3 bottom bar) */}
+                    <div className="sticky bottom-0 z-30 border-t-2 border-[#2a2622] bg-gradient-to-b from-[#6e6964] to-[#524e49] px-3 py-2.5 sm:px-6">
+                        <div className="coc-ore-bar mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-2.5 rounded-full px-3 py-1.5 sm:gap-5 sm:px-5">
+                            {oreInfo.map((ore) => (
+                                <div
+                                    key={ore.key}
+                                    className="coc-ore-pill flex items-center gap-2 rounded-full px-3 py-1"
+                                >
+                                    <Image
+                                        src={ore.image}
+                                        alt={ore.name}
+                                        width={28}
+                                        height={28}
+                                        className="h-6 w-6 object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)] sm:h-7 sm:w-7"
+                                    />
+                                    <span className="coc-text-sm font-supercell text-xs tabular-nums sm:text-sm">
+                                        {formatNumber(requiredOres[ore.key])}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
     );

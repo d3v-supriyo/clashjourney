@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -36,115 +35,102 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className="
-                sticky top-0 z-50 w-full
-                border-b border-amber-400/20
-                bg-[#171D2A]/95 text-white
-                shadow-lg shadow-black/20
-                backdrop-blur-md
-            ">
-                <div className="
-                    mx-auto flex max-w-7xl
-                    items-center justify-between
-                    px-4 py-2.5 sm:px-6 lg:px-8
-                ">
+            {/* CoC Top Tabbed Header Bar */}
+            <nav className="sticky top-0 z-50 w-full px-2 pt-2 sm:px-4">
+                <div className="mx-auto max-w-7xl rounded-t-2xl border-2 border-b-0 border-[#241e19] bg-gradient-to-b from-[#9d948a] to-[#746a60] px-2 pt-2 shadow-[inset_0_2px_0_rgba(255,255,255,0.35),0_6px_18px_rgba(0,0,0,0.45)] sm:px-3">
+                    <div className="flex items-end justify-between gap-2">
+                        {/* Logo badge */}
+                        <Link
+                            href="/"
+                            onClick={() => setMenuOpen(false)}
+                            className="mb-1.5 flex shrink-0 items-center gap-2 rounded-xl border-2 border-[#2a221c] bg-gradient-to-b from-[#4a372a] to-[#2e2118] px-2.5 py-1 shadow-[inset_0_1px_0_rgba(255,220,180,0.28),0_2px_0_rgba(0,0,0,0.4)] transition hover:brightness-110"
+                        >
+                            <Image
+                                src="/icon.png"
+                                width={192}
+                                height={192}
+                                alt="Clash Journey logo"
+                                priority
+                                className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)] sm:h-9 sm:w-9"
+                            />
+                            <span className="coc-text font-supercell text-xs tracking-wide sm:text-sm">
+                                Clash Journey
+                            </span>
+                        </Link>
 
-                    {/* Logo */}
-                    <Link
-                        href="/"
-                        onClick={() => setMenuOpen(false)}
-                        className="
-                            flex items-center gap-2.5
-                            font-supercell text-base font-bold
-                            tracking-wide text-amber-400
-                            transition hover:text-amber-300
-                            sm:text-lg
-                        "
-                    >
-                        <Image
-                            src="/icon.png"
-                            width={192}
-                            height={192}
-                            alt="Clash Journey logo"
-                            priority
-                            className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
-                        />
+                        {/* Desktop Clash Window Tabs */}
+                        <div className="hidden flex-1 items-end justify-center gap-1.5 md:flex">
+                            {navLinks.map((link) => {
+                                const active = isActive(link.href);
+                                return (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        aria-current={active ? "page" : undefined}
+                                        className={`
+                                            relative flex min-w-[110px] items-center justify-center rounded-t-xl px-5 py-2.5
+                                            font-supercell text-sm tracking-wide transition-all duration-150
+                                            ${active
+                                                ? "coc-tab-active-cream coc-text-dark -mb-[2px] z-10 pb-3"
+                                                : "coc-tab-inactive-stone coc-text-sm hover:-translate-y-0.5"
+                                            }
+                                        `}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                );
+                            })}
+                        </div>
 
-                        <span>Clash Journey</span>
-                    </Link>
+                        {/* Right decorative spacer on desktop + Mobile menu button */}
+                        <div className="mb-1.5 flex shrink-0 items-center justify-end gap-2">
+                            <span className="hidden h-9 w-9 items-center justify-center rounded-lg border-2 border-[#2a221c] bg-gradient-to-b from-[#ffe26b] to-[#cf8204] text-base shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_2px_0_rgba(0,0,0,0.4)] md:flex" aria-hidden="true">
+                                ⚔️
+                            </span>
 
-                    {/* Desktop Navigation */}
-                    <div className="
-                        hidden items-center gap-2
-                        font-bold md:flex
-                    ">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                aria-current={
-                                    isActive(link.href) ? "page" : undefined
+                            <button
+                                type="button"
+                                onClick={() => setMenuOpen(!menuOpen)}
+                                className="coc-btn-stone rounded-lg p-2 md:hidden"
+                                aria-label={
+                                    menuOpen ? "Close navigation menu" : "Open navigation menu"
                                 }
-                                className={`
-                                    rounded-xl px-5 py-2.5
-                                    transition-all duration-200
-                                    ${isActive(link.href)
-                                        ? "border border-amber-400/30 bg-amber-400/15 text-amber-400 shadow-inner"
-                                        : "text-slate-300 hover:bg-white/5 hover:text-amber-300"
-                                    }
-                                `}
+                                aria-expanded={menuOpen}
+                                aria-controls="mobile-sidebar"
                             >
-                                {link.name}
-                            </Link>
-                        ))}
+                                {menuOpen ? (
+                                    <svg
+                                        className="h-5 w-5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={3}
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M6 18L18 6M6 6l12 12"
+                                        />
+                                    </svg>
+                                ) : (
+                                    <svg
+                                        className="h-5 w-5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={3}
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M4 6h16M4 12h16M4 18h16"
+                                        />
+                                    </svg>
+                                )}
+                            </button>
+                        </div>
                     </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        type="button"
-                        onClick={() => setMenuOpen(!menuOpen)}
-                        className="
-                            rounded-lg border border-white/10
-                            bg-white/5 p-2 text-amber-400
-                            transition hover:bg-amber-400/10
-                            md:hidden
-                        "
-                        aria-label={
-                            menuOpen ? "Close navigation menu" : "Open navigation menu"
-                        }
-                        aria-expanded={menuOpen}
-                        aria-controls="mobile-sidebar"
-                    >
-                        {menuOpen ? (
-                            <svg
-                                className="h-6 w-6"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth={2}
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M6 18L18 6M6 6l12 12"
-                                />
-                            </svg>
-                        ) : (
-                            <svg
-                                className="h-6 w-6"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth={2}
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                />
-                            </svg>
-                        )}
-                    </button>
+                    <div className="h-[2px] w-full bg-[#352e27]" />
                 </div>
             </nav>
 
@@ -170,24 +156,15 @@ export default function Navbar() {
                 aria-label="Mobile navigation"
                 aria-hidden={!menuOpen}
                 className={`
-                    fixed inset-y-0 left-0 z-70
-                    flex w-72 max-w-[85vw] flex-col
-                    border-r border-amber-400/20
-                    bg-[#171D2A] shadow-2xl
+                    coc-window-stone fixed inset-y-0 left-0 z-70
+                    flex w-72 max-w-[85vw] flex-col border-l-0
                     transition-transform duration-300 ease-in-out
                     md:hidden
-                    ${menuOpen
-                        ? "translate-x-0"
-                        : "-translate-x-full"
-                    }
+                    ${menuOpen ? "translate-x-0" : "-translate-x-full"}
                 `}
             >
                 {/* Sidebar Header */}
-                <div className="
-                    flex items-center justify-between
-                    border-b border-amber-400/20
-                    px-4 py-4
-                ">
+                <div className="flex items-center justify-between border-b-2 border-[#352e27] bg-gradient-to-b from-[#8b6040] to-[#63422b] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,220,180,0.28)]">
                     <Link
                         href="/"
                         onClick={() => setMenuOpen(false)}
@@ -198,13 +175,9 @@ export default function Navbar() {
                             width={192}
                             height={192}
                             alt="Clash Journey logo"
-                            className="h-10 w-10 object-contain"
+                            className="h-9 w-9 object-contain"
                         />
-
-                        <span className="
-                            font-supercell text-sm font-bold
-                            text-amber-400
-                        ">
+                        <span className="coc-text font-supercell text-sm">
                             Clash Journey
                         </span>
                     </Link>
@@ -213,72 +186,47 @@ export default function Navbar() {
                         type="button"
                         onClick={() => setMenuOpen(false)}
                         aria-label="Close sidebar"
-                        className="
-                            rounded-lg p-2 text-slate-400
-                            transition hover:bg-white/10
-                            hover:text-amber-400
-                        "
+                        className="coc-btn-red flex h-8 w-8 items-center justify-center rounded-lg font-supercell text-sm"
                     >
-                        <svg
-                            className="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        </svg>
+                        X
                     </button>
                 </div>
 
                 {/* Sidebar Navigation */}
-                <div className="flex-1 px-3 py-5">
-
-                    <div className="flex flex-col gap-2">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                onClick={() => setMenuOpen(false)}
-                                aria-current={
-                                    isActive(link.href) ? "page" : undefined
-                                }
-                                tabIndex={menuOpen ? 0 : -1}
-                                className={`
-                                    flex items-center justify-between
-                                    rounded-xl px-4 py-3
-                                    font-bold transition-all duration-200
-                                    ${isActive(link.href)
-                                        ? "border border-amber-400/20 bg-amber-400/10 text-amber-400"
-                                        : "text-slate-300 hover:bg-white/5 hover:text-amber-300"
-                                    }
-                                `}
-                            >
-                                {link.name}
-
-                                {isActive(link.href) && (
-                                    <span className="text-amber-400">
-                                        ✓
-                                    </span>
-                                )}
-                            </Link>
-                        ))}
+                <div className="coc-surface-cream flex-1 rounded-none border-x-0 px-3 py-4">
+                    <div className="flex flex-col gap-2.5">
+                        {navLinks.map((link) => {
+                            const active = isActive(link.href);
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setMenuOpen(false)}
+                                    aria-current={active ? "page" : undefined}
+                                    tabIndex={menuOpen ? 0 : -1}
+                                    className={`
+                                        flex items-center justify-between rounded-xl px-4 py-3
+                                        font-supercell text-sm transition-all duration-150
+                                        ${active
+                                            ? "coc-btn-green"
+                                            : "coc-btn-stone"
+                                        }
+                                    `}
+                                >
+                                    <span>{link.name}</span>
+                                    {active && <span>✓</span>}
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
 
                 {/* Sidebar Footer */}
-                <div className="
-                    border-t border-amber-400/10
-                    px-5 py-4 text-center
-                ">
-                    <p className="text-xs text-slate-500">
+                <div className="border-t-2 border-[#352e27] bg-gradient-to-b from-[#7c7369] to-[#5e554c] px-5 py-3 text-center">
+                    <p className="coc-text-sm font-supercell text-xs">
                         Clash Journey
                     </p>
-                    <p className="mt-1 text-[10px] text-slate-600">
+                    <p className="mt-1 text-[10px] font-semibold text-[#ece9da]/85">
                         Your Clash of Clans journey starts here.
                     </p>
                 </div>
