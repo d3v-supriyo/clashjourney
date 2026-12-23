@@ -4,19 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import EQUIPMENTS_FILTER from "@/lib/equipmentsFilter";
 import { oreCosts, oreInfo } from "@/lib/oreCosts";
+import { normalizeTag } from "@/lib/tags";
 
 const formatNumber = (number) =>
     new Intl.NumberFormat("en-US").format(number);
-
-function normalizeTag(raw) {
-    const cleaned = raw
-        .trim()
-        .replace(/^#/, "")
-        .toUpperCase()
-        .replace(/O/g, "0");
-
-    return cleaned ? `#${cleaned}` : "";
-}
 
 function calculateEquipmentCost(currentLevel, targetLevel) {
     return oreCosts

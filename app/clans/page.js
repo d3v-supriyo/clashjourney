@@ -19,9 +19,6 @@ export default function Clans() {
   const [error, setError] = useState("");
   const abortRef = useRef(null);
 
-  // One shared request helper (replaces the duplicated fetch logic in
-  // handleSubmit and handleSelectClan). Returns the JSON, or null on
-  // failure / cancellation.
   const request = useCallback(async (params) => {
     // Cancel any request still in flight
     abortRef.current?.abort();
