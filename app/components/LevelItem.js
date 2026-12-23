@@ -1,14 +1,30 @@
-
 import SafeImage from "./SafeImage";
 
 // Troop, spell, siege machine and pet card
-export default function LevelItem({ item, isSuperTroop = false }) {
-  const maxLevel = item.maxLevel ?? 1;
-  const currentLevel = item.level ?? 0;
+export default function LevelItem({
+  item,
+  isSuperTroop = false,
+  troopLevels,
+  superTroopBaseMap,
+  townHallLevel,
+  builderHallLevel,
+}) {
+  const hallKey =
+    item.village === "builderBase"
+      ? `bh${builderHallLevel}`
+      : `th${townHallLevel}`;
+  const localTroopName = superTroopBaseMap?.[item.name] ?? item.name;
+  const localMaxLevel = troopLevels?.[hallKey]?.[localTroopName];
+  const maxLevel = Math.max(
+    1,
+    localMaxLevel !== undefined && localMaxLevel !== null
+      ? Number(localMaxLevel)
+      : item.maxLevel ?? 1
+  );
+  const currentLevel = Math.max(0, Math.min(item.level ?? 0, maxLevel));
   const isMaxed = currentLevel >= maxLevel;
 
-  const progress =
-    maxLevel > 0 ? Math.min(100, (currentLevel / maxLevel) * 100) : 0;
+  const progress = Math.min(100, (currentLevel / maxLevel) * 100);
 
   return (
     <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#323C50] p-3 transition hover:border-amber-400 hover:shadow-md">
@@ -37,7 +53,7 @@ export default function LevelItem({ item, isSuperTroop = false }) {
                 : "bg-amber-400 text-black"
                 }`}
             >
-              Lv. {currentLevel}/{maxLevel}
+              {isMaxed ? "MAX" : `Lv. ${currentLevel}/${maxLevel}`}
             </span>
           )}
         </div>
@@ -49,13 +65,36 @@ export default function LevelItem({ item, isSuperTroop = false }) {
             aria-valuenow={currentLevel}
             aria-valuemin={0}
             aria-valuemax={maxLevel}
-            className="mt-3 h-2 overflow-hidden rounded-full bg-slate-600"
+            className="relative mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-600"
           >
+            {/* Progress fill */}
             <div
-              className={`h-full rounded-full transition-all duration-500 ${isMaxed ? "bg-green-500" : "bg-amber-500"
+              className={`h-full transition-all duration-500 ${isMaxed ? "bg-green-500" : "bg-amber-500"
                 }`}
               style={{ width: `${progress}%` }}
             />
+
+            {/* Exact divider lines between levels (no outer end tick) */}
+            {!isMaxed && maxLevel > 1 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 grid"
+                style={{
+                  gridTemplateColumns: `repeat(${maxLevel}, minmax(0, 1fr))`,
+                }}
+              >
+                {Array.from({ length: maxLevel }, (_, index) => (
+                  <span
+                    key={index}
+                    className={
+                      index < maxLevel - 1
+                        ? "border-r-2 border-slate-950/75"
+                        : ""
+                    }
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

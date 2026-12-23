@@ -682,6 +682,10 @@ export default function Home() {
                   <ItemGrid
                     items={section.items}
                     isSuperTroop={section.key === "super"}
+                    troopLevels={armyLevels.troops}
+                    superTroopBaseMap={armyLevels.superTroopBaseMap}
+                    townHallLevel={player.townHallLevel}
+                    builderHallLevel={player.builderHallLevel}
                   />
                 </Section>
               )
