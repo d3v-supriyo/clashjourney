@@ -6,8 +6,8 @@ export default function manifest() {
         description: 'Clash Journey - Your Clash of Clans journey starts here.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#171B27',
-        theme_color: '#171b27',
+        background_color: '#2b3822',
+        theme_color: '#241e19',
         icons: [
             {
                 src: '/icon-192x192.png',

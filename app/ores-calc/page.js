@@ -327,7 +327,7 @@ export default function OresCalc() {
     }
 
     return (
-        <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+        <main className="flex-1 px-2 pb-6 pt-0 sm:px-4">
             <div className="coc-window-metal mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
                 <div className="overflow-hidden rounded-xl border-2 border-[#3e3a36]">
                     {/* Dark illuminated showcase header (Screenshot 3 top) */}

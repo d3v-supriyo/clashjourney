@@ -9,7 +9,7 @@ export const metadata = {
 // Warm Stone / Cream Parchment window matching Screenshot 1
 export default function About() {
     return (
-        <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+        <main className="flex-1 px-2 pb-6 pt-0 sm:px-4">
             <div className="coc-window-stone mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
                 <div className="coc-surface-cream mx-auto flex flex-col gap-5 rounded-xl p-3 sm:p-6">
                     {/* Hero Banner */}

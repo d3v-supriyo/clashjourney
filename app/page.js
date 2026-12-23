@@ -228,9 +228,8 @@ export default function Home() {
     player?.heroes?.filter((hero) => hero.village === "home") ?? [];
   const builderHeroes =
     player?.heroes?.filter((hero) => hero.village === "builderBase") ?? [];
-
   return (
-    <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+    <main className="flex-1 px-2 pb-2 pt-0 sm:px-4">
       {/* Main Connected Clash Window */}
       <div className="coc-window-stone mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
         <div className="coc-surface-cream rounded-xl p-3 sm:p-5">
@@ -277,7 +276,6 @@ export default function Home() {
                 </button>
               )}
             </div>
-
             <button
               type="submit"
               disabled={loading}

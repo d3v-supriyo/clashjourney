@@ -169,7 +169,7 @@ export default function Clans() {
     : [];
 
   return (
-    <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+    <main className="flex-1 px-2 pb-6 pt-0 sm:px-4">
       <div className="coc-window-stone mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
         <div className="coc-surface-cream rounded-xl p-3 sm:p-5">
           {/* Header */}
@@ -385,8 +385,6 @@ export default function Clans() {
                   ))}
                 </div>
               </Section>
-
-              {/* Exact Screenshot 1 Clan Members Vertical List */}
               <Section
                 variant="cream"
                 title="⚔️ Clan Members"

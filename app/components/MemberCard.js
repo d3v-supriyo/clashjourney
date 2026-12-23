@@ -16,23 +16,19 @@ function TrophyIcon({ className = "h-5 w-5" }) {
   );
 }
 
-// Exact Screenshot 1 Clash Clan Member Row
 export default function MemberCard({ member, index }) {
   const league = member.leagueTier ?? member.league;
   const leagueIcon = league?.iconUrls?.small;
-  const isHighlighted = index === 0;
   const isTopRank = index < 3;
 
   return (
     <div
-      className={`${isHighlighted ? "coc-row-green" : "coc-row-cream"
-        } group flex min-w-0 flex-wrap items-center gap-2.5 rounded-xl px-2.5 py-2 transition hover:brightness-[1.02] sm:flex-nowrap sm:gap-3 sm:px-3`}
+      className="coc-row-cream group flex min-w-0 flex-wrap items-center gap-2.5 rounded-xl px-2.5 py-2 transition hover:brightness-[1.02] sm:flex-nowrap sm:gap-3 sm:px-3"
     >
-      {/* Rank Shield Number (3., 4., 5.) */}
       <div
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 font-supercell text-xs shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45),0_2px_0_rgba(0,0,0,0.3)] ${isTopRank
-          ? "border-[#2a4a0c] bg-gradient-to-b from-[#9ee342] to-[#5ea316]"
-          : "border-[#542214] bg-gradient-to-b from-[#e06a3b] to-[#a83619]"
+          ? "border-[#2a4a0c] bg-linear-to-b from-[#9ee342] to-[#5ea316]"
+          : "border-[#542214] bg-linear-to-b from-[#e06a3b] to-[#a83619]"
           }`}
       >
         <span className="coc-text-sm">{index + 1}.</span>
@@ -50,7 +46,6 @@ export default function MemberCard({ member, index }) {
           />
         </div>
       ) : null}
-
       {/* Town Hall Icon */}
       {member.townHallLevel ? (
         <div className="flex h-10 w-10 shrink-0 items-center justify-center">
@@ -63,7 +58,6 @@ export default function MemberCard({ member, index }) {
           />
         </div>
       ) : null}
-
       {/* Member Name & Role */}
       <div className="min-w-0 flex-1">
         <h3 className="coc-text truncate font-supercell text-sm tracking-wide sm:text-base">
@@ -75,29 +69,28 @@ export default function MemberCard({ member, index }) {
           <span>TH {member.townHallLevel}</span>
         </div>
       </div>
-
       {/* Troops Donated / Received Pills (Screenshot 1) */}
       {(member.donations !== undefined ||
         member.donationsReceived !== undefined) && (
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
-          <div className="text-center">
-            <p className="text-[9px] font-extrabold text-[#4e4838]">
-              Troops donated:
-            </p>
-            <div className="coc-stat-pill mt-0.5 min-w-[68px] rounded-md px-2 py-0.5 text-xs font-black tabular-nums text-[#2b241c]">
-              {(member.donations ?? 0).toLocaleString()}
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <div className="text-center">
+              <p className="text-[9px] font-extrabold text-[#4e4838]">
+                Troops donated:
+              </p>
+              <div className="coc-stat-pill mt-0.5 min-w-17 rounded-md px-2 py-0.5 text-xs font-black tabular-nums text-[#2b241c]">
+                {(member.donations ?? 0).toLocaleString()}
+              </div>
+            </div>
+            <div className="text-center">
+              <p className="text-[9px] font-extrabold text-[#4e4838]">
+                Troops received:
+              </p>
+              <div className="coc-stat-pill mt-0.5 min-w-17 rounded-md px-2 py-0.5 text-xs font-black tabular-nums text-[#2b241c]">
+                {(member.donationsReceived ?? 0).toLocaleString()}
+              </div>
             </div>
           </div>
-          <div className="text-center">
-            <p className="text-[9px] font-extrabold text-[#4e4838]">
-              Troops received:
-            </p>
-            <div className="coc-stat-pill mt-0.5 min-w-[68px] rounded-md px-2 py-0.5 text-xs font-black tabular-nums text-[#2b241c]">
-              {(member.donationsReceived ?? 0).toLocaleString()}
-            </div>
-          </div>
-        </div>
-      )}
+        )}
 
       {/* Right-side Trophy Grey Pill (Screenshot 1) */}
       <div className="coc-trophy-pill flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5">

@@ -99,7 +99,7 @@ export default function HeroesJourney() {
     }, [player]);
 
     return (
-        <main className="min-h-screen flex-1 px-2 pb-6 pt-0 sm:px-4">
+        <main className="flex-1 px-2 pb-6 pt-0 sm:px-4">
             <div className="coc-window-metal mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
                 <div className="overflow-hidden rounded-xl border-2 border-[#3e3a36]">
                     {/* Dark illuminated showcase header */}
@@ -140,29 +140,6 @@ export default function HeroesJourney() {
                                         </p>
                                     </div>
                                 </div>
-
-                                {heroesList.length > 0 && (
-                                    <div className="flex flex-wrap justify-center gap-1.5">
-                                        {heroesList.map((hero) => (
-                                            <div
-                                                key={hero.name}
-                                                className="coc-ore-pill flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px]"
-                                            >
-                                                <span className="font-bold text-[#ece7dc]">
-                                                    {hero.name}
-                                                </span>
-                                                <span className="coc-level-badge-max rounded px-1.5 py-0.5 font-supercell text-[9px]">
-                                                    {hero.level}
-                                                </span>
-                                                {hero.maxLevel > 0 && (
-                                                    <span className="font-mono text-[10px] text-[#bdb6a8]">
-                                                        /{hero.maxLevel}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
                             </div>
                         )}
 
@@ -187,7 +164,6 @@ export default function HeroesJourney() {
                                 <span className="sr-only">Loading player data…</span>
                             </div>
                         )}
-
                         {!player && !loading && !error && (
                             <div className="coc-row-cream mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3">
                                 <p className="text-xs font-extrabold text-[#4c4539] sm:text-sm">
