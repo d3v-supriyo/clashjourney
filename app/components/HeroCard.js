@@ -14,7 +14,7 @@ export default function HeroCard({ hero, maxLevel }) {
 
   return (
     <div
-      className="group relative mx-auto flex aspect-[9/16] w-full max-w-60 flex-col overflow-hidden rounded-xl border-[3px] border-[#1c140e] bg-gradient-to-b from-[#695240] via-[#4f3b2d] to-[#32251b] shadow-[inset_0_1px_0_rgba(255,228,196,0.22),0_4px_0_rgba(0,0,0,0.45)] transition duration-200 hover:-translate-y-0.5"
+      className="group relative mx-auto flex h-full w-full max-w-60 flex-col overflow-hidden rounded-xl border-[3px] border-[#1c140e] bg-gradient-to-b from-[#695240] via-[#4f3b2d] to-[#32251b] shadow-[inset_0_1px_0_rgba(255,228,196,0.22),0_4px_0_rgba(0,0,0,0.45)] transition duration-200 hover:-translate-y-0.5"
     >
       {/* Subtle radial dot pattern */}
       <div
@@ -22,15 +22,15 @@ export default function HeroCard({ hero, maxLevel }) {
         className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,#f5e4cc_1px,transparent_1.5px)] bg-[length:16px_16px]"
       />
 
-      {/* Overlapping V-shaped Colored Hero Banner (Reference 2 exact style) */}
-      <div className="absolute inset-x-0 top-0 z-20 drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]">
+      {/* V-shaped Colored Hero Banner — sits cleanly above the edge-to-edge artwork */}
+      <div className="relative z-20 -mb-2 shrink-0 drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]">
         <div className="bg-[#1c140e] pb-[3px]" style={{ clipPath: bannerClip }}>
           <div
             className={`${theme.bannerRim} pb-[2px]`}
             style={{ clipPath: bannerClip }}
           >
             <div
-              className={`${theme.header} flex flex-col items-center px-1.5 pb-4 pt-2.5`}
+              className={`${theme.header} flex flex-col items-center px-1.5 pb-3.5 pt-2 sm:pb-4 sm:pt-2.5`}
               style={{ clipPath: bannerClip }}
             >
               <h3 className="coc-text-sm w-full truncate text-center font-supercell text-[10px] leading-tight tracking-wide sm:text-xs">
@@ -39,7 +39,7 @@ export default function HeroCard({ hero, maxLevel }) {
 
               {/* Iconic centered dark square level badge (gold when maxed) */}
               <div
-                className={`mt-1.5 flex min-w-7 items-center justify-center rounded-md px-1.5 py-0.5 font-supercell text-[11px] leading-none sm:text-xs ${isMaxed ? "coc-level-badge-max" : "coc-level-badge"
+                className={`mt-1 flex min-w-7 items-center justify-center rounded-md px-1.5 py-0.5 font-supercell text-[10px] leading-none sm:mt-1.5 sm:text-xs ${isMaxed ? "coc-level-badge-max" : "coc-level-badge"
                   }`}
               >
                 {currentLevel}
@@ -49,19 +49,20 @@ export default function HeroCard({ hero, maxLevel }) {
         </div>
       </div>
 
-      {/* Full-height Hero Artwork */}
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-gradient-to-b from-transparent via-[#2b1f17]/15 to-[#1f1610]/70">
+      {/* Hero Artwork */}
+      <div className="relative w-full shrink-0 overflow-hidden bg-gradient-to-b from-transparent via-[#2b1f17]/15 to-[#1f1610]/70">
         <SafeImage
           src={`/images/heroes/${hero.name}.png`}
-          fill
-          sizes="(max-width: 768px) 50vw, 240px"
+          width={337}
+          height={380}
+          sizes="(max-width: 640px) 48vw, (max-width: 1024px) 30vw, 220px"
           alt={hero.name}
-          className="z-10 scale-110 object-contain object-bottom drop-shadow-[0_10px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-[1.18]"
+          className="relative z-10 block h-auto w-full object-bottom drop-shadow-[0_10px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
-      {/* Bottom Progress Panel (clean dark-wood Hero Hall footer, no loud green bar) */}
-      <div className="relative z-20 shrink-0 border-t-2 border-[#1c140e] bg-gradient-to-b from-[#433124] to-[#291d14] px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,228,196,0.16)]">
+      {/* Bottom Progress Panel (clean dark-wood Hero Hall footer) */}
+      <div className="relative z-20 mt-auto shrink-0 border-t-2 border-[#1c140e] bg-gradient-to-b from-[#433124] to-[#291d14] px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,228,196,0.16)] sm:px-2.5 sm:py-2">
         <div className="mb-1.5 flex items-center justify-between gap-1.5">
           <span className="text-[9px] font-extrabold uppercase tracking-wider text-[#e3ccb0]">
             Level

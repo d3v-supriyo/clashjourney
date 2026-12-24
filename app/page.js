@@ -181,16 +181,16 @@ export default function Home() {
 
   const troopSections = [
     {
-      key: "squads",
-      title: "Squad Troops",
-      description: "Your active army composition.",
-      items: groups.squads,
-    },
-    {
       key: "home",
       title: "⚔️ Elixir & Dark Elixir Troops",
       description: "Track your troop upgrade progress.",
       items: groups.home,
+    },
+    {
+      key: "squads",
+      title: "Squad Troops",
+      description: "Your active army composition.",
+      items: groups.squads,
     },
     {
       key: "super",
@@ -483,10 +483,9 @@ export default function Home() {
                 </Section>
               )}
 
-              {/* Hero Equipment — Exact Screenshot 3 Metal Showcase + Light Grey Tray */}
+              {/* Hero Equipment */}
               <section className="coc-window-metal rounded-2xl p-1.5 sm:p-2">
                 <div className="overflow-hidden rounded-xl border-2 border-[#3e3a36]">
-                  {/* Dark illuminated hero hall showcase header (Screenshot 3 top) */}
                   <div className="relative bg-gradient-to-b from-[#172133] via-[#222f46] to-[#1a1816] px-4 py-4 text-center sm:px-6 sm:py-5">
                     <h2 className="coc-text font-supercell text-lg tracking-wide sm:text-xl">
                       Hero Equipment
@@ -494,29 +493,6 @@ export default function Home() {
                     <p className="mt-1 text-xs font-semibold text-[#e6dfd3]/80">
                       Collection and upgrade levels for every hero.
                     </p>
-
-                    {/* Hero showcase strip */}
-                    <div className="mt-4 flex flex-wrap items-end justify-center gap-3 sm:gap-5">
-                      {Object.keys(EQUIPMENTS_FILTER).map((heroKey) => {
-                        const displayName = heroKey.replaceAll("_", " ");
-                        return (
-                          <div
-                            key={heroKey}
-                            className="flex flex-col items-center gap-1"
-                          >
-                            <div className="relative h-14 w-12 overflow-hidden rounded-lg border-2 border-[#f3e6cc]/70 bg-gradient-to-b from-[#334663] to-[#1a2232] shadow-[0_4px_10px_rgba(0,0,0,0.55)] sm:h-16 sm:w-14">
-                              <SafeImage
-                                src={`/images/heroes/icons/${heroKey}.png`}
-                                width={100}
-                                height={136}
-                                alt={displayName}
-                                className="h-full w-full object-contain"
-                              />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
                   </div>
 
                   {/* Light warm-grey tray (Screenshot 3 bottom) */}
@@ -680,7 +656,7 @@ export default function Home() {
                 )}
               </Section>
 
-              {/* Troops, spells, pets, siege machines, builder base (Laboratory Style - Reference 1) */}
+              {/* Troops, spells, pets, siege machines, builder base */}
               {troopSections.map(
                 (section) =>
                   section.items.length > 0 && (
