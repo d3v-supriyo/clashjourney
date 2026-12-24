@@ -576,15 +576,6 @@ export default function Home() {
                                           {equipment.level}
                                         </span>
                                       )}
-
-                                      {isMaxed && (
-                                        <span
-                                          aria-hidden="true"
-                                          className="absolute right-0.5 top-0.5 z-20 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#203b09] bg-gradient-to-b from-[#b6ec4f] to-[#5aa314] text-[8px] font-black text-white"
-                                        >
-                                          ✓
-                                        </span>
-                                      )}
                                     </div>
                                   );
                                 })}
