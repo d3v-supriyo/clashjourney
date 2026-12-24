@@ -38,3 +38,8 @@ Live features include:
 
 ```bash
 npm install
+```
+
+## Author
+
+Developed by **d3v-supriyo**

@@ -49,7 +49,7 @@ export default function About() {
                         <div className="space-y-3 text-sm font-semibold leading-7 text-[#3b342b] sm:text-base">
                             <p>Hey Chief! Welcome to Clash Journey!</p>
                             <p>
-                                I&apos;m a Clash of Clans player and a fan of the game.
+                                I&apos;m <strong className="text-[#2c251d]">d3v-supriyo</strong>, a Clash of Clans player and a fan of the game.
                                 Like many other players, I enjoy building my village,
                                 upgrading heroes, collecting equipment, improving my
                                 army and making progress with every upgrade.

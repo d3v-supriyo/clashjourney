@@ -5,6 +5,8 @@ import RegisterSW from '@/components/RegisterSW';
 import { GoogleTagManager } from '@next/third-parties/google'
 import InstallButton from "./components/InstallButton";
 export const metadata = {
+  authors: [{ name: "d3v-supriyo" }],
+  creator: "d3v-supriyo",
   title: {
     default: "Clash Journey - Your Clash of Clans journey starts here.",
     template: "%s | Clash Journey - Your Clash of Clans journey starts here.",

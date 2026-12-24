@@ -2,6 +2,7 @@
   "name": "clashjourney",
   "version": "2.0.0",
   "private": true,
+  "author": "d3v-supriyo",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
