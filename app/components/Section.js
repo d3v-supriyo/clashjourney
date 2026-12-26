@@ -17,7 +17,7 @@ export default function Section({
       title: "coc-text font-supercell text-sm leading-tight tracking-wide sm:text-lg",
       desc: "mt-0.5 text-xs font-semibold text-[#f1dec8]/85",
       meta: "coc-level-badge rounded-lg px-2.5 py-1 font-supercell text-[11px] tracking-wide",
-      body: "p-3 sm:p-5",
+      body: "p-2.5 sm:p-3 lg:p-5",
     },
     cream: {
       outer: "coc-window-stone rounded-2xl p-1.5 sm:p-2",
@@ -27,7 +27,7 @@ export default function Section({
       title: "coc-text font-supercell text-sm leading-tight tracking-wide sm:text-lg",
       desc: "mt-0.5 text-xs font-bold text-[#4e463c]",
       meta: "coc-subtab-active rounded-lg px-2.5 py-1 font-supercell text-[11px]",
-      body: "p-3 sm:p-5",
+      body: "p-2.5 sm:p-3 lg:p-5",
     },
     lab: {
       outer: "coc-window-stone rounded-2xl p-1.5 sm:p-2",
@@ -36,7 +36,7 @@ export default function Section({
       title: "coc-text font-supercell text-sm leading-tight tracking-wide sm:text-lg",
       desc: "mt-0.5 text-xs font-extrabold text-[#2f4512]",
       meta: "coc-btn-blue rounded-lg px-2.5 py-1 font-supercell text-[11px]",
-      body: "bg-[#f3f1e5] p-3 sm:p-5",
+      body: "bg-[#f3f1e5] p-2.5 sm:p-3 lg:p-5",
     },
     metal: {
       outer: "coc-window-metal rounded-2xl p-1.5 sm:p-2",
@@ -46,7 +46,7 @@ export default function Section({
       title: "coc-text font-supercell text-sm leading-tight tracking-wide sm:text-lg",
       desc: "mt-0.5 text-xs font-semibold text-[#e6e3dc]/85",
       meta: "coc-ore-pill rounded-lg px-2.5 py-1 font-supercell text-[11px] text-[#ffe066]",
-      body: "p-3 sm:p-5",
+      body: "p-2.5 sm:p-3 lg:p-5",
     },
   };
 

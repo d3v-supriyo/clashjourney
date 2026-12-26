@@ -176,8 +176,8 @@ export default function Clans() {
 
   return (
     <main className="flex-1 px-2 pb-6 pt-0 sm:px-4">
-      <div className="coc-window-stone mx-auto max-w-7xl rounded-b-2xl border-t-0 p-2 sm:p-3">
-        <div className="coc-surface-cream rounded-xl p-3 sm:p-5">
+      <div className="coc-window-stone mx-auto max-w-7xl rounded-b-2xl border-t-0 p-1.5 sm:p-2 lg:p-3">
+        <div className="coc-surface-cream rounded-xl p-2 sm:p-3 lg:p-5">
           {/* Header */}
           <header className="mb-5 text-center">
             <h1 className="coc-text font-supercell text-xl tracking-wide sm:text-3xl">
@@ -378,11 +378,11 @@ export default function Clans() {
                       },
                       ...(clan.chatLanguage?.name
                         ? [
-                            {
-                              label: "Chat Language:",
-                              value: clan.chatLanguage.name,
-                            },
-                          ]
+                          {
+                            label: "Chat Language:",
+                            value: clan.chatLanguage.name,
+                          },
+                        ]
                         : []),
                       {
                         label: "Type:",
@@ -402,19 +402,19 @@ export default function Clans() {
                       },
                       ...(clan.requiredTrophies !== undefined
                         ? [
-                            {
-                              label: "Required Trophies:",
-                              value: clan.requiredTrophies.toLocaleString(),
-                            },
-                          ]
+                          {
+                            label: "Required Trophies:",
+                            value: clan.requiredTrophies.toLocaleString(),
+                          },
+                        ]
                         : []),
                       ...(clan.requiredTownhallLevel !== undefined
                         ? [
-                            {
-                              label: "Required Town Hall level:",
-                              value: clan.requiredTownhallLevel,
-                            },
-                          ]
+                          {
+                            label: "Required Town Hall level:",
+                            value: clan.requiredTownhallLevel,
+                          },
+                        ]
                         : []),
                     ].map((row, idx, arr) => (
                       <div

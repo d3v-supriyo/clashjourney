@@ -47,7 +47,7 @@ export default function Navbar() {
                         <Link
                             href="/"
                             onClick={() => setMenuOpen(false)}
-                            className="mb-1.5 flex shrink-0 items-center gap-2 rounded-xl border-2 border-[#2a221c] bg-gradient-to-b from-[#4a372a] to-[#2e2118] px-2.5 py-1 shadow-[inset_0_1px_0_rgba(255,220,180,0.28),0_2px_0_rgba(0,0,0,0.4)] transition hover:brightness-110"
+                            className="mb-1.5 flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-[#2a221c] bg-gradient-to-b from-[#4a372a] to-[#2e2118] px-2 py-1 shadow-[inset_0_1px_0_rgba(255,220,180,0.28),0_2px_0_rgba(0,0,0,0.4)] transition hover:brightness-110 lg:gap-2 lg:px-2.5"
                         >
                             <Image
                                 src="/icon.png"
@@ -55,9 +55,9 @@ export default function Navbar() {
                                 height={192}
                                 alt="Clash Journey logo"
                                 priority
-                                className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)] sm:h-9 sm:w-9"
+                                className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)] lg:h-9 lg:w-9"
                             />
-                            <span className="coc-text font-supercell text-xs tracking-wide sm:text-sm">
+                            <span className="coc-text whitespace-nowrap font-supercell text-[11px] tracking-wide lg:text-sm">
                                 Clash Journey
                             </span>
                         </Link>
@@ -72,10 +72,10 @@ export default function Navbar() {
                                         href={link.href}
                                         aria-current={active ? "page" : undefined}
                                         className={`
-                                            relative flex min-w-[110px] items-center justify-center rounded-t-xl px-5 py-2.5
-                                            font-supercell text-sm tracking-wide transition-all duration-150
+                                            relative flex shrink-0 items-center justify-center whitespace-nowrap rounded-t-xl px-3 py-2
+                                            font-supercell text-xs tracking-wide transition-all duration-150 lg:min-w-[110px] lg:px-5 lg:py-2.5 lg:text-sm
                                             ${active
-                                                ? "coc-tab-active-cream coc-text-dark -mb-[2px] z-10 pb-3"
+                                                ? "coc-tab-active-cream coc-text-dark -mb-[2px] z-10 pb-2.5 lg:pb-3"
                                                 : "coc-tab-inactive-stone coc-text-sm hover:-translate-y-0.5"
                                             }
                                         `}

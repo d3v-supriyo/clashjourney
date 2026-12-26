@@ -30,7 +30,7 @@ function TrophyIcon({ className = "h-7 w-7" }) {
 // Rank shield PNG with bold white outlined rank number overlay
 function RankShield({ rank }) {
   return (
-    <div className="relative flex h-8 w-9 shrink-0 items-center justify-center sm:h-9 sm:w-10">
+    <div className="relative flex h-7 w-8 shrink-0 items-center justify-center lg:h-9 lg:w-10">
       <SafeImage
         src="/images/others/rank-shield.png"
         width={1270}
@@ -41,7 +41,7 @@ function RankShield({ rank }) {
 
       {/* Bold white Clash-outlined rank number */}
       <span
-        className={`coc-text relative z-10 -mt-0.5 font-supercell leading-none ${rank >= 10 ? "text-[11px] sm:text-[12px]" : "text-[13px] sm:text-[15px]"
+        className={`coc-text relative z-10 -mt-0.5 font-supercell leading-none ${rank >= 10 ? "text-[9px] lg:text-[12px]" : "text-[11px] lg:text-[14px]"
           }`}
       >
         {rank}.
@@ -62,7 +62,7 @@ export default function MemberCard({ member, index }) {
     <Link
       href={`/?tag=${encodeURIComponent(member.tag)}`}
       aria-label={`View ${member.name}'s profile`}
-      className={`group relative flex min-w-0 flex-wrap items-center gap-2 overflow-hidden rounded-lg border-2 border-[#7a7364] px-2.5 py-2 shadow-[0_2px_0_rgba(60,52,42,0.35)] transition hover:brightness-[1.03] sm:flex-nowrap sm:gap-0 sm:px-3 sm:py-3 ${isEven
+      className={`group relative flex min-w-0 flex-wrap items-center gap-1.5 overflow-hidden rounded-lg border-2 border-[#7a7364] px-2 py-1.5 shadow-[0_2px_0_rgba(60,52,42,0.35)] transition hover:brightness-[1.03] sm:flex-nowrap sm:gap-0 sm:px-2 sm:py-1.5 lg:rounded-xl lg:px-3 lg:py-2 ${isEven
         ? "bg-linear-to-b from-[#ebe8db] to-[#e0dccb]"
         : "bg-linear-to-b from-[#bcb7a3] to-[#a9a28d]"
         }`}
@@ -70,71 +70,71 @@ export default function MemberCard({ member, index }) {
       {/* Inset rounded-rectangle lighter gloss cap at top of every card */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-1 top-1 h-[44%] rounded-[7px] ${isEven
+        className={`pointer-events-none absolute inset-x-1 top-0.5 h-[44%] rounded-[6px] lg:top-1 lg:rounded-[7px] ${isEven
           ? "bg-linear-to-b from-white/70 to-white/35"
           : "bg-linear-to-b from-white/45 to-white/18"
           }`}
       />
 
       {/* Rank column */}
-      <div className="relative z-10 flex shrink-0 items-center sm:border-r sm:border-[#b0aa98] sm:pr-2.5">
+      <div className="relative z-10 flex shrink-0 items-center sm:border-r sm:border-[#b0aa98] sm:pr-1.5 lg:pr-2.5">
         <RankShield rank={index + 1} />
       </div>
 
       {/* Identity section: League | TH | Name/Role */}
-      <div className="relative z-10 flex min-w-0 flex-1 items-center gap-2 sm:px-3">
+      <div className="relative z-10 flex min-w-0 flex-1 items-center gap-1.5 sm:px-1.5 lg:gap-2 lg:px-2.5">
         {leagueIcon ? (
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center border-r border-[#9e9887] pr-2 sm:h-10 sm:w-12 sm:pr-2.5">
+          <div className="flex h-7 w-8 shrink-0 items-center justify-center border-r border-[#9e9887] pr-1.5 lg:h-9 lg:w-11 lg:pr-2">
             <SafeImage
               src={leagueIcon}
               width={40}
               height={40}
               alt={league?.name || "League"}
-              className="h-9 w-9 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)] sm:h-10 sm:w-10"
+              className="h-7 w-7 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)] lg:h-9 lg:w-9"
             />
           </div>
         ) : null}
 
         {member.townHallLevel ? (
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-11 sm:w-11">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center lg:h-10 lg:w-10">
             <SafeImage
               src={`/images/TownHall/Town Hall ${member.townHallLevel}.png`}
               width={44}
               height={44}
               alt={`Town Hall ${member.townHallLevel}`}
-              className="h-9 w-9 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)] sm:h-11 sm:w-11"
+              className="h-8 w-8 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)] lg:h-10 lg:w-10"
             />
           </div>
         ) : null}
 
         <div className="min-w-0 flex-1">
-          <h3 className="coc-text truncate font-supercell text-sm leading-tight tracking-wide group-hover:text-[#fff6cc] sm:text-[15px]">
+          <h3 className="coc-text truncate font-supercell text-[11px] leading-tight tracking-wide group-hover:text-[#fff6cc] sm:text-xs lg:text-[14px]">
             {member.name}
           </h3>
-          <p className="mt-0.5 truncate text-[11px] font-bold text-[#4f493b]">
+          <p className="mt-0.5 truncate text-[9px] font-bold text-[#4f493b] lg:text-[11px]">
             {roleLabel}
           </p>
         </div>
       </div>
 
       {/* Stats section: Donated | Received | Cups  */}
-      <div className="relative z-10 flex w-full shrink-0 items-end justify-between border-t border-[#b0aa98]/70 pt-2 sm:w-auto sm:items-center sm:justify-end sm:border-t-0 sm:pt-0">
+      <div className="relative z-10 flex w-full shrink-0 items-end justify-between border-t border-[#b0aa98]/70 pt-1.5 sm:w-auto sm:items-center sm:justify-end sm:border-t-0 sm:pt-0">
         {hasDonations && (
           <>
-            <div className="flex-1 pr-2 text-center sm:flex-none sm:border-l sm:border-[#b0aa98] sm:px-3">
-              <p className="text-[9px] font-extrabold leading-tight text-[#464133]">
+            <div className="flex-1 pr-1.5 text-center sm:flex-none sm:border-l sm:border-[#b0aa98] sm:px-1.5 lg:px-3">
+              <p className="whitespace-nowrap text-[7.5px] font-extrabold leading-tight text-[#464133] lg:text-[9px]">
                 Troops donated:
               </p>
-              <div className="mx-auto mt-0.5 min-w-16 rounded-[5px] border border-[#c8c4b5] bg-[#f8f7f1] px-2 py-0.5 text-center text-xs font-black tabular-nums text-[#1f1a14] shadow-[inset_0_1px_1px_rgba(0,0,0,0.08)] sm:min-w-[82px]">
+              <div className="mx-auto mt-0.5 min-w-[52px] rounded-[4px] border border-[#c8c4b5] bg-[#f8f7f1] px-1.5 py-0.5 text-center text-[10px] font-black tabular-nums text-[#1f1a14] shadow-[inset_0_1px_1px_rgba(0,0,0,0.08)] lg:min-w-[74px] lg:rounded-[5px] lg:px-2 lg:text-xs">
                 {formatClashNumber(member.donations)}
               </div>
             </div>
 
-            <div className="flex-1 border-l border-[#b0aa98] px-2 text-center sm:flex-none sm:px-3">
-              <p className="text-[9px] font-extrabold leading-tight text-[#464133]">
+            <div className="flex-1 border-l border-[#b0aa98] px-1.5 text-center sm:flex-none lg:px-3">
+              <p className="whitespace-nowrap text-[7.5px] font-extrabold leading-tight text-[#464133] lg:text-[9px]">
                 Troops received:
               </p>
-              <div className="mx-auto mt-0.5 min-w-16 rounded-[5px] border border-[#c8c4b5] bg-[#f8f7f1] px-2 py-0.5 text-center text-xs font-black tabular-nums text-[#1f1a14] shadow-[inset_0_1px_1px_rgba(0,0,0,0.08)] sm:min-w-[82px]">
+              <div className="mx-auto mt-0.5 min-w-[52px] rounded-[4px] border border-[#c8c4b5] bg-[#f8f7f1] px-1.5 py-0.5 text-center text-[10px] font-black tabular-nums text-[#1f1a14] shadow-[inset_0_1px_1px_rgba(0,0,0,0.08)] lg:min-w-[74px] lg:rounded-[5px] lg:px-2 lg:text-xs">
                 {formatClashNumber(member.donationsReceived)}
               </div>
             </div>
@@ -142,13 +142,13 @@ export default function MemberCard({ member, index }) {
         )}
 
         {/* Cups / Trophy Pill with overlapping Gold Trophy */}
-        <div className="relative flex shrink-0 items-center border-l border-[#b0aa98] pl-2 pr-2 sm:pl-3">
-          <div className="coc-trophy-pill flex min-w-21.5 items-center justify-end rounded-[7px] py-1 pl-2.5 pr-6 sm:min-w-[116px] sm:py-1.5 sm:pl-4 sm:pr-7">
-            <span className="coc-text-sm font-supercell text-xs tabular-nums sm:text-[15px]">
+        <div className="relative flex shrink-0 items-center border-l border-[#b0aa98] pl-1.5 pr-1.5 lg:pl-3 lg:pr-2">
+          <div className="coc-trophy-pill flex min-w-[68px] items-center justify-end rounded-[6px] py-0.5 pl-2 pr-5 lg:min-w-[100px] lg:rounded-[7px] lg:py-1 lg:pl-3 lg:pr-7">
+            <span className="coc-text-sm font-supercell text-[10px] tabular-nums sm:text-[11px] lg:text-[14px]">
               {formatClashNumber(member.trophies)}
             </span>
           </div>
-          <TrophyIcon className="pointer-events-none absolute -right-0.5 top-1/2 h-8 w-8 -translate-y-1/2 drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)] sm:h-9 sm:w-9" />
+          <TrophyIcon className="pointer-events-none absolute -right-0.5 top-1/2 h-6 w-6 -translate-y-1/2 drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)] lg:h-8 lg:w-8" />
         </div>
       </div>
     </Link>
