@@ -58,7 +58,7 @@ export default function Section({
         <div
           className={`flex items-start justify-between gap-2 sm:items-center ${s.header}`}
         >
-          <div className="min-w-0 flex-1">
+          <div className="relative z-10 min-w-0 flex-1">
             <div className="flex items-center gap-2">
               {icon && (
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center">
@@ -71,7 +71,7 @@ export default function Section({
             {description && <p className={s.desc}>{description}</p>}
           </div>
 
-          {meta && <div className={`shrink-0 ${s.meta}`}>{meta}</div>}
+          {meta && <div className={`relative z-10 shrink-0 ${s.meta}`}>{meta}</div>}
         </div>
 
         <div className={s.body}>{children}</div>

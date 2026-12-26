@@ -10,6 +10,12 @@ import ClanResultCard from "../components/ClanResultCard";
 import { normalizeTag } from "@/lib/tags";
 import { CLAN_ERROR_MESSAGES, WAR_FREQUENCY_LABELS } from "@/lib/constants";
 
+const CLAN_TYPE_LABELS = {
+  open: "Open",
+  inviteOnly: "Invite only",
+  closed: "Closed",
+};
+
 // Exact Screenshot 1: Warm Stone / Cream Parchment "My Clan" Window
 export default function Clans() {
   const [searchMode, setSearchMode] = useState("tag");
@@ -290,81 +296,141 @@ export default function Clans() {
           {/* Clan Details */}
           {clan && (
             <div className="mt-6 flex flex-col gap-5">
-              {/* Clan Overview Card */}
-              <section className="coc-row-cream rounded-2xl p-4 sm:p-6">
-                <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[auto_1fr]">
-                  {/* Clan Badge */}
-                  <div className="coc-stat-pill flex flex-col items-center rounded-2xl p-4">
-                    {clan.badgeUrls?.large && (
-                      <SafeImage
-                        src={clan.badgeUrls.large}
-                        width={160}
-                        height={160}
-                        priority
-                        alt={`${clan.name} badge`}
-                        className="h-28 w-28 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)] transition duration-300 hover:scale-110 sm:h-36 sm:w-36"
-                      />
-                    )}
-                    <div className="coc-level-badge-max mt-2.5 rounded-md px-3.5 py-1 font-supercell text-xs">
-                      Level {clan.clanLevel ?? "—"}
-                    </div>
-                  </div>
+              {/* Exact Clash of Clans Olive-Khaki Clan Details Card */}
+              <section className="relative overflow-hidden rounded-xl border-2 border-[#2a281c] bg-gradient-to-b from-[#8f8d6c] via-[#7f7d5d] to-[#6e6c50] shadow-[inset_0_2px_0_rgba(255,255,255,0.25),inset_0_-3px_6px_rgba(0,0,0,0.28),0_5px_12px_rgba(0,0,0,0.48),0_3px_0_rgba(0,0,0,0.55)]">
+                {/* Subtle map-grid texture overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-[0.12] bg-[linear-gradient(rgba(30,28,18,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(30,28,18,0.6)_1px,transparent_1px)] bg-[length:28px_28px]"
+                />
+                {/* Soft sunlit glow behind badge (matches screenshot) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-8 -top-8 h-48 w-48 rounded-full bg-[#e8efc4]/30 blur-2xl"
+                />
 
-                  {/* Clan Identity */}
-                  <div className="min-w-0 text-center lg:text-left">
-                    <span className="coc-subtab-active inline-block rounded-full px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.2em]">
-                      Clan Profile
-                    </span>
-
-                    <h2 className="coc-text mt-3 wrap-break-word font-supercell text-xl sm:text-2xl lg:text-3xl">
-                      {clan.name}
-                    </h2>
-
-                    <p className="mt-1 font-mono text-sm font-bold text-[#5d5548]">
-                      {clan.tag}
-                    </p>
-
-                    <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold leading-6 text-[#3b342b] lg:mx-0">
-                      {clan.description || "No clan description available."}
-                    </p>
-
-                    {clan.labels?.length > 0 && (
-                      <div className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
-                        {clan.labels.map((label) => (
+                <div className="relative z-10 grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-[1.15fr_1fr] lg:gap-8">
+                  {/* Left: Badge + Clan Name/Tag + Description + Labels */}
+                  <div className="flex min-w-0 flex-col justify-between gap-4">
+                    <div className="flex items-start gap-3.5 sm:gap-4">
+                      {/* Clan Badge */}
+                      <div className="relative shrink-0">
+                        {clan.badgeUrls?.large && (
                           <SafeImage
-                            key={label.id ?? label.name}
-                            src={label.iconUrls.small}
-                            width={36}
-                            height={36}
-                            alt={label.name}
-                            title={label.name}
-                            className="h-9 w-9 rounded-lg border-2 border-[#7b7466] bg-[#d9d5c5] p-1 object-contain"
+                            src={clan.badgeUrls.large}
+                            width={160}
+                            height={160}
+                            priority
+                            alt={`${clan.name} badge`}
+                            className="h-20 w-20 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] sm:h-24 sm:w-24"
                           />
+                        )}
+                      </div>
+
+                      {/* Name, Tag & Description */}
+                      <div className="min-w-0 flex-1 pt-2">
+                        <h2 className="coc-text wrap-break-word font-supercell text-xl leading-tight tracking-wide sm:text-2xl">
+                          {clan.name}
+                        </h2>
+                        <p className="coc-text-sm mt-1 font-supercell text-xs tracking-wide opacity-95 sm:text-sm">
+                          {clan.tag}
+                        </p>
+                        {clan.description && (
+                          <p className="coc-text-sm mt-2 text-xs font-bold leading-5 text-[#f6f4e6] sm:text-sm">
+                            {clan.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Clan Labels row */}
+                    {clan.labels?.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {clan.labels.map((label) => (
+                          <div
+                            key={label.id ?? label.name}
+                            title={label.name}
+                            className="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-[#2a271c] bg-gradient-to-b from-[#4d4a3a] to-[#323025] p-1 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22),0_2px_0_rgba(0,0,0,0.35)]"
+                          >
+                            <SafeImage
+                              src={label.iconUrls.small}
+                              width={36}
+                              height={36}
+                              alt={label.name}
+                              className="h-full w-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                            />
+                          </div>
                         ))}
                       </div>
                     )}
                   </div>
-                </div>
 
-                {/* Clan Information */}
-                <div className="mt-5 grid grid-cols-2 gap-2.5 border-t-2 border-[#c8c2b0] pt-4 sm:grid-cols-4">
-                  <Stat
-                    label="Location"
-                    value={clan.location?.name ?? "International"}
-                  />
-                  <Stat
-                    label="War League"
-                    value={clan.warLeague?.name ?? "Unranked"}
-                  />
-                  <Stat label="Members" value={`${memberCount}/50`} />
-                  <Stat
-                    label="War Frequency"
-                    value={
-                      WAR_FREQUENCY_LABELS[clan.warFrequency] ??
-                      clan.warFrequency ??
-                      "Unknown"
-                    }
-                  />
+                  {/* Right: Exact Key-Value Details List with hairline dividers */}
+                  <div className="flex flex-col justify-center">
+                    {[
+                      {
+                        label: "Clan War League",
+                        value: clan.warLeague?.name ?? "Unranked",
+                      },
+                      {
+                        label: "Clan Location:",
+                        value: clan.location?.name ?? "International",
+                      },
+                      ...(clan.chatLanguage?.name
+                        ? [
+                            {
+                              label: "Chat Language:",
+                              value: clan.chatLanguage.name,
+                            },
+                          ]
+                        : []),
+                      {
+                        label: "Type:",
+                        value:
+                          CLAN_TYPE_LABELS[clan.type] ?? clan.type ?? "Unknown",
+                      },
+                      {
+                        label: "Members:",
+                        value: `${memberCount}/50`,
+                      },
+                      {
+                        label: "War Frequency:",
+                        value:
+                          WAR_FREQUENCY_LABELS[clan.warFrequency] ??
+                          clan.warFrequency ??
+                          "Unknown",
+                      },
+                      ...(clan.requiredTrophies !== undefined
+                        ? [
+                            {
+                              label: "Required Trophies:",
+                              value: clan.requiredTrophies.toLocaleString(),
+                            },
+                          ]
+                        : []),
+                      ...(clan.requiredTownhallLevel !== undefined
+                        ? [
+                            {
+                              label: "Required Town Hall level:",
+                              value: clan.requiredTownhallLevel,
+                            },
+                          ]
+                        : []),
+                    ].map((row, idx, arr) => (
+                      <div
+                        key={row.label}
+                        className={`flex items-center justify-between gap-4 py-1.5 text-xs sm:text-[13px] ${idx < arr.length - 1 ? "border-b border-black/40 shadow-[0_1px_0_rgba(255,255,255,0.08)]" : ""
+                          }`}
+                      >
+                        <span className="coc-text-sm font-bold text-[#f2f0e2]">
+                          {row.label}
+                        </span>
+                        <span className="coc-text text-right font-extrabold">
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </section>
 

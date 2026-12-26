@@ -54,7 +54,7 @@ function EquipmentCard({
                 : "coc-row-cream opacity-85 hover:opacity-100"
                 }`}
         >
-            <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:flex-nowrap sm:gap-3">
                 <input
                     type="checkbox"
                     checked={selected}
@@ -88,21 +88,23 @@ function EquipmentCard({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                    <p className="coc-text truncate font-supercell text-xs tracking-wide sm:text-sm">
+                    <p className="coc-text font-supercell text-xs leading-snug tracking-wide sm:truncate sm:text-sm">
                         {equipment.name}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-bold text-[#4a4337]">
-                        Lv. {currentLevel} / {maxLevel}
-                    </p>
-                    {isMaxed && (
-                        <span className="coc-level-badge-max mt-1 inline-flex rounded px-1.5 py-0.5 font-supercell text-[9px]">
-                            MAX
-                        </span>
-                    )}
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <p className="whitespace-nowrap text-[11px] font-bold text-[#4a4337]">
+                            Lv. {currentLevel} / {maxLevel}
+                        </p>
+                        {isMaxed && (
+                            <span className="coc-level-badge-max inline-flex rounded px-1.5 py-0.5 font-supercell text-[9px]">
+                                MAX
+                            </span>
+                        )}
+                    </div>
                 </div>
 
-                <div className="w-24 shrink-0 sm:w-28">
-                    <label className="mb-1 block text-[9px] font-extrabold uppercase tracking-wider text-[#4e463a]">
+                <div className="flex w-full items-center justify-between gap-2 border-t border-[#8c8575]/35 pt-2 sm:block sm:w-28 sm:shrink-0 sm:border-t-0 sm:pt-0">
+                    <label className="text-[10px] font-extrabold uppercase tracking-wider text-[#4e463a] sm:mb-1 sm:block sm:text-[9px]">
                         Target
                     </label>
                     <select
@@ -111,7 +113,7 @@ function EquipmentCard({
                         onChange={(event) =>
                             onTargetChange(Number(event.target.value))
                         }
-                        className="coc-input w-full rounded-lg px-2 py-1.5 text-xs font-extrabold disabled:opacity-50"
+                        className="coc-input w-32 rounded-lg px-2 py-1.5 text-xs font-extrabold disabled:opacity-50 sm:w-full"
                     >
                         {Array.from(
                             { length: Math.max(0, maxLevel - currentLevel) + 1 },

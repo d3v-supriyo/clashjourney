@@ -7,7 +7,7 @@ export default function ClanResultCard({ item, onSelect, disabled }) {
       type="button"
       onClick={() => onSelect(item.tag)}
       disabled={disabled}
-      className="coc-row-cream group flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:brightness-[1.03] disabled:opacity-50 sm:gap-4 sm:p-3.5"
+      className="coc-row-cream group flex w-full flex-wrap items-center gap-3 rounded-xl p-3 text-left transition hover:brightness-[1.03] disabled:opacity-50 sm:flex-nowrap sm:gap-4 sm:p-3.5"
     >
       {/* Clan Badge */}
       {item.badgeUrls?.medium && (
@@ -24,7 +24,7 @@ export default function ClanResultCard({ item, onSelect, disabled }) {
 
       {/* Clan Information */}
       <div className="min-w-0 flex-1">
-        <h3 className="coc-text truncate font-supercell text-sm tracking-wide sm:text-base">
+        <h3 className="coc-text font-supercell text-sm leading-snug tracking-wide sm:truncate sm:text-base">
           {item.name}
         </h3>
 
@@ -48,7 +48,7 @@ export default function ClanResultCard({ item, onSelect, disabled }) {
       {/* Glossy Green Select Button */}
       <span
         aria-hidden="true"
-        className="coc-btn-green shrink-0 rounded-lg px-3.5 py-2 font-supercell text-xs"
+        className="coc-btn-green w-full shrink-0 rounded-lg px-3.5 py-2 text-center font-supercell text-xs sm:w-auto"
       >
         View →
       </span>

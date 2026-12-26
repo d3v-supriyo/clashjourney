@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2026-12-26
+### Added
+- Max levels for all Elixir and Dark Elixir spells across Town Hall levels
+- Custom green crossed-swords rank shield for clan members
+- Developer name on the About page
+
+### Changed
+- Redesigned the Clan Details card in the in-game style with the description under the tag, clan labels, a clean badge, and darker shadows
+- Updated clan member cards with alternating light and dark shading, bright rounded top gloss, dividers between each detail, and clickable rows
+- Added rounded glossy top highlights to navigation tabs, headers, and banners
+- Removed the green highlight on the top clan member row
+
+### Fixed
+- Improved mobile layout for hero cards, section headers, equipment names on the Ores Calculator page, and clan cards
+- Fitted hero images to their full frame without clipping or extra margins
+- Removed extra blank space above the footer on shorter screens
+
 ## [2.0.0] - 2026-12-23
 ### Added
 - Clash of Clans-style window frames, buttons, badges, and rarity tiles across the app

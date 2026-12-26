@@ -155,9 +155,10 @@ export default function Home() {
 
   // Helper to compute "X / Y" meta counter for each Section header
   const getMaxedMeta = useCallback(
-    (items, isSuperTroop = false) => {
+    (items, isSuperTroop = false, isSpell = false) => {
       if (!player || isSuperTroop || !items?.length) return null;
       let maxed = 0;
+      const levelsTable = isSpell ? armyLevels.spells : armyLevels.troops;
       for (const item of items) {
         const hallKey =
           item.village === "builderBase"
@@ -165,7 +166,7 @@ export default function Home() {
             : `th${player.townHallLevel}`;
         const localTroopName =
           armyLevels.superTroopBaseMap?.[item.name] ?? item.name;
-        const localMaxLevel = armyLevels.troops?.[hallKey]?.[localTroopName];
+        const localMaxLevel = levelsTable?.[hallKey]?.[localTroopName];
         const maxLevel = Math.max(
           1,
           localMaxLevel !== undefined && localMaxLevel !== null
@@ -656,12 +657,20 @@ export default function Home() {
                       variant="lab"
                       title={section.title}
                       description={section.description}
-                      meta={getMaxedMeta(section.items, section.key === "super")}
+                      meta={getMaxedMeta(
+                        section.items,
+                        section.key === "super",
+                        section.key === "spells"
+                      )}
                     >
                       <ItemGrid
                         items={section.items}
                         isSuperTroop={section.key === "super"}
-                        troopLevels={armyLevels.troops}
+                        troopLevels={
+                          section.key === "spells"
+                            ? armyLevels.spells
+                            : armyLevels.troops
+                        }
                         superTroopBaseMap={armyLevels.superTroopBaseMap}
                         townHallLevel={player.townHallLevel}
                         builderHallLevel={player.builderHallLevel}

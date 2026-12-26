@@ -35,10 +35,14 @@ export default function Navbar() {
 
     return (
         <>
-            {/* CoC Top Tabbed Header Bar */}
             <nav className="sticky top-0 z-50 w-full px-2 pt-2 sm:px-4">
-                <div className="mx-auto max-w-7xl rounded-t-2xl border-2 border-b-0 border-[#241e19] bg-gradient-to-b from-[#9d948a] to-[#746a60] px-2 pt-2 shadow-[inset_0_2px_0_rgba(255,255,255,0.35),0_6px_18px_rgba(0,0,0,0.45)] sm:px-3">
-                    <div className="flex items-end justify-between gap-2">
+                <div className="relative mx-auto max-w-7xl overflow-hidden rounded-t-2xl border-2 border-b-0 border-[#241e19] bg-gradient-to-b from-[#968d82] to-[#6e6459] px-2 pt-2 shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:px-3">
+                    {/* Rounded-rectangle top inner gloss matching Clash window header */}
+                    <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-1 top-1 h-[44%] rounded-[10px] bg-gradient-to-b from-white/25 to-white/8"
+                    />
+                    <div className="relative z-10 flex items-end justify-between gap-2">
                         {/* Logo badge */}
                         <Link
                             href="/"
@@ -76,7 +80,7 @@ export default function Navbar() {
                                             }
                                         `}
                                     >
-                                        {link.name}
+                                        <span className="relative z-10">{link.name}</span>
                                     </Link>
                                 );
                             })}

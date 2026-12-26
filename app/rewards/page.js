@@ -238,11 +238,6 @@ export default function HeroesJourney() {
                                                                 className={`relative z-10 h-16 w-16 object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] ${!available && !owned ? "opacity-40 grayscale" : ""
                                                                     }`}
                                                             />
-                                                            {owned && (
-                                                                <div className="absolute right-1 top-1 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-[#203b09] bg-gradient-to-b from-[#b6ec4f] to-[#5aa314] text-[10px] font-black text-white shadow">
-                                                                    ✓
-                                                                </div>
-                                                            )}
                                                         </div>
 
                                                         <p className="coc-text-sm mt-2 font-supercell text-xs">
