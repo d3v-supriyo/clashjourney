@@ -188,7 +188,7 @@ export default function Clans() {
             </p>
           </header>
 
-          {/* Search Mode Sub-tabs (Screenshot 1 top pill tabs) */}
+          {/* Search Mode Sub-tabs */}
           <div className="mx-auto w-full max-w-2xl">
             <div className="mb-3 flex justify-center">
               <div role="group" aria-label="Search by" className="flex gap-2">
@@ -200,7 +200,6 @@ export default function Clans() {
                 >
                   # Clan Tag
                 </button>
-
                 <button
                   type="button"
                   aria-pressed={searchMode === "name"}
@@ -296,14 +295,10 @@ export default function Clans() {
           {/* Clan Details */}
           {clan && (
             <div className="mt-6 flex flex-col gap-5">
-              {/* Exact Clash of Clans Olive-Khaki Clan Details Card */}
               <section className="relative overflow-hidden rounded-xl border-2 border-[#2a281c] bg-gradient-to-b from-[#8f8d6c] via-[#7f7d5d] to-[#6e6c50] shadow-[inset_0_2px_0_rgba(255,255,255,0.25),inset_0_-3px_6px_rgba(0,0,0,0.28),0_5px_12px_rgba(0,0,0,0.48),0_3px_0_rgba(0,0,0,0.55)]">
-                {/* Subtle map-grid texture overlay */}
-                <div
-                  aria-hidden="true"
+                <div aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-[0.12] bg-[linear-gradient(rgba(30,28,18,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(30,28,18,0.6)_1px,transparent_1px)] bg-[length:28px_28px]"
                 />
-                {/* Soft sunlit glow behind badge (matches screenshot) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -left-8 -top-8 h-48 w-48 rounded-full bg-[#e8efc4]/30 blur-2xl"
