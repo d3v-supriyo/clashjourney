@@ -31,6 +31,7 @@ export default function Home() {
   const [player, setPlayer] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [heroFilter, setHeroFilter] = useState("home");
   const allHeroLevels = armyLevels.heroes;
   const abortRef = useRef(null);
 
@@ -229,6 +230,13 @@ export default function Home() {
     player?.heroes?.filter((hero) => hero.village === "home") ?? [];
   const builderHeroes =
     player?.heroes?.filter((hero) => hero.village === "builderBase") ?? [];
+  const allHeroes = [...homeHeroes, ...builderHeroes];
+  const visibleHeroes =
+    heroFilter === "builderBase" ? builderHeroes : homeHeroes;
+  const heroTabs = [
+    { key: "home", label: "Home Village", count: homeHeroes.length },
+    { key: "builderBase", label: "Builder Base", count: builderHeroes.length },
+  ];
   return (
     <main className="flex-1 px-2 pb-2 pt-0 sm:px-4">
       {/* Main Connected Clash Window */}
@@ -424,62 +432,65 @@ export default function Home() {
                 </div>
               </section>
 
-              {/* Home Village Heroes — Exact Screenshot 2 Wood Army Style */}
-              {homeHeroes.length > 0 && (
+              {/* Combined Heroes Section with Home Village / Builder Base filter */}
+              {allHeroes.length > 0 && (
                 <Section
                   variant="wood"
-                  title="⚔️ Home Village Heroes"
-                  description="Hero levels compared against your current Town Hall cap."
-                  meta={`${homeHeroes.length} Heroes`}
+                  title="⚔️ Heroes"
+                  description="Hero levels compared against your current Town Hall and Builder Hall caps."
+                  meta={`${visibleHeroes.length} ${visibleHeroes.length === 1 ? "Hero" : "Heroes"}`}
                 >
-                  <div className="coc-tray-wood rounded-xl p-2.5 sm:p-3">
-                    <div className="grid grid-cols-2 items-stretch gap-2.5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
-                      {homeHeroes.map((hero) => {
-                        const maxLevel =
-                          allHeroLevels?.[`th${player.townHallLevel}`]?.[
-                          hero.name
-                          ] ??
-                          hero.maxLevel ??
-                          1;
-                        return (
-                          <HeroCard
-                            key={hero.name}
-                            hero={hero}
-                            maxLevel={maxLevel}
-                          />
-                        );
-                      })}
-                    </div>
+                  <div
+                    role="group"
+                    aria-label="Filter heroes by village"
+                    className="mb-3 flex flex-wrap justify-center gap-2 sm:justify-start"
+                  >
+                    {heroTabs.map((tab) => {
+                      const active = heroFilter === tab.key;
+                      return (
+                        <button
+                          key={tab.key}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setHeroFilter(tab.key)}
+                          className={`rounded-lg px-3.5 py-1.5 font-supercell text-[11px] tracking-wide transition sm:text-xs ${active
+                            ? "coc-subtab-active"
+                            : "coc-subtab-inactive coc-text-sm hover:brightness-105"
+                            }`}
+                        >
+                          {tab.label}
+                          <span className="ml-1.5 opacity-80">({tab.count})</span>
+                        </button>
+                      );
+                    })}
                   </div>
-                </Section>
-              )}
 
-              {/* Builder Base Heroes */}
-              {builderHeroes.length > 0 && (
-                <Section
-                  variant="wood"
-                  title="🔨 Builder Base Heroes"
-                  description="Hero levels compared against your current Builder Hall cap."
-                  meta={`${builderHeroes.length} Heroes`}
-                >
                   <div className="coc-tray-wood rounded-xl p-2.5 sm:p-3">
-                    <div className="grid grid-cols-2 items-stretch gap-2.5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
-                      {builderHeroes.map((hero) => {
-                        const maxLevel =
-                          allHeroLevels?.[`bh${player.builderHallLevel}`]?.[
-                          hero.name
-                          ] ??
-                          hero.maxLevel ??
-                          1;
-                        return (
-                          <HeroCard
-                            key={hero.name}
-                            hero={hero}
-                            maxLevel={maxLevel}
-                          />
-                        );
-                      })}
-                    </div>
+                    {visibleHeroes.length > 0 ? (
+                      <div className="grid grid-cols-2 items-stretch gap-2.5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
+                        {visibleHeroes.map((hero) => {
+                          const hallKey =
+                            hero.village === "builderBase"
+                              ? `bh${player.builderHallLevel}`
+                              : `th${player.townHallLevel}`;
+                          const maxLevel =
+                            allHeroLevels?.[hallKey]?.[hero.name] ??
+                            hero.maxLevel ??
+                            1;
+                          return (
+                            <HeroCard
+                              key={`${hero.village}-${hero.name}`}
+                              hero={hero}
+                              maxLevel={maxLevel}
+                            />
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="py-6 text-center text-xs font-bold text-[#f1dec8]/85 sm:text-sm">
+                        No heroes unlocked in this village yet.
+                      </p>
+                    )}
                   </div>
                 </Section>
               )}
@@ -681,7 +692,7 @@ export default function Home() {
             </div>
           ) : (
             !loading && (
-              <div className="mt-6 overflow-hidden rounded-2xl border-2 border-[#3e3a36] bg-gradient-to-b from-[#172133] via-[#222f46] to-[#1a1816] shadow-[0_8px_20px_rgba(0,0,0,0.4)]">
+              <div className="mt-6 overflow-hidden rounded-2xl border-2 border-[#3e3a36] bg-linear-to-b from-[#172133] via-[#222f46] to-[#1a1816] shadow-[0_8px_20px_rgba(0,0,0,0.4)]">
                 <ModelViewer modelPath="/models/Barbarian King.glb" />
               </div>
             )

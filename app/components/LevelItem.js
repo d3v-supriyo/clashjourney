@@ -51,7 +51,7 @@ export default function LevelItem({
           className="relative z-10 h-full w-full object-contain drop-shadow-[0_3px_3px_rgba(0,0,0,0.35)] transition-transform duration-200 group-hover:scale-108"
         />
 
-        {/* Left-lower iconic black square level badge (gold when maxed) */}
+        {/* Left-lower iconic black square level badge  */}
         {!isSuperTroop && (
           <span
             className={`absolute bottom-5 left-1 z-20 flex min-w-6 items-center justify-center rounded px-1 py-0.5 font-supercell text-[10px] leading-none sm:text-[11px] ${isMaxed ? "coc-level-badge-max" : "coc-level-badge"
